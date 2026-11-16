@@ -1,0 +1,986 @@
+[
+ {
+  "nr": 1,
+  "rozdzial": 1,
+  "werset": 1,
+  "idiomy": []
+ },
+ {
+  "nr": 2,
+  "rozdzial": 1,
+  "werset": 2,
+  "idiomy": []
+ },
+ {
+  "nr": 3,
+  "rozdzial": 1,
+  "werset": 3,
+  "idiomy": []
+ },
+ {
+  "nr": 4,
+  "rozdzial": 1,
+  "werset": 4,
+  "idiomy": []
+ },
+ {
+  "nr": 5,
+  "rozdzial": 1,
+  "werset": 5,
+  "idiomy": [
+   {
+    "lacina": "in diebus Herodis regis Iudaeae",
+    "tlumaczenie": "za czasów Heroda, króla Judei",
+    "uwaga": "Semityzm czasowy w stylu biblijnym."
+   },
+   {
+    "lacina": "de filiabus Aaron",
+    "tlumaczenie": "z rodu kapłańskiego Aarona",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 6,
+  "rozdzial": 1,
+  "werset": 6,
+  "idiomy": [
+   {
+    "lacina": "incedentes in omnibus mandatis",
+    "tlumaczenie": "żyjąc zgodnie z wszystkimi przykazaniami",
+    "uwaga": "Chodzenie jako metafora sposobu życia."
+   }
+  ]
+ },
+ {
+  "nr": 7,
+  "rozdzial": 1,
+  "werset": 7,
+  "idiomy": [
+   {
+    "lacina": "processissent in diebus suis",
+    "tlumaczenie": "byli w podeszłym wieku",
+    "uwaga": "Hebraizm oznaczający starość."
+   }
+  ]
+ },
+ {
+  "nr": 8,
+  "rozdzial": 1,
+  "werset": 8,
+  "idiomy": []
+ },
+ {
+  "nr": 9,
+  "rozdzial": 1,
+  "werset": 9,
+  "idiomy": [
+   {
+    "lacina": "sorte exiit",
+    "tlumaczenie": "los padł na niego",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 10,
+  "rozdzial": 1,
+  "werset": 10,
+  "idiomy": []
+ },
+ {
+  "nr": 11,
+  "rozdzial": 1,
+  "werset": 11,
+  "idiomy": []
+ },
+ {
+  "nr": 12,
+  "rozdzial": 1,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 13,
+  "rozdzial": 1,
+  "werset": 13,
+  "idiomy": [
+   {
+    "lacina": "exaudita est deprecatio tua",
+    "tlumaczenie": "Bóg wysłuchał twojej modlitwy",
+    "uwaga": ""
+   },
+   {
+    "lacina": "vocabis nomen eius",
+    "tlumaczenie": "nadasz mu imię",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 14,
+  "rozdzial": 1,
+  "werset": 14,
+  "idiomy": []
+ },
+ {
+  "nr": 15,
+  "rozdzial": 1,
+  "werset": 15,
+  "idiomy": [
+   {
+    "lacina": "magnus coram Domino",
+    "tlumaczenie": "wielki w oczach Pana",
+    "uwaga": ""
+   },
+   {
+    "lacina": "vinum et siceram",
+    "tlumaczenie": "wino i napoje odurzające; znak ślubu nazireatu",
+    "uwaga": ""
+   },
+   {
+    "lacina": "ex utero matris suae",
+    "tlumaczenie": "od samego urodzenia",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 16,
+  "rozdzial": 1,
+  "werset": 16,
+  "idiomy": []
+ },
+ {
+  "nr": 17,
+  "rozdzial": 1,
+  "werset": 17,
+  "idiomy": [
+   {
+    "lacina": "in spiritu et virtute Eliae",
+    "tlumaczenie": "w duchu i mocy proroka Eliasza",
+    "uwaga": "Hendiadys."
+   },
+   {
+    "lacina": "convertat corda patrum in filios",
+    "tlumaczenie": "pojedna ojców z dziećmi",
+    "uwaga": "Cytat z Ml 3,24."
+   }
+  ]
+ },
+ {
+  "nr": 18,
+  "rozdzial": 1,
+  "werset": 18,
+  "idiomy": [
+   {
+    "lacina": "processit in diebus suis",
+    "tlumaczenie": "jest w podeszłym wieku",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 19,
+  "rozdzial": 1,
+  "werset": 19,
+  "idiomy": [
+   {
+    "lacina": "qui adsto ante Deum",
+    "tlumaczenie": "który służę w obecności Boga",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 20,
+  "rozdzial": 1,
+  "werset": 20,
+  "idiomy": []
+ },
+ {
+  "nr": 21,
+  "rozdzial": 1,
+  "werset": 21,
+  "idiomy": []
+ },
+ {
+  "nr": 22,
+  "rozdzial": 1,
+  "werset": 22,
+  "idiomy": []
+ },
+ {
+  "nr": 23,
+  "rozdzial": 1,
+  "werset": 23,
+  "idiomy": []
+ },
+ {
+  "nr": 24,
+  "rozdzial": 1,
+  "werset": 24,
+  "idiomy": []
+ },
+ {
+  "nr": 25,
+  "rozdzial": 1,
+  "werset": 25,
+  "idiomy": [
+   {
+    "lacina": "respexit auferre opprobrium meum",
+    "tlumaczenie": "łaskawie zdjął ze mnie hańbę bezdzietności",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 26,
+  "rozdzial": 1,
+  "werset": 26,
+  "idiomy": []
+ },
+ {
+  "nr": 27,
+  "rozdzial": 1,
+  "werset": 27,
+  "idiomy": [
+   {
+    "lacina": "de domo David",
+    "tlumaczenie": "z rodu Dawida",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 28,
+  "rozdzial": 1,
+  "werset": 28,
+  "idiomy": [
+   {
+    "lacina": "gratia plena",
+    "tlumaczenie": "obdarzona łaską",
+    "uwaga": "Pozdrowienie anielskie."
+   }
+  ]
+ },
+ {
+  "nr": 29,
+  "rozdzial": 1,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 30,
+  "rozdzial": 1,
+  "werset": 30,
+  "idiomy": []
+ },
+ {
+  "nr": 31,
+  "rozdzial": 1,
+  "werset": 31,
+  "idiomy": [
+   {
+    "lacina": "concipies in utero",
+    "tlumaczenie": "zajdziesz w ciążę",
+    "uwaga": ""
+   },
+   {
+    "lacina": "vocabis nomen eius Iesum",
+    "tlumaczenie": "nadasz mu imię Jezus",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 32,
+  "rozdzial": 1,
+  "werset": 32,
+  "idiomy": [
+   {
+    "lacina": "Filius Altissimi",
+    "tlumaczenie": "Syn Boży",
+    "uwaga": "Najwyższy jako omówienie imienia Boga."
+   },
+   {
+    "lacina": "sedem David patris eius",
+    "tlumaczenie": "tron królewski Dawida",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 33,
+  "rozdzial": 1,
+  "werset": 33,
+  "idiomy": [
+   {
+    "lacina": "domum Iacob",
+    "tlumaczenie": "lud Izraela",
+    "uwaga": ""
+   },
+   {
+    "lacina": "in aeternum",
+    "tlumaczenie": "na zawsze",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 34,
+  "rozdzial": 1,
+  "werset": 34,
+  "idiomy": [
+   {
+    "lacina": "virum non cognosco",
+    "tlumaczenie": "nie współżyłam z mężczyzną",
+    "uwaga": "Eufemizm biblijny."
+   }
+  ]
+ },
+ {
+  "nr": 35,
+  "rozdzial": 1,
+  "werset": 35,
+  "idiomy": [
+   {
+    "lacina": "virtus Altissimi obumbrabit tibi",
+    "tlumaczenie": "moc Boga cię osłoni",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 36,
+  "rozdzial": 1,
+  "werset": 36,
+  "idiomy": []
+ },
+ {
+  "nr": 37,
+  "rozdzial": 1,
+  "werset": 37,
+  "idiomy": [
+   {
+    "lacina": "non erit impossibile apud Deum omne verbum",
+    "tlumaczenie": "dla Boga nie ma rzeczy niemożliwych",
+    "uwaga": "Semityzm."
+   }
+  ]
+ },
+ {
+  "nr": 38,
+  "rozdzial": 1,
+  "werset": 38,
+  "idiomy": [
+   {
+    "lacina": "Ecce ancilla Domini",
+    "tlumaczenie": "oto jestem do dyspozycji Pana",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 39,
+  "rozdzial": 1,
+  "werset": 39,
+  "idiomy": []
+ },
+ {
+  "nr": 40,
+  "rozdzial": 1,
+  "werset": 40,
+  "idiomy": []
+ },
+ {
+  "nr": 41,
+  "rozdzial": 1,
+  "werset": 41,
+  "idiomy": []
+ },
+ {
+  "nr": 42,
+  "rozdzial": 1,
+  "werset": 42,
+  "idiomy": [
+   {
+    "lacina": "fructus ventris tui",
+    "tlumaczenie": "twoje dziecko",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 43,
+  "rozdzial": 1,
+  "werset": 43,
+  "idiomy": []
+ },
+ {
+  "nr": 44,
+  "rozdzial": 1,
+  "werset": 44,
+  "idiomy": []
+ },
+ {
+  "nr": 45,
+  "rozdzial": 1,
+  "werset": 45,
+  "idiomy": []
+ },
+ {
+  "nr": 46,
+  "rozdzial": 1,
+  "werset": 46,
+  "idiomy": []
+ },
+ {
+  "nr": 47,
+  "rozdzial": 1,
+  "werset": 47,
+  "idiomy": []
+ },
+ {
+  "nr": 48,
+  "rozdzial": 1,
+  "werset": 48,
+  "idiomy": [
+   {
+    "lacina": "respexit humilitatem",
+    "tlumaczenie": "łaskawie wejrzał na uniżenie",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 49,
+  "rozdzial": 1,
+  "werset": 49,
+  "idiomy": []
+ },
+ {
+  "nr": 50,
+  "rozdzial": 1,
+  "werset": 50,
+  "idiomy": [
+   {
+    "lacina": "in progenies et progenies",
+    "tlumaczenie": "z pokolenia w pokolenie",
+    "uwaga": "Hebrajski wyraz ciągłości."
+   }
+  ]
+ },
+ {
+  "nr": 51,
+  "rozdzial": 1,
+  "werset": 51,
+  "idiomy": [
+   {
+    "lacina": "in brachio suo",
+    "tlumaczenie": "swoją potęgą",
+    "uwaga": ""
+   },
+   {
+    "lacina": "superbos mente cordis sui",
+    "tlumaczenie": "pysznych w zamysłach serca",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 52,
+  "rozdzial": 1,
+  "werset": 52,
+  "idiomy": []
+ },
+ {
+  "nr": 53,
+  "rozdzial": 1,
+  "werset": 53,
+  "idiomy": []
+ },
+ {
+  "nr": 54,
+  "rozdzial": 1,
+  "werset": 54,
+  "idiomy": []
+ },
+ {
+  "nr": 55,
+  "rozdzial": 1,
+  "werset": 55,
+  "idiomy": [
+   {
+    "lacina": "in saecula",
+    "tlumaczenie": "na wieki",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 56,
+  "rozdzial": 1,
+  "werset": 56,
+  "idiomy": []
+ },
+ {
+  "nr": 57,
+  "rozdzial": 1,
+  "werset": 57,
+  "idiomy": []
+ },
+ {
+  "nr": 58,
+  "rozdzial": 1,
+  "werset": 58,
+  "idiomy": []
+ },
+ {
+  "nr": 59,
+  "rozdzial": 1,
+  "werset": 59,
+  "idiomy": [
+   {
+    "lacina": "nomine patris eius",
+    "tlumaczenie": "imieniem ojca",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 60,
+  "rozdzial": 1,
+  "werset": 60,
+  "idiomy": []
+ },
+ {
+  "nr": 61,
+  "rozdzial": 1,
+  "werset": 61,
+  "idiomy": []
+ },
+ {
+  "nr": 62,
+  "rozdzial": 1,
+  "werset": 62,
+  "idiomy": []
+ },
+ {
+  "nr": 63,
+  "rozdzial": 1,
+  "werset": 63,
+  "idiomy": []
+ },
+ {
+  "nr": 64,
+  "rozdzial": 1,
+  "werset": 64,
+  "idiomy": []
+ },
+ {
+  "nr": 65,
+  "rozdzial": 1,
+  "werset": 65,
+  "idiomy": []
+ },
+ {
+  "nr": 66,
+  "rozdzial": 1,
+  "werset": 66,
+  "idiomy": [
+   {
+    "lacina": "in corde suo",
+    "tlumaczenie": "zachowali w pamięci i rozważali",
+    "uwaga": ""
+   },
+   {
+    "lacina": "manus Domini erat cum illo",
+    "tlumaczenie": "Bóg go wspierał",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 67,
+  "rozdzial": 1,
+  "werset": 67,
+  "idiomy": []
+ },
+ {
+  "nr": 68,
+  "rozdzial": 1,
+  "werset": 68,
+  "idiomy": []
+ },
+ {
+  "nr": 69,
+  "rozdzial": 1,
+  "werset": 69,
+  "idiomy": [
+   {
+    "lacina": "cornu salutis",
+    "tlumaczenie": "potężny wybawca",
+    "uwaga": "Róg jako symbol mocy."
+   }
+  ]
+ },
+ {
+  "nr": 70,
+  "rozdzial": 1,
+  "werset": 70,
+  "idiomy": []
+ },
+ {
+  "nr": 71,
+  "rozdzial": 1,
+  "werset": 71,
+  "idiomy": [
+   {
+    "lacina": "de manu omnium",
+    "tlumaczenie": "z mocy wszystkich",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 72,
+  "rozdzial": 1,
+  "werset": 72,
+  "idiomy": []
+ },
+ {
+  "nr": 73,
+  "rozdzial": 1,
+  "werset": 73,
+  "idiomy": []
+ },
+ {
+  "nr": 74,
+  "rozdzial": 1,
+  "werset": 74,
+  "idiomy": []
+ },
+ {
+  "nr": 75,
+  "rozdzial": 1,
+  "werset": 75,
+  "idiomy": []
+ },
+ {
+  "nr": 76,
+  "rozdzial": 1,
+  "werset": 76,
+  "idiomy": [
+   {
+    "lacina": "ante faciem Domini",
+    "tlumaczenie": "przed Panem",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 77,
+  "rozdzial": 1,
+  "werset": 77,
+  "idiomy": []
+ },
+ {
+  "nr": 78,
+  "rozdzial": 1,
+  "werset": 78,
+  "idiomy": [
+   {
+    "lacina": "viscera misericordiae",
+    "tlumaczenie": "serdeczne miłosierdzie",
+    "uwaga": "Hebraizm: wnętrzności jako siedziba uczuć."
+   },
+   {
+    "lacina": "oriens ex alto",
+    "tlumaczenie": "Jutrzenka z wysoka; tytuł mesjański",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 79,
+  "rozdzial": 1,
+  "werset": 79,
+  "idiomy": [
+   {
+    "lacina": "in tenebris et in umbra mortis",
+    "tlumaczenie": "w mroku i cieniu śmierci",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 80,
+  "rozdzial": 1,
+  "werset": 80,
+  "idiomy": []
+ },
+ {
+  "nr": 81,
+  "rozdzial": 2,
+  "werset": 1,
+  "idiomy": []
+ },
+ {
+  "nr": 82,
+  "rozdzial": 2,
+  "werset": 2,
+  "idiomy": []
+ },
+ {
+  "nr": 83,
+  "rozdzial": 2,
+  "werset": 3,
+  "idiomy": []
+ },
+ {
+  "nr": 84,
+  "rozdzial": 2,
+  "werset": 4,
+  "idiomy": []
+ },
+ {
+  "nr": 85,
+  "rozdzial": 2,
+  "werset": 5,
+  "idiomy": []
+ },
+ {
+  "nr": 86,
+  "rozdzial": 2,
+  "werset": 6,
+  "idiomy": []
+ },
+ {
+  "nr": 87,
+  "rozdzial": 2,
+  "werset": 7,
+  "idiomy": []
+ },
+ {
+  "nr": 88,
+  "rozdzial": 2,
+  "werset": 8,
+  "idiomy": []
+ },
+ {
+  "nr": 89,
+  "rozdzial": 2,
+  "werset": 9,
+  "idiomy": []
+ },
+ {
+  "nr": 90,
+  "rozdzial": 2,
+  "werset": 10,
+  "idiomy": []
+ },
+ {
+  "nr": 91,
+  "rozdzial": 2,
+  "werset": 11,
+  "idiomy": []
+ },
+ {
+  "nr": 92,
+  "rozdzial": 2,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 93,
+  "rozdzial": 2,
+  "werset": 13,
+  "idiomy": [
+   {
+    "lacina": "militiae caelestis",
+    "tlumaczenie": "zastępy anielskie",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 94,
+  "rozdzial": 2,
+  "werset": 14,
+  "idiomy": [
+   {
+    "lacina": "hominibus bonae voluntatis",
+    "tlumaczenie": "ludziom, których Bóg darzy upodobaniem",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 95,
+  "rozdzial": 2,
+  "werset": 15,
+  "idiomy": []
+ },
+ {
+  "nr": 96,
+  "rozdzial": 2,
+  "werset": 16,
+  "idiomy": []
+ },
+ {
+  "nr": 97,
+  "rozdzial": 2,
+  "werset": 17,
+  "idiomy": []
+ },
+ {
+  "nr": 98,
+  "rozdzial": 2,
+  "werset": 18,
+  "idiomy": []
+ },
+ {
+  "nr": 99,
+  "rozdzial": 2,
+  "werset": 19,
+  "idiomy": [
+   {
+    "lacina": "conferens in corde suo",
+    "tlumaczenie": "rozważając w sercu",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 100,
+  "rozdzial": 2,
+  "werset": 20,
+  "idiomy": []
+ },
+ {
+  "nr": 101,
+  "rozdzial": 2,
+  "werset": 21,
+  "idiomy": []
+ },
+ {
+  "nr": 102,
+  "rozdzial": 2,
+  "werset": 22,
+  "idiomy": []
+ },
+ {
+  "nr": 103,
+  "rozdzial": 2,
+  "werset": 23,
+  "idiomy": [
+   {
+    "lacina": "adaperiens vulvam",
+    "tlumaczenie": "pierworodny",
+    "uwaga": "Biblijny opis pierworodnego."
+   }
+  ]
+ },
+ {
+  "nr": 104,
+  "rozdzial": 2,
+  "werset": 24,
+  "idiomy": []
+ },
+ {
+  "nr": 105,
+  "rozdzial": 2,
+  "werset": 25,
+  "idiomy": []
+ },
+ {
+  "nr": 106,
+  "rozdzial": 2,
+  "werset": 26,
+  "idiomy": []
+ },
+ {
+  "nr": 107,
+  "rozdzial": 2,
+  "werset": 27,
+  "idiomy": []
+ },
+ {
+  "nr": 108,
+  "rozdzial": 2,
+  "werset": 28,
+  "idiomy": []
+ },
+ {
+  "nr": 109,
+  "rozdzial": 2,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 110,
+  "rozdzial": 2,
+  "werset": 30,
+  "idiomy": []
+ },
+ {
+  "nr": 111,
+  "rozdzial": 2,
+  "werset": 31,
+  "idiomy": []
+ },
+ {
+  "nr": 112,
+  "rozdzial": 2,
+  "werset": 32,
+  "idiomy": []
+ },
+ {
+  "nr": 113,
+  "rozdzial": 2,
+  "werset": 33,
+  "idiomy": []
+ },
+ {
+  "nr": 114,
+  "rozdzial": 2,
+  "werset": 34,
+  "idiomy": [
+   {
+    "lacina": "in ruinam et resurrectionem",
+    "tlumaczenie": "na upadek i powstanie",
+    "uwaga": ""
+   },
+   {
+    "lacina": "in signum, cui contradicetur",
+    "tlumaczenie": "na znak, któremu będą się sprzeciwiać",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 115,
+  "rozdzial": 2,
+  "werset": 35,
+  "idiomy": [
+   {
+    "lacina": "animam pertransiet gladius",
+    "tlumaczenie": "przeszyje cię ból",
+    "uwaga": "Metafora cierpienia."
+   }
+  ]
+ },
+ {
+  "nr": 116,
+  "rozdzial": 2,
+  "werset": 36,
+  "idiomy": [
+   {
+    "lacina": "processerat in diebus multis",
+    "tlumaczenie": "była w bardzo podeszłym wieku",
+    "uwaga": ""
+   }
+  ]
+ }
+]

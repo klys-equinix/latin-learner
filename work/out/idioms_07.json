@@ -1,0 +1,946 @@
+[
+ {
+  "nr": 697,
+  "rozdzial": 15,
+  "werset": 2,
+  "idiomy": []
+ },
+ {
+  "nr": 698,
+  "rozdzial": 15,
+  "werset": 3,
+  "idiomy": []
+ },
+ {
+  "nr": 699,
+  "rozdzial": 15,
+  "werset": 4,
+  "idiomy": [
+   {
+    "lacina": "Quis ex vobis homo",
+    "tlumaczenie": "któż z was (formuła retoryczna: «czy jest ktoś wśród was, kto…»)",
+    "uwaga": "Semityzm wprowadzający pytanie retoryczne."
+   }
+  ]
+ },
+ {
+  "nr": 700,
+  "rozdzial": 15,
+  "werset": 5,
+  "idiomy": []
+ },
+ {
+  "nr": 701,
+  "rozdzial": 15,
+  "werset": 6,
+  "idiomy": []
+ },
+ {
+  "nr": 702,
+  "rozdzial": 15,
+  "werset": 7,
+  "idiomy": [
+   {
+    "lacina": "paenitentiam agente",
+    "tlumaczenie": "nawracający się, czyniący pokutę",
+    "uwaga": ""
+   },
+   {
+    "lacina": "gaudium erit in caelo",
+    "tlumaczenie": "radość będzie u Boga",
+    "uwaga": "«W niebie» to omówienie Boga."
+   }
+  ]
+ },
+ {
+  "nr": 703,
+  "rozdzial": 15,
+  "werset": 8,
+  "idiomy": []
+ },
+ {
+  "nr": 704,
+  "rozdzial": 15,
+  "werset": 9,
+  "idiomy": []
+ },
+ {
+  "nr": 705,
+  "rozdzial": 15,
+  "werset": 10,
+  "idiomy": [
+   {
+    "lacina": "coram angelis Dei",
+    "tlumaczenie": "wśród aniołów Bożych, w obecności Boga",
+    "uwaga": ""
+   },
+   {
+    "lacina": "paenitentiam agente",
+    "tlumaczenie": "nawracający się",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 706,
+  "rozdzial": 15,
+  "werset": 11,
+  "idiomy": []
+ },
+ {
+  "nr": 707,
+  "rozdzial": 15,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 708,
+  "rozdzial": 15,
+  "werset": 13,
+  "idiomy": []
+ },
+ {
+  "nr": 709,
+  "rozdzial": 15,
+  "werset": 14,
+  "idiomy": []
+ },
+ {
+  "nr": 710,
+  "rozdzial": 15,
+  "werset": 15,
+  "idiomy": []
+ },
+ {
+  "nr": 711,
+  "rozdzial": 15,
+  "werset": 16,
+  "idiomy": []
+ },
+ {
+  "nr": 712,
+  "rozdzial": 15,
+  "werset": 17,
+  "idiomy": [
+   {
+    "lacina": "In se autem reversus",
+    "tlumaczenie": "opamiętał się, przyszedł po rozum do głowy",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 713,
+  "rozdzial": 15,
+  "werset": 18,
+  "idiomy": [
+   {
+    "lacina": "peccavi in caelum et coram te",
+    "tlumaczenie": "zgrzeszyłem przeciw Bogu i wobec ciebie",
+    "uwaga": "«Niebo» to omówienie Boga."
+   }
+  ]
+ },
+ {
+  "nr": 714,
+  "rozdzial": 15,
+  "werset": 19,
+  "idiomy": []
+ },
+ {
+  "nr": 715,
+  "rozdzial": 15,
+  "werset": 20,
+  "idiomy": [
+   {
+    "lacina": "cecidit supra collum eius",
+    "tlumaczenie": "rzucił mu się na szyję",
+    "uwaga": ""
+   },
+   {
+    "lacina": "misericordia motus est",
+    "tlumaczenie": "ulitował się, wzruszył się głęboko",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 716,
+  "rozdzial": 15,
+  "werset": 21,
+  "idiomy": []
+ },
+ {
+  "nr": 717,
+  "rozdzial": 15,
+  "werset": 22,
+  "idiomy": []
+ },
+ {
+  "nr": 718,
+  "rozdzial": 15,
+  "werset": 23,
+  "idiomy": []
+ },
+ {
+  "nr": 719,
+  "rozdzial": 15,
+  "werset": 24,
+  "idiomy": [
+   {
+    "lacina": "mortuus erat et revixit, perierat et inventus est",
+    "tlumaczenie": "był duchowo martwy, a odzyskał życie; był zatracony, a odnalazł się",
+    "uwaga": "Paralelizm semicki, obraz nawrócenia."
+   }
+  ]
+ },
+ {
+  "nr": 720,
+  "rozdzial": 15,
+  "werset": 25,
+  "idiomy": []
+ },
+ {
+  "nr": 721,
+  "rozdzial": 15,
+  "werset": 26,
+  "idiomy": []
+ },
+ {
+  "nr": 722,
+  "rozdzial": 15,
+  "werset": 27,
+  "idiomy": []
+ },
+ {
+  "nr": 723,
+  "rozdzial": 15,
+  "werset": 28,
+  "idiomy": []
+ },
+ {
+  "nr": 724,
+  "rozdzial": 15,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 725,
+  "rozdzial": 15,
+  "werset": 30,
+  "idiomy": [
+   {
+    "lacina": "devoravit substantiam tuam",
+    "tlumaczenie": "roztrwonił majątek",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 726,
+  "rozdzial": 15,
+  "werset": 31,
+  "idiomy": []
+ },
+ {
+  "nr": 727,
+  "rozdzial": 15,
+  "werset": 32,
+  "idiomy": []
+ },
+ {
+  "nr": 728,
+  "rozdzial": 16,
+  "werset": 1,
+  "idiomy": []
+ },
+ {
+  "nr": 729,
+  "rozdzial": 16,
+  "werset": 2,
+  "idiomy": []
+ },
+ {
+  "nr": 730,
+  "rozdzial": 16,
+  "werset": 3,
+  "idiomy": [
+   {
+    "lacina": "intra se",
+    "tlumaczenie": "w duchu, do siebie, w myślach",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 731,
+  "rozdzial": 16,
+  "werset": 4,
+  "idiomy": []
+ },
+ {
+  "nr": 732,
+  "rozdzial": 16,
+  "werset": 5,
+  "idiomy": []
+ },
+ {
+  "nr": 733,
+  "rozdzial": 16,
+  "werset": 6,
+  "idiomy": []
+ },
+ {
+  "nr": 734,
+  "rozdzial": 16,
+  "werset": 7,
+  "idiomy": []
+ },
+ {
+  "nr": 735,
+  "rozdzial": 16,
+  "werset": 8,
+  "idiomy": [
+   {
+    "lacina": "vilicum iniquitatis",
+    "tlumaczenie": "nieuczciwego zarządcę",
+    "uwaga": "Semityzm: dopełniacz zamiast przymiotnika."
+   },
+   {
+    "lacina": "filii huius saeculi",
+    "tlumaczenie": "ludzie tego świata, kierujący się logiką doczesną",
+    "uwaga": ""
+   },
+   {
+    "lacina": "filiis lucis",
+    "tlumaczenie": "ludzie światłości, wierzący",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 736,
+  "rozdzial": 16,
+  "werset": 9,
+  "idiomy": [
+   {
+    "lacina": "mammona iniquitatis",
+    "tlumaczenie": "niegodziwy, doczesny majątek",
+    "uwaga": "Mamona z aramejskiego: bogactwo."
+   },
+   {
+    "lacina": "Facite vobis amicos",
+    "tlumaczenie": "zjednujcie sobie przyjaciół",
+    "uwaga": ""
+   },
+   {
+    "lacina": "aeterna tabernacula",
+    "tlumaczenie": "wieczne mieszkania, niebo",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 737,
+  "rozdzial": 16,
+  "werset": 10,
+  "idiomy": []
+ },
+ {
+  "nr": 738,
+  "rozdzial": 16,
+  "werset": 11,
+  "idiomy": []
+ },
+ {
+  "nr": 739,
+  "rozdzial": 16,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 740,
+  "rozdzial": 16,
+  "werset": 13,
+  "idiomy": [
+   {
+    "lacina": "Deo servire et mammonae",
+    "tlumaczenie": "służyć Bogu i bogactwu",
+    "uwaga": "Mamona jako personifikowany pan."
+   }
+  ]
+ },
+ {
+  "nr": 741,
+  "rozdzial": 16,
+  "werset": 14,
+  "idiomy": []
+ },
+ {
+  "nr": 742,
+  "rozdzial": 16,
+  "werset": 15,
+  "idiomy": [
+   {
+    "lacina": "novit corda vestra",
+    "tlumaczenie": "zna wasze wnętrze, intencje",
+    "uwaga": ""
+   },
+   {
+    "lacina": "abominatio est ante Deum",
+    "tlumaczenie": "jest odrażające w oczach Boga",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 743,
+  "rozdzial": 16,
+  "werset": 16,
+  "idiomy": [
+   {
+    "lacina": "vim facit",
+    "tlumaczenie": "gwałtem się wciska, z naciskiem do niego dąży",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 744,
+  "rozdzial": 16,
+  "werset": 17,
+  "idiomy": [
+   {
+    "lacina": "unum apicem cadere",
+    "tlumaczenie": "by choć najmniejszy szczegół upadł",
+    "uwaga": "Apex: najmniejszy znak pisma."
+   }
+  ]
+ },
+ {
+  "nr": 745,
+  "rozdzial": 16,
+  "werset": 18,
+  "idiomy": []
+ },
+ {
+  "nr": 746,
+  "rozdzial": 16,
+  "werset": 19,
+  "idiomy": []
+ },
+ {
+  "nr": 747,
+  "rozdzial": 16,
+  "werset": 20,
+  "idiomy": []
+ },
+ {
+  "nr": 748,
+  "rozdzial": 16,
+  "werset": 21,
+  "idiomy": []
+ },
+ {
+  "nr": 749,
+  "rozdzial": 16,
+  "werset": 22,
+  "idiomy": [
+   {
+    "lacina": "in sinum Abrahae",
+    "tlumaczenie": "na łono Abrahama, do miejsca szczęścia zmarłych",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 750,
+  "rozdzial": 16,
+  "werset": 23,
+  "idiomy": [
+   {
+    "lacina": "elevans oculos suos",
+    "tlumaczenie": "podniósłszy wzrok",
+    "uwaga": "Semityzm."
+   }
+  ]
+ },
+ {
+  "nr": 751,
+  "rozdzial": 16,
+  "werset": 24,
+  "idiomy": []
+ },
+ {
+  "nr": 752,
+  "rozdzial": 16,
+  "werset": 25,
+  "idiomy": []
+ },
+ {
+  "nr": 753,
+  "rozdzial": 16,
+  "werset": 26,
+  "idiomy": []
+ },
+ {
+  "nr": 754,
+  "rozdzial": 16,
+  "werset": 27,
+  "idiomy": []
+ },
+ {
+  "nr": 755,
+  "rozdzial": 16,
+  "werset": 28,
+  "idiomy": []
+ },
+ {
+  "nr": 756,
+  "rozdzial": 16,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 757,
+  "rozdzial": 16,
+  "werset": 30,
+  "idiomy": []
+ },
+ {
+  "nr": 758,
+  "rozdzial": 16,
+  "werset": 31,
+  "idiomy": []
+ },
+ {
+  "nr": 759,
+  "rozdzial": 17,
+  "werset": 1,
+  "idiomy": [
+   {
+    "lacina": "vae autem illi",
+    "tlumaczenie": "biada mu",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 760,
+  "rozdzial": 17,
+  "werset": 2,
+  "idiomy": [
+   {
+    "lacina": "lapis molaris",
+    "tlumaczenie": "kamień młyński, wielki ciężar",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 761,
+  "rozdzial": 17,
+  "werset": 3,
+  "idiomy": []
+ },
+ {
+  "nr": 762,
+  "rozdzial": 17,
+  "werset": 4,
+  "idiomy": []
+ },
+ {
+  "nr": 763,
+  "rozdzial": 17,
+  "werset": 5,
+  "idiomy": []
+ },
+ {
+  "nr": 764,
+  "rozdzial": 17,
+  "werset": 6,
+  "idiomy": [
+   {
+    "lacina": "granum sinapis",
+    "tlumaczenie": "ziarnko gorczycy, coś najmniejszego",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 765,
+  "rozdzial": 17,
+  "werset": 7,
+  "idiomy": []
+ },
+ {
+  "nr": 766,
+  "rozdzial": 17,
+  "werset": 8,
+  "idiomy": []
+ },
+ {
+  "nr": 767,
+  "rozdzial": 17,
+  "werset": 9,
+  "idiomy": []
+ },
+ {
+  "nr": 768,
+  "rozdzial": 17,
+  "werset": 10,
+  "idiomy": [
+   {
+    "lacina": "Servi inutiles sumus",
+    "tlumaczenie": "jesteśmy zwykłymi sługami, bez zasługi roszczeniowej",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 769,
+  "rozdzial": 17,
+  "werset": 11,
+  "idiomy": []
+ },
+ {
+  "nr": 770,
+  "rozdzial": 17,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 771,
+  "rozdzial": 17,
+  "werset": 13,
+  "idiomy": []
+ },
+ {
+  "nr": 772,
+  "rozdzial": 17,
+  "werset": 14,
+  "idiomy": []
+ },
+ {
+  "nr": 773,
+  "rozdzial": 17,
+  "werset": 15,
+  "idiomy": []
+ },
+ {
+  "nr": 774,
+  "rozdzial": 17,
+  "werset": 16,
+  "idiomy": [
+   {
+    "lacina": "cecidit in faciem",
+    "tlumaczenie": "upadł na twarz, oddał pokłon",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 775,
+  "rozdzial": 17,
+  "werset": 17,
+  "idiomy": []
+ },
+ {
+  "nr": 776,
+  "rozdzial": 17,
+  "werset": 18,
+  "idiomy": []
+ },
+ {
+  "nr": 777,
+  "rozdzial": 17,
+  "werset": 19,
+  "idiomy": []
+ },
+ {
+  "nr": 778,
+  "rozdzial": 17,
+  "werset": 20,
+  "idiomy": []
+ },
+ {
+  "nr": 779,
+  "rozdzial": 17,
+  "werset": 21,
+  "idiomy": [
+   {
+    "lacina": "intra vos est",
+    "tlumaczenie": "jest pośród was, wśród was",
+    "uwaga": "Możliwe też: w waszym wnętrzu."
+   }
+  ]
+ },
+ {
+  "nr": 780,
+  "rozdzial": 17,
+  "werset": 22,
+  "idiomy": [
+   {
+    "lacina": "diem Filii hominis",
+    "tlumaczenie": "dzień Syna Człowieczego, czas jego objawienia",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 781,
+  "rozdzial": 17,
+  "werset": 23,
+  "idiomy": []
+ },
+ {
+  "nr": 782,
+  "rozdzial": 17,
+  "werset": 24,
+  "idiomy": []
+ },
+ {
+  "nr": 783,
+  "rozdzial": 17,
+  "werset": 25,
+  "idiomy": [
+   {
+    "lacina": "generatione hac",
+    "tlumaczenie": "to pokolenie, ci współcześni",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 784,
+  "rozdzial": 17,
+  "werset": 26,
+  "idiomy": []
+ },
+ {
+  "nr": 785,
+  "rozdzial": 17,
+  "werset": 27,
+  "idiomy": []
+ },
+ {
+  "nr": 786,
+  "rozdzial": 17,
+  "werset": 28,
+  "idiomy": []
+ },
+ {
+  "nr": 787,
+  "rozdzial": 17,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 788,
+  "rozdzial": 17,
+  "werset": 30,
+  "idiomy": []
+ },
+ {
+  "nr": 789,
+  "rozdzial": 17,
+  "werset": 31,
+  "idiomy": []
+ },
+ {
+  "nr": 790,
+  "rozdzial": 17,
+  "werset": 32,
+  "idiomy": []
+ },
+ {
+  "nr": 791,
+  "rozdzial": 17,
+  "werset": 33,
+  "idiomy": [
+   {
+    "lacina": "quaesierit animam suam salvam facere",
+    "tlumaczenie": "zabiegać o ocalenie własnego życia",
+    "uwaga": "Anima: życie."
+   }
+  ]
+ },
+ {
+  "nr": 792,
+  "rozdzial": 17,
+  "werset": 34,
+  "idiomy": []
+ },
+ {
+  "nr": 793,
+  "rozdzial": 17,
+  "werset": 35,
+  "idiomy": []
+ },
+ {
+  "nr": 794,
+  "rozdzial": 17,
+  "werset": 36,
+  "idiomy": []
+ },
+ {
+  "nr": 795,
+  "rozdzial": 17,
+  "werset": 37,
+  "idiomy": [
+   {
+    "lacina": "Ubicumque fuerit corpus",
+    "tlumaczenie": "przysłowie: gdzie jest padlina, tam się zlatują",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 796,
+  "rozdzial": 18,
+  "werset": 1,
+  "idiomy": []
+ },
+ {
+  "nr": 797,
+  "rozdzial": 18,
+  "werset": 2,
+  "idiomy": [
+   {
+    "lacina": "Deum non timebat et hominem non reverebatur",
+    "tlumaczenie": "nie liczył się ani z Bogiem, ani z ludźmi",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 798,
+  "rozdzial": 18,
+  "werset": 3,
+  "idiomy": []
+ },
+ {
+  "nr": 799,
+  "rozdzial": 18,
+  "werset": 4,
+  "idiomy": []
+ },
+ {
+  "nr": 800,
+  "rozdzial": 18,
+  "werset": 5,
+  "idiomy": []
+ },
+ {
+  "nr": 801,
+  "rozdzial": 18,
+  "werset": 6,
+  "idiomy": []
+ },
+ {
+  "nr": 802,
+  "rozdzial": 18,
+  "werset": 7,
+  "idiomy": [
+   {
+    "lacina": "die ac nocte",
+    "tlumaczenie": "bez ustanku, dniem i nocą",
+    "uwaga": ""
+   },
+   {
+    "lacina": "faciet vindictam",
+    "tlumaczenie": "wymierzy sprawiedliwość, obroni",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 803,
+  "rozdzial": 18,
+  "werset": 8,
+  "idiomy": []
+ },
+ {
+  "nr": 804,
+  "rozdzial": 18,
+  "werset": 9,
+  "idiomy": []
+ },
+ {
+  "nr": 805,
+  "rozdzial": 18,
+  "werset": 10,
+  "idiomy": []
+ },
+ {
+  "nr": 806,
+  "rozdzial": 18,
+  "werset": 11,
+  "idiomy": []
+ },
+ {
+  "nr": 807,
+  "rozdzial": 18,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 808,
+  "rozdzial": 18,
+  "werset": 13,
+  "idiomy": [
+   {
+    "lacina": "percutiebat pectus suum",
+    "tlumaczenie": "bił się w piersi na znak skruchy",
+    "uwaga": ""
+   },
+   {
+    "lacina": "propitius esto mihi peccatori",
+    "tlumaczenie": "bądź łaskaw dla mnie grzesznika",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 809,
+  "rozdzial": 18,
+  "werset": 14,
+  "idiomy": [
+   {
+    "lacina": "se exaltat, humiliabitur",
+    "tlumaczenie": "kto się wywyższa, będzie poniżony",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 810,
+  "rozdzial": 18,
+  "werset": 15,
+  "idiomy": []
+ },
+ {
+  "nr": 811,
+  "rozdzial": 18,
+  "werset": 16,
+  "idiomy": [
+   {
+    "lacina": "talium est enim regnum Dei",
+    "tlumaczenie": "do takich należy królestwo Boże",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 812,
+  "rozdzial": 18,
+  "werset": 17,
+  "idiomy": [
+   {
+    "lacina": "Amen dico vobis",
+    "tlumaczenie": "zaprawdę powiadam wam",
+    "uwaga": ""
+   }
+  ]
+ }
+]

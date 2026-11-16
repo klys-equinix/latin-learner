@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Latin Learner</string>
+    <string name="page_latin">Latina</string>
+    <string name="page_machine">Tłumaczenie</string>
+    <string name="page_literary">Wujek</string>
+    <string name="chapter_label">Rozdział %1$d</string>
+    <string name="machine_label">Tłumaczenie</string>
+    <string name="literary_label">Wujek</string>
+    <string name="idiom_heading">Idiom</string>
+    <string name="word_heading">Słowo</string>
+    <string name="form_label">Forma</string>
+    <string name="lemma_label">Lemat</string>
+    <string name="low_confidence">niska pewność tłumaczenia</string>
+    <string name="unknown_word">Brak w słowniku</string>
+</resources>

@@ -1,0 +1,107 @@
+1045|23|3|Pilatus autem interrogavit eum dicens: “ Tu es rex Iudaeorum? ”. At ille respondens ait: “ Tu dicis ”.|Piłat zapytał Go: Czy Ty jesteś królem Żydów? On zaś odpowiedział: Ty to mówisz.
+1046|23|4|Ait autem Pilatus ad principes sacerdotum et turbas: “ Nihil invenio causae in hoc homine ”.|Piłat rzekł do arcykapłanów i tłumów: Nie znajduję w tym człowieku żadnej winy.
+1047|23|5|At illi invalescebant dicentes: “ Commovet populum docens per universam Iudaeam et in cipiens a Galilaea usque huc! ”.|Oni zaś nalegali: Podburza lud, nauczając po całej Judei, zaczynając od Galilei aż tutaj.
+1048|23|6|Pilatus autem audiens interrogavit si homo Galilaeus esset;|Piłat, usłyszawszy o Galilei, zapytał, czy ten człowiek jest Galilejczykiem.
+1049|23|7|et ut cognovit quod de Herodis potestate esset, remisit eum ad Herodem, qui et ipse Hierosolymis erat illis diebus.|A gdy się dowiedział, że podlega władzy Heroda, odesłał Go do Heroda, który także w owych dniach przebywał w Jerozolimie.
+1050|23|8|Herodes autem, viso Iesu, gavisus est valde; erat enim cupiens ex multo tempore videre eum, eo quod audiret de illo et sperabat signum aliquod videre ab eo fieri.|Herod, ujrzawszy Jezusa, bardzo się ucieszył, bo od dawna pragnął Go zobaczyć, słysząc o Nim wiele; i liczył, że zobaczy jakiś cud dokonany przez Niego.
+1051|23|9|Interrogabat autem illum multis sermonibus; at ipse nihil illi respondebat.|Zadawał Mu wiele pytań, lecz On nic mu nie odpowiadał.
+1052|23|10|Stabant etiam principes sacerdotum et scribae constanter accusantes eum.|Stali zaś arcykapłani i uczeni w Piśmie, oskarżając Go z uporem.
+1053|23|11|Sprevit autem illum Herodes cum exercitu suo et illusit indutum veste alba et remisit ad Pilatum.|Herod wraz ze swoimi żołnierzami wzgardził Nim, wyśmiewał się z Niego, włożył na Niego białą szatę i odesłał do Piłata.
+1054|23|12|Facti sunt autem amici inter se Herodes et Pilatus in ipsa die; nam antea inimici erant ad invicem.|Tego dnia Herod i Piłat zaprzyjaźnili się ze sobą; dotąd byli wrogami.
+1055|23|13|Pilatus autem, convocatis principibus sacerdotum et magistratibus et plebe,|Piłat zwołał arcykapłanów, zwierzchników i lud,
+1056|23|14|dixit ad illos: “ Obtulistis mihi hunc hominem quasi avertentem populum, et ecce ego coram vobis interrogans nullam causam inveni in homine isto ex his, in quibus eum accusatis,|i rzekł do nich: Przyprowadziliście do mnie tego człowieka jako podburzającego lud; a oto ja przesłuchałem go wobec was i nie znalazłem w Nim winy w tym, o co Go oskarżacie.
+1057|23|15|sed neque Herodes; remisit enim illum ad nos. Et ecce nihil dignum morte actum est ei.|Także Herod, bo odesłał Go do nas; oto nic godnego śmierci nie zostało przez Niego uczynione.
+1058|23|16|Emendatum ergo illum dimittam.|Ukarzę Go więc i uwolnię.
+1059|23|17|Necesse autem habebat dimittere eis per festum unum.|Musiał im bowiem na święto uwolnić jednego.
+1060|23|18|Exclamavit autem universa turba dicens: “ Tolle hunc et dimitte nobis Barabbam! ”,|Lecz cały tłum wołał: Precz z tym! Uwolnij nam Barabasza!
+1061|23|19|qui erat propter seditionem quandam factam in civitate et homicidium missus in carcerem.|Ten został wtrącony do więzienia za pewne powstanie w mieście i zabójstwo.
+1062|23|20|Iterum autem Pilatus locutus est ad illos volens dimittere Iesum,|Piłat znowu przemawiał do nich, chcąc uwolnić Jezusa.
+1063|23|21|at illi succlamabant dicentes: “ Crucifige, crucifige illum! ”.|Oni jednak wołali: Ukrzyżuj, ukrzyżuj Go!
+1064|23|22|Ille autem tertio dixit ad illos: “ Quid enim mali fecit iste? Nullam causam mortis invenio in eo; corripiam ergo illum et dimittam ”.|On po raz trzeci rzekł do nich: Cóż złego uczynił ten człowiek? Nie znajduję w Nim winy zasługującej na śmierć; ukarzę Go więc i wypuszczę.
+1065|23|23|At illi instabant vocibus magnis postulantes, ut crucifigeretur, et invalescebant voces eorum.|Lecz oni nalegali donośnymi głosami, domagając się, aby został ukrzyżowany, i krzyki ich wzmagały się.
+1066|23|24|Et Pilatus adiudicavit fieri petitionem eorum:|Piłat zdecydował, że spełni ich żądanie:
+1067|23|25|dimisit autem eum, qui propter seditionem et homicidium missus fuerat in carcerem, quem petebant; Iesum vero tradidit voluntati eorum.|uwolnił tego, który za bunt i zabójstwo był wtrącony do więzienia i którego się domagali; a Jezusa wydał na ich wolę.
+1068|23|26|Et cum abducerent eum, apprehenderunt Simonem quendam Cyrenensem venientem de villa et imposuerunt illi crucem portare post Iesum.|Gdy Go prowadzili, zatrzymali Szymona z Cyreny, który wracał z pola, i włożyli na niego krzyż, aby niósł go za Jezusem.
+1069|23|27|Sequebatur autem illum multa turba populi et mulierum, quae plangebant et lamentabant eum.|Szedł za Nim wielki tłum ludu i kobiet, które biły się w piersi i lamentowały nad Nim.
+1070|23|28|Conversus autem ad illas Iesus dixit: “ Filiae Ierusalem, nolite flere super me, sed super vos ipsas flete et super filios vestros,|Jezus zaś odwrócił się do nich i rzekł: Córki jerozolimskie, nie płaczcie nade Mną, ale nad sobą samymi i nad waszymi dziećmi,
+1071|23|29|quoniam ecce venient dies, in quibus dicent: “Beatae steriles et ventres, qui non genuerunt, et ubera, quae non lactaverunt!”.|bo oto nadejdą dni, w których powiedzą: Błogosławione niepłodne i łona, które nie rodziły, i piersi, które nie karmiły!
+1072|23|30|Tunc incipient dicere montibus: “Cadite super nos!”, et collibus: “Operite nos!”,|Wtedy zaczną mówić do gór: Padnijcie na nas! i do pagórków: Przykryjcie nas!
+1073|23|31|quia si in viridi ligno haec faciunt, in arido quid fiet? ”.|Bo jeśli z zielonym drzewem tak czynią, to z suchym co się stanie?
+1074|23|32|Ducebantur autem et alii duo nequam cum eo, ut interficerentur.|Prowadzono też dwóch innych złoczyńców, aby razem z Nim byli straceni.
+1075|23|33|Et postquam venerunt in locum, qui vocatur Calvariae, ibi crucifixerunt eum et latrones, unum a dextris et alterum a sinistris.|Gdy przyszli na miejsce zwane Czaszką, ukrzyżowali tam Jego oraz złoczyńców: jednego po prawej, a drugiego po lewej stronie.
+1076|23|34|Iesus autem dicebat: “ Pater, dimitte illis, non enim sciunt quid faciunt ”. Dividentes vero vestimenta eius miserunt sortes.|Jezus zaś mówił: Ojcze, przebacz im, bo nie wiedzą, co czynią. A oni dzielili Jego szaty, rzucając losy.
+1077|23|35|Et stabat populus exspectans. Et deridebant illum et principes dicentes: “ Alios salvos fecit; se salvum faciat, si hic est Christus Dei electus! ”.|Lud stał i przypatrywał się. Także przywódcy drwili z Niego, mówiąc: Innych wybawiał, niech wybawi siebie, jeśli jest Chrystusem, wybranym Bożym!
+1078|23|36|Illudebant autem ei et milites accedentes, acetum offerentes illi|Również żołnierze podchodzili, naśmiewali się z Niego i podawali Mu ocet,
+1079|23|37|et dicentes: “ Si tu es rex Iudaeorum, salvum te fac! ”.|mówiąc: Jeśli Ty jesteś królem Żydów, wybaw samego siebie!
+1080|23|38|Erat autem et superscriptio super illum: “ Hic est rex Iudaeorum ”.|Był też nad Nim napis: To jest król Żydów.
+1081|23|39|Unus autem de his, qui pendebant, latronibus blasphemabat eum dicens: “ Nonne tu es Christus? Salvum fac temetipsum et nos! ”.|Jeden z łotrów, którzy wisieli obok, urągał Mu: Czy Ty nie jesteś Mesjaszem? Wybaw siebie i nas!
+1082|23|40|Respondens autem alter increpabat illum dicens: “ Neque tu times Deum, quod in eadem damnatione es?|Lecz drugi, odpowiadając, upominał go: Ty nawet Boga się nie boisz, a jesteś skazany na tę samą karę?
+1083|23|41|Et nos quidem iuste, nam digna factis recipimus! Hic vero nihil mali gessit ”.|I my słusznie, bo otrzymujemy zapłatę za nasze uczynki; ten zaś nic złego nie uczynił.
+1084|23|42|Et dicebat: “ Iesu, memento mei, cum veneris in regnum tuum ”.|I mówił: Jezusie, wspomnij na mnie, gdy przyjdziesz do swego królestwa.
+1085|23|43|Et dixit illi: “ Amen dico tibi: Hodie mecum eris in paradiso ”.|On mu odpowiedział: Zaprawdę, powiadam ci: Dziś będziesz ze Mną w raju.
+1086|23|44|Et erat iam fere hora sexta, et tenebrae factae sunt in universa terra usque in horam nonam,|Było już około szóstej godziny i ciemność ogarnęła całą ziemię aż do godziny dziewiątej;
+1087|23|45|et obscuratus est sol, et velum templi scissum est medium.|słońce się zaćmiło, a zasłona świątyni rozdarła się na pół.
+1088|23|46|Et clamans voce magna Iesus ait: “ Pater, in manus tuas commendo spiritum meum ”; et haec dicens exspiravit.|Jezus zawołał donośnym głosem: Ojcze, w Twoje ręce polecam ducha mego. I wypowiedziawszy to, wyzionął ducha.
+1089|23|47|Videns autem centurio, quod factum fuerat, glorificavit Deum dicens: “ Vere hic homo iustus erat! ”.|Setnik, widząc, co się stało, wielbił Boga, mówiąc: Naprawdę ten człowiek był sprawiedliwy!
+1090|23|48|Et omnis turba eorum, qui simul aderant ad spectaculum istud et videbant, quae fiebant, percutientes pectora sua revertebantur.|Także cały tłum, który się zebrał na to widowisko, widząc to, co się działo, wracał bijąc się w piersi.
+1091|23|49|Stabant autem omnes noti eius a longe et mulieres, quae secutae erant eum a Galilaea, haec videntes.|Wszyscy znajomi Jego oraz kobiety, które Mu towarzyszyły z Galilei, stały z daleka i na to patrzyły.
+1092|23|50|Et ecce vir nomine Ioseph, qui erat decurio, vir bonus et iustus|A oto mąż imieniem Józef, członek Rady, człowiek dobry i sprawiedliwy,
+1093|23|51|Hic non consenserat consilio et actibus eorum — ab Arimathaea civitate Iudaeorum, qui exspectabat regnum Dei,|który nie zgadzał się na ich zamiary i postępowanie; pochodził z miasta żydowskiego Arymatei i oczekiwał królestwa Bożego.
+1094|23|52|hic accessit ad Pilatum et petiit corpus Iesu|Ten udał się do Piłata i poprosił o ciało Jezusa.
+1095|23|53|et depositum involvit sindone et posuit eum in monumento exciso, in quo nondum quisquam positus fuerat.|Zdjął je, owinął w płótno i złożył w grobie wykutym w skale, w którym jeszcze nikt nie był złożony.
+1096|23|54|Et dies erat Parasceves, et sabbatum illucescebat.|Był to dzień przygotowania i zaczynał się szabat.
+1097|23|55|Subsecutae autem mulieres, quae cum ipso venerant de Galilaea, viderunt monumentum et quemadmodum positum erat corpus eius;|Kobiety, które przyszły z Jezusem z Galilei, szły za nimi, widziały grób i jak było złożone Jego ciało;
+1098|23|56|et revertentes paraverunt aromata et unguenta et sabbato quidem siluerunt secundum mandatum.|a wróciwszy, przygotowały wonności i olejki. W szabat zaś odpoczywały według przykazania.
+1099|24|1|Prima autem sabbatorum, valde diluculo venerunt ad monumentum portantes, quae paraverant, aromata.|Pierwszego dnia tygodnia, bardzo wcześnie rano, przyszły do grobu, niosąc przygotowane wonności.
+1100|24|2|Et invenerunt lapidem revolutum a monumento;|Znalazły kamień odsunięty od grobu.
+1101|24|3|et ingressae non invenerunt corpus Domini Iesu.|Weszły, ale nie znalazły ciała Pana Jezusa.
+1102|24|4|Et factum est, dum mente haesitarent de isto, ecce duo viri steterunt secus illas in veste fulgenti.|Gdy się zastanawiały nad tym, oto stanęło przy nich dwóch mężów w lśniącej szacie.
+1103|24|5|Cum timerent autem et declinarent vultum in terram, dixerunt ad illas: “ Quid quaeritis viventem cum mortuis?|Przestraszone i pochylające twarze ku ziemi, usłyszały: Czemu szukacie Żyjącego wśród umarłych?
+1104|24|6|Non est hic, sed surrexit. Recordamini qualiter locutus est vobis, cum adhuc in Galilaea esset,|Nie ma Go tutaj, lecz zmartwychwstał. Przypomnijcie sobie, jak mówił do was, gdy był jeszcze w Galilei:
+1105|24|7|dicens: “Oportet Filium hominis tradi in manus hominum peccatorum et crucifigi et die tertia resurgere” ”.|Syn Człowieczy musi być wydany w ręce grzeszników, być ukrzyżowany i trzeciego dnia zmartwychwstać.
+1106|24|8|Et recordatae sunt verborum eius|I przypomniały sobie Jego słowa.
+1107|24|9|et regressae a monumento nuntiaverunt haec omnia illis Undecim et ceteris omnibus.|A wróciwszy od grobu, oznajmiły to wszystko Jedenastu i wszystkim innym.
+1108|24|10|Erat autem Maria Magdalene et Ioanna et Maria Iacobi; et ceterae cum eis dicebant ad apostolos haec.|Były to: Maria Magdalena, Joanna i Maria, matka Jakuba; również inne z nimi mówiły to apostołom.
+1109|24|11|Et visa sunt ante illos sicut deliramentum verba ista, et non credebant illis.|Lecz słowa te wydały się im czczym bredzeniem i nie wierzyli im.
+1110|24|12|Petrus autem surgens cucurrit ad monumentum et procumbens videt linteamina sola; et rediit ad sua mirans, quod factum fuerat.|Piotr jednak wstał, pobiegł do grobu i pochyliwszy się, zobaczył same płótna. I wrócił do siebie, dziwiąc się temu, co się stało.
+1111|24|13|Et ecce duo ex illis ibant ipsa die in castellum, quod erat in spatio stadiorum sexaginta ab Ierusalem nomine Emmaus;|Tego samego dnia dwaj z nich szli do wsi zwanej Emaus, oddalonej o sześćdziesiąt stadiów od Jerozolimy,
+1112|24|14|et ipsi loquebantur ad invicem de his omnibus, quae acciderant.|i rozmawiali ze sobą o wszystkim, co się wydarzyło.
+1113|24|15|Et factum est, dum fabularentur et secum quaererent, et ipse Iesus appropinquans ibat cum illis;|Gdy tak rozmawiali i rozważali, sam Jezus przybliżył się i szedł z nimi;
+1114|24|16|oculi autem illorum tenebantur, ne eum agnoscerent.|lecz oczy ich były zasłonięte, tak że Go nie poznali.
+1115|24|17|Et ait ad illos: “ Qui sunt hi sermones, quos confertis ad invicem ambulantes? ”. Et steterunt tristes.|On zapytał ich: O czym to rozprawiacie w drodze, że jesteście smutni? Oni stanęli zasmuceni.
+1116|24|18|Et respondens unus, cui nomen Cleopas, dixit ei: “ Tu solus peregrinus es in Ierusalem et non cognovisti, quae facta sunt in illa his diebus? ”.|Odpowiedział jeden z nich, imieniem Kleofas: Czy Ty sam jesteś tak obcy w Jerozolimie, że nie wiesz, co się w niej tych dni stało?
+1117|24|19|Quibus ille dixit: “ Quae? ”. Et illi dixerunt ei: “ De Iesu Nazareno, qui fuit vir propheta, potens in opere et sermone coram Deo et omni populo;|On zapytał: A cóż takiego? Odpowiedzieli: O Jezusie Nazarejczyku, który był prorokiem mocnym w czynie i słowie przed Bogiem i całym ludem;
+1118|24|20|et quomodo eum tradiderunt summi sacerdotes et principes nostri in damnationem mortis et crucifixerunt eum.|jak Go wydali arcykapłani i nasi przywódcy na skazanie na śmierć i ukrzyżowali.
+1119|24|21|Nos autem sperabamus, quia ipse esset redempturus Israel; at nunc super haec omnia tertia dies hodie quod haec facta sunt.|A myśmy się spodziewali, że On to właśnie wybawi Izraela. Ale przy tym wszystkim minął już trzeci dzień od tych wydarzeń.
+1120|24|22|Sed et mulieres quaedam ex nostris terruerunt nos, quae ante lucem fuerunt ad monumentum|Lecz również pewne kobiety z naszego grona zaskoczyły nas: były wczesnym rankiem przy grobie,
+1121|24|23|et, non invento corpore eius, venerunt dicentes se etiam visionem angelorum vidisse, qui dicunt eum vivere.|a nie znalazłszy Jego ciała, przyszły mówiąc, że widziały zjawę aniołów, którzy mówią, że On żyje.
+1122|24|24|Et abierunt quidam ex nostris ad monumentum et ita invenerunt, sicut mulieres dixerunt, ipsum vero non viderunt ”.|Niektórzy z naszych poszli do grobu i zastali wszystko tak, jak mówiły kobiety, ale Jego samego nie widzieli.
+1123|24|25|Et ipse dixit ad eos: “ O stulti et tardi corde ad credendum in omnibus, quae locuti sunt Prophetae!|On zaś rzekł do nich: O nierozumni i ociężali w sercu, by wierzyć wszystkiemu, co mówili prorocy!
+1124|24|26|Nonne haec oportuit pati Christum et intrare in gloriam suam? ”.|Czyż Chrystus nie musiał tego wycierpieć i wejść do swojej chwały?
+1125|24|27|Et incipiens a Moyse et omnibus Prophetis interpretabatur illis in omnibus Scripturis, quae de ipso erant.|I zaczynając od Mojżesza i wszystkich Proroków, wykładał im to, co o Nim było napisane we wszystkich Pismach.
+1126|24|28|Et appropinquaverunt castello, quo ibant, et ipse se finxit longius ire.|Gdy zbliżyli się do wsi, dokąd szli, udał, że pójdzie dalej.
+1127|24|29|Et coegerunt illum dicentes: “ Mane nobiscum, quoniam advesperascit, et inclinata est iam dies ”. Et intravit, ut maneret cum illis.|Lecz oni przymusili Go, mówiąc: Zostań z nami, bo zbliża się wieczór i dzień już się chyli ku końcowi. Wszedł więc, aby zostać z nimi.
+1128|24|30|Et factum est, dum recumberet cum illis, accepit panem et benedixit ac fregit et porrigebat illis.|Gdy zasiadł z nimi do stołu, wziął chleb, pobłogosławił, połamał i podawał im.
+1129|24|31|Et aperti sunt oculi eorum, et cognoverunt eum; et ipse evanuit ab eis.|Wtedy otworzyły się ich oczy i poznali Go; ale On zniknął im z oczu.
+1130|24|32|Et dixerunt ad invicem: “ Nonne cor nostrum ardens erat in nobis, dum loqueretur nobis in via et aperiret nobis Scripturas? ”.|I mówili do siebie: Czy serce nasze nie płonęło w nas, gdy mówił do nas w drodze i wykładał nam Pisma?
+1131|24|33|Et surgentes eadem hora regressi sunt in Ierusalem et invenerunt congregatos Undecim et eos, qui cum ipsis erant,|I zaraz wstawszy, wrócili do Jerozolimy i zastali zgromadzonych Jedenastu oraz tych, którzy z nimi byli,
+1132|24|34|dicentes: “ Surrexit Dominus vere et apparuit Simoni ”.|którzy mówili: Pan naprawdę zmartwychwstał i ukazał się Szymonowi.
+1133|24|35|Et ipsi narrabant, quae gesta erant in via, et quomodo cognoverunt eum in fractione panis.|A oni opowiadali, co się stało w drodze i jak Go poznali przy łamaniu chleba.
+1134|24|36|Dum haec autem loquuntur, ipse stetit in medio eorum et dicit eis: “ Pax vobis! ”.|Gdy o tym rozmawiali, sam Jezus stanął pośród nich i rzekł: Pokój wam!
+1135|24|37|Conturbati vero et conterriti existimabant se spiritum videre.|Oni zaś przerażeni i zlęknieni sądzili, że widzą ducha.
+1136|24|38|Et dixit eis: “ Quid turbati estis, et quare cogitationes ascendunt in corda vestra?|On zaś rzekł do nich: Czemu jesteście zmieszani i czemu takie wątpliwości powstają w waszych sercach?
+1137|24|39|Videte manus meas et pedes meos, quia ipse ego sum! Palpate me et videte, quia spiritus carnem et ossa non habet, sicut me videtis habere ”.|Spojrzyjcie na moje ręce i nogi, bo to Ja jestem. Dotknijcie Mnie i zobaczcie, gdyż duch nie ma ciała i kości, jak widzicie, że Ja mam.
+1138|24|40|Et cum hoc dixisset, ostendit eis manus et pedes.|A gdy to powiedział, pokazał im ręce i nogi.
+1139|24|41|Adhuc autem illis non credentibus prae gaudio et mirantibus, dixit eis: “ Habetis hic aliquid, quod manducetur? ”.|Lecz gdy oni z radości jeszcze nie wierzyli i dziwili się, rzekł do nich: Macie tu coś do jedzenia?
+1140|24|42|At illi obtulerunt ei partem piscis assi.|Podali Mu kawałek pieczonej ryby.
+1141|24|43|Et sumens, coram eis manducavit.|On wziął i jadł na ich oczach.
+1142|24|44|Et dixit ad eos: “ Haec sunt verba, quae locutus sum ad vos, cum adhuc essem vobiscum, quoniam necesse est impleri omnia, quae scripta sunt in Lege Moysis et Prophetis et Psalmis de me ”.|I rzekł do nich: To są słowa, które mówiłem do was, gdy jeszcze byłem z wami: Musi się wypełnić wszystko, co o Mnie napisano w Prawie Mojżesza, u Proroków i w Psalmach.
+1143|24|45|Tunc aperuit illis sensum, ut intellegerent Scripturas.|Wtedy otworzył im umysły, aby rozumieli Pisma.
+1144|24|46|Et dixit eis: “ Sic scriptum est, Christum pati et resurgere a mortuis die tertia,|I rzekł do nich: Tak jest napisane: Chrystus będzie cierpiał i trzeciego dnia zmartwychwstanie;
+1145|24|47|et praedicari in nomine eius paenitentiam in remissionem peccatorum in omnes gentes, incipientibus ab Ierusalem.|i w imieniu Jego będzie głoszone nawrócenie dla odpuszczenia grzechów wszystkim narodom, począwszy od Jerozolimy.
+1146|24|48|Vos estis testes horum.|Wy jesteście świadkami tych rzeczy.
+1147|24|49|Et ecce ego mitto promissum Patris mei in vos; vos autem sedete in civitate, quoadusque induamini virtutem ex alto ”.|A oto Ja zsyłam na was obietnicę Ojca mego; wy zaś pozostańcie w mieście, aż będziecie przyobleczeni mocą z wysoka.
+1148|24|50|Eduxit autem eos foras usque in Bethaniam et, elevatis manibus suis, benedixit eis.|Potem wyprowadził ich aż do Betanii i podniósłszy ręce, błogosławił ich.
+1149|24|51|Et factum est, dum benediceret illis, recessit ab eis et ferebatur in caelum.|Gdy ich błogosławił, oddalił się od nich i został uniesiony do nieba.
+1150|24|52|Et ipsi adoraverunt eum et regressi sunt in Ierusalem cum gaudio magno|Oni oddali Mu pokłon i wrócili do Jerozolimy z wielką radością,
+1151|24|53|et erant semper in templo benedicentes Deum.|i byli zawsze w świątyni, wielbiąc Boga.

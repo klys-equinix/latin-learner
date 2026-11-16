@@ -1,0 +1,943 @@
+[
+ {
+  "nr": 581,
+  "rozdzial": 12,
+  "werset": 15,
+  "idiomy": []
+ },
+ {
+  "nr": 582,
+  "rozdzial": 12,
+  "werset": 16,
+  "idiomy": []
+ },
+ {
+  "nr": 583,
+  "rozdzial": 12,
+  "werset": 17,
+  "idiomy": [
+   {
+    "lacina": "cogitabat intra se",
+    "tlumaczenie": "rozważał w duchu",
+    "uwaga": "Semityzm: intra se = w sobie."
+   }
+  ]
+ },
+ {
+  "nr": 584,
+  "rozdzial": 12,
+  "werset": 18,
+  "idiomy": []
+ },
+ {
+  "nr": 585,
+  "rozdzial": 12,
+  "werset": 19,
+  "idiomy": [
+   {
+    "lacina": "dicam animae meae",
+    "tlumaczenie": "powiem sobie",
+    "uwaga": "Dusza (anima) oznacza tu osobę, czyli „sobie”."
+   },
+   {
+    "lacina": "requiesce, comede, bibe, epulare",
+    "tlumaczenie": "używaj życia, korzystaj z dobrobytu",
+    "uwaga": "Formuła beztroskiej hulanki."
+   }
+  ]
+ },
+ {
+  "nr": 586,
+  "rozdzial": 12,
+  "werset": 20,
+  "idiomy": [
+   {
+    "lacina": "animam tuam repetunt a te",
+    "tlumaczenie": "zażądają od ciebie życia, czyli umrzesz",
+    "uwaga": "Bezosobowe „repetunt” to omówienie Bożej woli."
+   }
+  ]
+ },
+ {
+  "nr": 587,
+  "rozdzial": 12,
+  "werset": 21,
+  "idiomy": [
+   {
+    "lacina": "in Deum dives",
+    "tlumaczenie": "bogaty w oczach Boga",
+    "uwaga": "Semicka konstrukcja z in + biernik."
+   }
+  ]
+ },
+ {
+  "nr": 588,
+  "rozdzial": 12,
+  "werset": 22,
+  "idiomy": []
+ },
+ {
+  "nr": 589,
+  "rozdzial": 12,
+  "werset": 23,
+  "idiomy": []
+ },
+ {
+  "nr": 590,
+  "rozdzial": 12,
+  "werset": 24,
+  "idiomy": []
+ },
+ {
+  "nr": 591,
+  "rozdzial": 12,
+  "werset": 25,
+  "idiomy": []
+ },
+ {
+  "nr": 592,
+  "rozdzial": 12,
+  "werset": 26,
+  "idiomy": []
+ },
+ {
+  "nr": 593,
+  "rozdzial": 12,
+  "werset": 27,
+  "idiomy": []
+ },
+ {
+  "nr": 594,
+  "rozdzial": 12,
+  "werset": 28,
+  "idiomy": [
+   {
+    "lacina": "pusillae fidei",
+    "tlumaczenie": "ludzie małej wiary",
+    "uwaga": "Zwrot utrwalony, zwrot do uczniów."
+   }
+  ]
+ },
+ {
+  "nr": 595,
+  "rozdzial": 12,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 596,
+  "rozdzial": 12,
+  "werset": 30,
+  "idiomy": []
+ },
+ {
+  "nr": 597,
+  "rozdzial": 12,
+  "werset": 31,
+  "idiomy": []
+ },
+ {
+  "nr": 598,
+  "rozdzial": 12,
+  "werset": 32,
+  "idiomy": [
+   {
+    "lacina": "pusillus grex",
+    "tlumaczenie": "mała trzoda, czyli wspólnota uczniów",
+    "uwaga": "Obraz pasterski."
+   }
+  ]
+ },
+ {
+  "nr": 599,
+  "rozdzial": 12,
+  "werset": 33,
+  "idiomy": [
+   {
+    "lacina": "date eleemosynam",
+    "tlumaczenie": "dawajcie jałmużnę",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 600,
+  "rozdzial": 12,
+  "werset": 34,
+  "idiomy": [
+   {
+    "lacina": "ubi enim thesaurus vester est, ibi et cor vestrum erit",
+    "tlumaczenie": "to, co cenisz najbardziej, kieruje twoim sercem",
+    "uwaga": "Przysłowie."
+   }
+  ]
+ },
+ {
+  "nr": 601,
+  "rozdzial": 12,
+  "werset": 35,
+  "idiomy": [
+   {
+    "lacina": "Sint lumbi vestri praecincti",
+    "tlumaczenie": "bądźcie gotowi do działania",
+    "uwaga": "Obraz przepasanych bioder do drogi lub pracy."
+   }
+  ]
+ },
+ {
+  "nr": 602,
+  "rozdzial": 12,
+  "werset": 36,
+  "idiomy": []
+ },
+ {
+  "nr": 603,
+  "rozdzial": 12,
+  "werset": 37,
+  "idiomy": [
+   {
+    "lacina": "Amen dico vobis",
+    "tlumaczenie": "zaprawdę powiadam wam",
+    "uwaga": "Formuła uroczystego zapewnienia."
+   }
+  ]
+ },
+ {
+  "nr": 604,
+  "rozdzial": 12,
+  "werset": 38,
+  "idiomy": []
+ },
+ {
+  "nr": 605,
+  "rozdzial": 12,
+  "werset": 39,
+  "idiomy": [
+   {
+    "lacina": "pater familias",
+    "tlumaczenie": "gospodarz domu",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 606,
+  "rozdzial": 12,
+  "werset": 40,
+  "idiomy": [
+   {
+    "lacina": "Filius hominis",
+    "tlumaczenie": "Syn Człowieczy, tytuł mesjański",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 607,
+  "rozdzial": 12,
+  "werset": 41,
+  "idiomy": []
+ },
+ {
+  "nr": 608,
+  "rozdzial": 12,
+  "werset": 42,
+  "idiomy": []
+ },
+ {
+  "nr": 609,
+  "rozdzial": 12,
+  "werset": 43,
+  "idiomy": []
+ },
+ {
+  "nr": 610,
+  "rozdzial": 12,
+  "werset": 44,
+  "idiomy": []
+ },
+ {
+  "nr": 611,
+  "rozdzial": 12,
+  "werset": 45,
+  "idiomy": [
+   {
+    "lacina": "in corde suo",
+    "tlumaczenie": "w myślach",
+    "uwaga": "Semityzm."
+   }
+  ]
+ },
+ {
+  "nr": 612,
+  "rozdzial": 12,
+  "werset": 46,
+  "idiomy": [
+   {
+    "lacina": "dividet eum",
+    "tlumaczenie": "surowo go ukarze",
+    "uwaga": "Dosł. rozetnie; biblijna kara."
+   }
+  ]
+ },
+ {
+  "nr": 613,
+  "rozdzial": 12,
+  "werset": 47,
+  "idiomy": [
+   {
+    "lacina": "vapulabit multis",
+    "tlumaczenie": "dostanie wiele batów",
+    "uwaga": "Multis to tu rzeczownik ukryty: ciosami."
+   }
+  ]
+ },
+ {
+  "nr": 614,
+  "rozdzial": 12,
+  "werset": 48,
+  "idiomy": []
+ },
+ {
+  "nr": 615,
+  "rozdzial": 12,
+  "werset": 49,
+  "idiomy": [
+   {
+    "lacina": "Ignem veni mittere in terram",
+    "tlumaczenie": "przyszedłem wzniecić na świecie ogień sądu i próby",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 616,
+  "rozdzial": 12,
+  "werset": 50,
+  "idiomy": [
+   {
+    "lacina": "habeo baptizari",
+    "tlumaczenie": "czeka mnie chrzest męki",
+    "uwaga": "Metafora męki i śmierci."
+   }
+  ]
+ },
+ {
+  "nr": 617,
+  "rozdzial": 12,
+  "werset": 51,
+  "idiomy": []
+ },
+ {
+  "nr": 618,
+  "rozdzial": 12,
+  "werset": 52,
+  "idiomy": []
+ },
+ {
+  "nr": 619,
+  "rozdzial": 12,
+  "werset": 53,
+  "idiomy": []
+ },
+ {
+  "nr": 620,
+  "rozdzial": 12,
+  "werset": 54,
+  "idiomy": []
+ },
+ {
+  "nr": 621,
+  "rozdzial": 12,
+  "werset": 55,
+  "idiomy": []
+ },
+ {
+  "nr": 622,
+  "rozdzial": 12,
+  "werset": 56,
+  "idiomy": [
+   {
+    "lacina": "faciem terrae et caeli",
+    "tlumaczenie": "wygląd ziemi i nieba, znaki pogody",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 623,
+  "rozdzial": 12,
+  "werset": 57,
+  "idiomy": []
+ },
+ {
+  "nr": 624,
+  "rozdzial": 12,
+  "werset": 58,
+  "idiomy": [
+   {
+    "lacina": "da operam liberari",
+    "tlumaczenie": "postaraj się uwolnić",
+    "uwaga": "Wyrażenie prawnicze."
+   }
+  ]
+ },
+ {
+  "nr": 625,
+  "rozdzial": 12,
+  "werset": 59,
+  "idiomy": [
+   {
+    "lacina": "novissimum minutum",
+    "tlumaczenie": "ostatni grosz",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 626,
+  "rozdzial": 13,
+  "werset": 1,
+  "idiomy": []
+ },
+ {
+  "nr": 627,
+  "rozdzial": 13,
+  "werset": 2,
+  "idiomy": []
+ },
+ {
+  "nr": 628,
+  "rozdzial": 13,
+  "werset": 3,
+  "idiomy": [
+   {
+    "lacina": "paenitentiam egeritis",
+    "tlumaczenie": "nawrócicie się",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 629,
+  "rozdzial": 13,
+  "werset": 4,
+  "idiomy": []
+ },
+ {
+  "nr": 630,
+  "rozdzial": 13,
+  "werset": 5,
+  "idiomy": []
+ },
+ {
+  "nr": 631,
+  "rozdzial": 13,
+  "werset": 6,
+  "idiomy": []
+ },
+ {
+  "nr": 632,
+  "rozdzial": 13,
+  "werset": 7,
+  "idiomy": [
+   {
+    "lacina": "Ut quid",
+    "tlumaczenie": "po co",
+    "uwaga": "Kalka z greki."
+   }
+  ]
+ },
+ {
+  "nr": 633,
+  "rozdzial": 13,
+  "werset": 8,
+  "idiomy": []
+ },
+ {
+  "nr": 634,
+  "rozdzial": 13,
+  "werset": 9,
+  "idiomy": []
+ },
+ {
+  "nr": 635,
+  "rozdzial": 13,
+  "werset": 10,
+  "idiomy": []
+ },
+ {
+  "nr": 636,
+  "rozdzial": 13,
+  "werset": 11,
+  "idiomy": [
+   {
+    "lacina": "spiritum infirmitatis",
+    "tlumaczenie": "chorobę wywołaną złym duchem",
+    "uwaga": "Semityzm."
+   }
+  ]
+ },
+ {
+  "nr": 637,
+  "rozdzial": 13,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 638,
+  "rozdzial": 13,
+  "werset": 13,
+  "idiomy": []
+ },
+ {
+  "nr": 639,
+  "rozdzial": 13,
+  "werset": 14,
+  "idiomy": []
+ },
+ {
+  "nr": 640,
+  "rozdzial": 13,
+  "werset": 15,
+  "idiomy": []
+ },
+ {
+  "nr": 641,
+  "rozdzial": 13,
+  "werset": 16,
+  "idiomy": [
+   {
+    "lacina": "filiam Abrahae",
+    "tlumaczenie": "Żydówka, członkini narodu wybranego",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 642,
+  "rozdzial": 13,
+  "werset": 17,
+  "idiomy": []
+ },
+ {
+  "nr": 643,
+  "rozdzial": 13,
+  "werset": 18,
+  "idiomy": []
+ },
+ {
+  "nr": 644,
+  "rozdzial": 13,
+  "werset": 19,
+  "idiomy": [
+   {
+    "lacina": "volucres caeli",
+    "tlumaczenie": "ptaki niebieskie",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 645,
+  "rozdzial": 13,
+  "werset": 20,
+  "idiomy": []
+ },
+ {
+  "nr": 646,
+  "rozdzial": 13,
+  "werset": 21,
+  "idiomy": []
+ },
+ {
+  "nr": 647,
+  "rozdzial": 13,
+  "werset": 22,
+  "idiomy": []
+ },
+ {
+  "nr": 648,
+  "rozdzial": 13,
+  "werset": 23,
+  "idiomy": []
+ },
+ {
+  "nr": 649,
+  "rozdzial": 13,
+  "werset": 24,
+  "idiomy": []
+ },
+ {
+  "nr": 650,
+  "rozdzial": 13,
+  "werset": 25,
+  "idiomy": [
+   {
+    "lacina": "pater familias",
+    "tlumaczenie": "gospodarz domu",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 651,
+  "rozdzial": 13,
+  "werset": 26,
+  "idiomy": []
+ },
+ {
+  "nr": 652,
+  "rozdzial": 13,
+  "werset": 27,
+  "idiomy": [
+   {
+    "lacina": "operarii iniquitatis",
+    "tlumaczenie": "czyniący zło",
+    "uwaga": "Semityzm."
+   }
+  ]
+ },
+ {
+  "nr": 653,
+  "rozdzial": 13,
+  "werset": 28,
+  "idiomy": [
+   {
+    "lacina": "fletus et stridor dentium",
+    "tlumaczenie": "rozpacz i żal potępionych",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 654,
+  "rozdzial": 13,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 655,
+  "rozdzial": 13,
+  "werset": 30,
+  "idiomy": [
+   {
+    "lacina": "novissimi, qui erunt primi",
+    "tlumaczenie": "ostatni staną się pierwszymi",
+    "uwaga": "Odwrócenie porządku w królestwie."
+   }
+  ]
+ },
+ {
+  "nr": 656,
+  "rozdzial": 13,
+  "werset": 31,
+  "idiomy": []
+ },
+ {
+  "nr": 657,
+  "rozdzial": 13,
+  "werset": 32,
+  "idiomy": [
+   {
+    "lacina": "vulpi illi",
+    "tlumaczenie": "temu przebiegłemu Herodowi",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 658,
+  "rozdzial": 13,
+  "werset": 33,
+  "idiomy": []
+ },
+ {
+  "nr": 659,
+  "rozdzial": 13,
+  "werset": 34,
+  "idiomy": [
+   {
+    "lacina": "quemadmodum avis nidum suum sub pinnis",
+    "tlumaczenie": "jak kwoka chroni pisklęta",
+    "uwaga": "Obraz opiekuńczej miłości."
+   }
+  ]
+ },
+ {
+  "nr": 660,
+  "rozdzial": 13,
+  "werset": 35,
+  "idiomy": [
+   {
+    "lacina": "in nomine Domini",
+    "tlumaczenie": "z mocy Pana",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 661,
+  "rozdzial": 14,
+  "werset": 1,
+  "idiomy": []
+ },
+ {
+  "nr": 662,
+  "rozdzial": 14,
+  "werset": 2,
+  "idiomy": []
+ },
+ {
+  "nr": 663,
+  "rozdzial": 14,
+  "werset": 3,
+  "idiomy": []
+ },
+ {
+  "nr": 664,
+  "rozdzial": 14,
+  "werset": 4,
+  "idiomy": []
+ },
+ {
+  "nr": 665,
+  "rozdzial": 14,
+  "werset": 5,
+  "idiomy": []
+ },
+ {
+  "nr": 666,
+  "rozdzial": 14,
+  "werset": 6,
+  "idiomy": []
+ },
+ {
+  "nr": 667,
+  "rozdzial": 14,
+  "werset": 7,
+  "idiomy": []
+ },
+ {
+  "nr": 668,
+  "rozdzial": 14,
+  "werset": 8,
+  "idiomy": []
+ },
+ {
+  "nr": 669,
+  "rozdzial": 14,
+  "werset": 9,
+  "idiomy": []
+ },
+ {
+  "nr": 670,
+  "rozdzial": 14,
+  "werset": 10,
+  "idiomy": []
+ },
+ {
+  "nr": 671,
+  "rozdzial": 14,
+  "werset": 11,
+  "idiomy": [
+   {
+    "lacina": "qui se exaltat, humiliabitur",
+    "tlumaczenie": "kto się wywyższa, zostanie poniżony",
+    "uwaga": "Przysłowie."
+   }
+  ]
+ },
+ {
+  "nr": 672,
+  "rozdzial": 14,
+  "werset": 12,
+  "idiomy": []
+ },
+ {
+  "nr": 673,
+  "rozdzial": 14,
+  "werset": 13,
+  "idiomy": []
+ },
+ {
+  "nr": 674,
+  "rozdzial": 14,
+  "werset": 14,
+  "idiomy": [
+   {
+    "lacina": "in resurrectione iustorum",
+    "tlumaczenie": "w dniu zmartwychwstania sprawiedliwych",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 675,
+  "rozdzial": 14,
+  "werset": 15,
+  "idiomy": [
+   {
+    "lacina": "manducabit panem in regno Dei",
+    "tlumaczenie": "będzie ucztował w królestwie Bożym",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 676,
+  "rozdzial": 14,
+  "werset": 16,
+  "idiomy": []
+ },
+ {
+  "nr": 677,
+  "rozdzial": 14,
+  "werset": 17,
+  "idiomy": []
+ },
+ {
+  "nr": 678,
+  "rozdzial": 14,
+  "werset": 18,
+  "idiomy": [
+   {
+    "lacina": "habe me excusatum",
+    "tlumaczenie": "uznaj, że jestem usprawiedliwiony",
+    "uwaga": "Grzeczna formuła odmowy."
+   }
+  ]
+ },
+ {
+  "nr": 679,
+  "rozdzial": 14,
+  "werset": 19,
+  "idiomy": []
+ },
+ {
+  "nr": 680,
+  "rozdzial": 14,
+  "werset": 20,
+  "idiomy": []
+ },
+ {
+  "nr": 681,
+  "rozdzial": 14,
+  "werset": 21,
+  "idiomy": [
+   {
+    "lacina": "pater familias",
+    "tlumaczenie": "gospodarz domu",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 682,
+  "rozdzial": 14,
+  "werset": 22,
+  "idiomy": []
+ },
+ {
+  "nr": 683,
+  "rozdzial": 14,
+  "werset": 23,
+  "idiomy": []
+ },
+ {
+  "nr": 684,
+  "rozdzial": 14,
+  "werset": 24,
+  "idiomy": []
+ },
+ {
+  "nr": 685,
+  "rozdzial": 14,
+  "werset": 25,
+  "idiomy": []
+ },
+ {
+  "nr": 686,
+  "rozdzial": 14,
+  "werset": 26,
+  "idiomy": [
+   {
+    "lacina": "non odit patrem suum",
+    "tlumaczenie": "nie przedkłada Mnie nad ojca",
+    "uwaga": "Semityzm: odium to mniejsze umiłowanie."
+   }
+  ]
+ },
+ {
+  "nr": 687,
+  "rozdzial": 14,
+  "werset": 27,
+  "idiomy": [
+   {
+    "lacina": "baiulat crucem suam",
+    "tlumaczenie": "dźwiga swój krzyż",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 688,
+  "rozdzial": 14,
+  "werset": 28,
+  "idiomy": []
+ },
+ {
+  "nr": 689,
+  "rozdzial": 14,
+  "werset": 29,
+  "idiomy": []
+ },
+ {
+  "nr": 690,
+  "rozdzial": 14,
+  "werset": 30,
+  "idiomy": []
+ },
+ {
+  "nr": 691,
+  "rozdzial": 14,
+  "werset": 31,
+  "idiomy": []
+ },
+ {
+  "nr": 692,
+  "rozdzial": 14,
+  "werset": 32,
+  "idiomy": []
+ },
+ {
+  "nr": 693,
+  "rozdzial": 14,
+  "werset": 33,
+  "idiomy": []
+ },
+ {
+  "nr": 694,
+  "rozdzial": 14,
+  "werset": 34,
+  "idiomy": []
+ },
+ {
+  "nr": 695,
+  "rozdzial": 14,
+  "werset": 35,
+  "idiomy": [
+   {
+    "lacina": "Qui habet aures audiendi, audiat",
+    "tlumaczenie": "kto rozumie, niech weźmie to sobie do serca",
+    "uwaga": ""
+   }
+  ]
+ },
+ {
+  "nr": 696,
+  "rozdzial": 15,
+  "werset": 1,
+  "idiomy": []
+ }
+]

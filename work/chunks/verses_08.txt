@@ -1,0 +1,116 @@
+813|18|18|Et interrogavit eum quidam princeps dicens: “ Magister bone, quid faciens vitam aeternam possidebo? ”.|Pewien zwierzchnik zapytał Go: Nauczycielu dobry, co mam czynić, aby odziedziczyć życie wieczne?
+814|18|19|Dixit autem ei Iesus: “ Quid me dicis bonum? Nemo bonus nisi solus Deus.|Jezus rzekł do niego: Czemu nazywasz Mnie dobrym? Nikt nie jest dobry, tylko sam Bóg.
+815|18|20|Mandata nosti: non moechaberis, non occides, non furtum facies, non falsum testimonium dices, honora patrem tuum et matrem ”.|Znasz przykazania: Nie cudzołóż, nie zabijaj, nie kradnij, nie zeznawaj fałszywie, czcij ojca swego i matkę.
+816|18|21|Qui ait: “ Haec omnia custodivi a iuventute ”.|On odpowiedział: Tego wszystkiego przestrzegam od młodości.
+817|18|22|Quo audito, Iesus ait ei: “ Adhuc unum tibi deest: omnia, quaecumque habes, vende et da pauperibus et habebis thesaurum in caelo: et veni, sequere me ”.|Gdy to usłyszał Jezus, rzekł do niego: Jednego ci jeszcze brak: sprzedaj wszystko, co masz, i rozdaj ubogim, a będziesz miał skarb w niebie; potem chodź i naśladuj Mnie.
+818|18|23|His ille auditis, contristatus est, quia dives erat valde.|On zaś, usłyszawszy to, zasmucił się, bo był bardzo bogaty.
+819|18|24|Videns autem illum Iesus tristem factum dixit: “ Quam difficile, qui pecunias habent, in regnum Dei intrant.|Jezus, widząc go smutnego, rzekł: Jakże trudno ci, którzy mają majątek, wejść do królestwa Bożego!
+820|18|25|Facilius est enim camelum per foramen acus transire, quam divitem intrare in regnum Dei ”.|Łatwiej bowiem wielbłądowi przejść przez ucho igielne, niż bogatemu wejść do królestwa Bożego.
+821|18|26|Et dixerunt, qui audiebant: “ Et quis potest salvus fieri? ”.|A ci, którzy to słyszeli, zapytali: Któż zatem może być zbawiony?
+822|18|27|Ait autem illis: “ Quae impossibilia sunt apud homi nes, possibilia sunt apud Deum ”.|On zaś odpowiedział: To, co u ludzi niemożliwe, u Boga jest możliwe.
+823|18|28|Ait autem Petrus: “ Ecce nos dimisimus nostra et secuti sumus te ”.|Piotr rzekł: Oto my opuściliśmy wszystko i poszliśmy za Tobą.
+824|18|29|Qui dixit eis: “ Amen dico vobis: Nemo est, qui reliquit domum aut uxorem aut fratres aut parentes aut filios propter regnum Dei,|On zaś rzekł do nich: Zaprawdę, powiadam wam: Nie ma nikogo, kto by dla królestwa Bożego opuścił dom, żonę, braci, rodziców albo dzieci,
+825|18|30|et non recipiat multo plura in hoc tempore et in saeculo venturo vitam aeternam ”.|który by nie otrzymał znacznie więcej w tym czasie, a w przyszłym świecie życia wiecznego.
+826|18|31|Assumpsit autem Duodecim et ait illis: “ Ecce ascendimus Ierusalem, et consummabuntur omnia, quae scripta sunt per Prophetas de Filio hominis:|Wziął też do siebie Dwunastu i rzekł do nich: Oto idziemy do Jerozolimy, i wypełni się wszystko, co zostało napisane przez proroków o Synu Człowieczym.
+827|18|32|tradetur enim gentibus et illudetur et contumeliis afficietur et conspuetur;|Zostanie bowiem wydany poganom, wyśmiany, znieważony i opluty;
+828|18|33|et, postquam flagellaverint, occident eum, et die tertia resurget ”.|a gdy Go ubiczują, zabiją; a trzeciego dnia zmartwychwstanie.
+829|18|34|Et ipsi nihil horum intellexerunt; et erat verbum istud absconditum ab eis, et non intellegebant, quae dicebantur.|Lecz oni nic z tego nie zrozumieli: słowo to było przed nimi zakryte i nie pojmowali, o czym mówił.
+830|18|35|Factum est autem, cum appropinquaret Iericho, caecus quidam sedebat secus viam mendicans.|Gdy zbliżał się do Jerycha, pewien niewidomy siedział przy drodze i żebrał.
+831|18|36|Et cum audiret turbam praetereuntem, interrogabat quid hoc esset.|Usłyszawszy tłum, który przechodził, pytał, co to jest.
+832|18|37|Dixerunt autem ei: “ Iesus Nazarenus transit ”.|Powiedziano mu, że przechodzi Jezus Nazarejczyk.
+833|18|38|Et clamavit dicens: “ Iesu, fili David, miserere mei! ”.|Wtedy zawołał: Jezusie, Synu Dawida, zmiłuj się nade mną!
+834|18|39|Et qui praeibant, increpabant eum, ut taceret; ipse vero multo magis clamabat: “ Fili David, miserere mei! ”.|Ci, którzy szli przodem, karcili go, aby milczał; on jednak jeszcze głośniej wołał: Synu Dawida, zmiłuj się nade mną!
+835|18|40|Stans autem Iesus iussit illum adduci ad se. Et cum appropinquasset, interrogavit illum:|Jezus zatrzymał się i kazał go przyprowadzić. Gdy się zbliżył, zapytał go:
+836|18|41|“ Quid tibi vis faciam? ”. At ille dixit: “ Domine, ut videam ”.|Co chcesz, abym ci uczynił? A on rzekł: Panie, żebym przejrzał.
+837|18|42|Et Iesus dixit illi: “ Respice! Fides tua te salvum fecit ”.|Jezus mu rzekł: Przejrzyj! Wiara twoja cię uzdrowiła.
+838|18|43|Et confestim vidit et sequebatur illum magnificans Deum. Et omnis plebs, ut vidit, dedit laudem Deo.|I natychmiast przejrzał, i szedł za Nim, wielbiąc Boga. A cały lud, widząc to, oddał chwałę Bogu.
+839|19|1|Et ingressus perambulabat Iericho.|Wszedł do Jerycha i przechodził przez miasto.
+840|19|2|Et ecce vir nomine Zacchaeus, et hic erat princeps publicanorum et ipse dives.|Oto był tam człowiek imieniem Zacheusz, zwierzchnik celników i bogacz.
+841|19|3|Et quaerebat videre Iesum, quis esset, et non poterat prae turba, quia statura pusillus erat.|Chciał zobaczyć Jezusa, kim jest, ale nie mógł z powodu tłumu, bo był niskiego wzrostu.
+842|19|4|Et praecurrens ascendit in arborem sycomorum, ut videret illum, quia inde erat transiturus.|Pobiegł więc naprzód i wdrapał się na sykomorę, aby Go zobaczyć, bo tamtędy miał przechodzić.
+843|19|5|Et cum venisset ad locum, suspiciens Iesus dixit ad eum: “ Zacchaee, festinans descende, nam hodie in domo tua oportet me manere ”.|Gdy Jezus przyszedł na to miejsce, spojrzał w górę i rzekł do niego: Zacheuszu, zejdź prędko, bo dziś muszę zatrzymać się w twoim domu.
+844|19|6|Et festinans descendit et excepit illum gaudens.|On pospiesznie zszedł i przyjął Go z radością.
+845|19|7|Et cum viderent, omnes murmurabant dicentes: “ Ad hominem peccatorem divertit! ”.|Wszyscy, widząc to, szemrali, mówiąc: Do człowieka grzesznego poszedł w gościnę!
+846|19|8|Stans autem Zacchaeus dixit ad Dominum: “ Ecce dimidium bonorum meorum, Domine, do pauperibus et, si quid aliquem defraudavi, reddo quadruplum ”.|Zacheusz zaś stanął i rzekł do Pana: Oto połowę mego majątku, Panie, oddaję ubogim, a jeśli kogo w czymś oszukałem, zwracam poczwórnie.
+847|19|9|Ait autem Iesus ad eum: “ Hodie salus domui huic facta est, eo quod et ipse filius sit Abrahae;|Jezus zaś rzekł do niego: Dziś zbawienie stało się udziałem tego domu, bo i on jest synem Abrahama.
+848|19|10|venit enim Filius hominis quaerere et salvum facere, quod perierat ”.|Syn Człowieczy bowiem przyszedł szukać i zbawić to, co zginęło.
+849|19|11|Haec autem illis audientibus, adiciens dixit parabolam, eo quod esset prope Ierusalem, et illi existimarent quod confestim regnum Dei manifestaretur.|Gdy oni to słyszeli, opowiedział im przypowieść, ponieważ był blisko Jerozolimy i sądzili, że królestwo Boże zaraz się objawi.
+850|19|12|Dixit ergo: “ Homo quidam nobilis abiit in regionem longinquam accipere sibi regnum et reverti.|Rzekł więc: Pewien szlachcic udał się do dalekiego kraju, aby objąć władzę królewską i potem wrócić.
+851|19|13|Vocatis autem decem servis suis, dedit illis decem minas et ait ad illos: “Negotiamini, dum venio”.|Wezwał dziesięciu swoich sług i dał im dziesięć min, i rzekł do nich: Obracajcie nimi, aż wrócę.
+852|19|14|Cives autem eius oderant illum et miserunt legationem post illum dicentes: “Nolumus hunc regnare super nos!”.|Lecz jego obywatele go nienawidzili i wysłali za nim poselstwo, mówiąc: Nie chcemy, aby ten królował nad nami.
+853|19|15|Et factum est ut rediret, accepto regno, et iussit ad se vocari servos illos, quibus dedit pecuniam, ut sciret quantum negotiati essent.|A gdy wrócił, uzyskawszy królestwo, kazał przywołać tych sług, którym dał pieniądze, aby się dowiedzieć, ile zyskali w handlu.
+854|19|16|Venit autem primus dicens: “Domine, mina tua decem minas acquisivit”.|Przyszedł pierwszy i rzekł: Panie, twoja mina przyniosła dziesięć min zysku.
+855|19|17|Et ait illi: “Euge, bone serve; quia in modico fidelis fuisti, esto potestatem habens supra decem civitates”.|Odpowiedział mu: Dobrze, sługo dobry! Ponieważ w drobnej rzeczy byłeś wierny, będziesz miał władzę nad dziesięcioma miastami.
+856|19|18|Et alter venit dicens: “Mina tua, domine, fecit quinque minas”.|Przyszedł drugi i rzekł: Panie, twoja mina przyniosła pięć min.
+857|19|19|Et huic ait: “Et tu esto supra quinque civitates”.|Temu też rzekł: I ty będziesz nad pięcioma miastami.
+858|19|20|Et alter venit dicens: “Domine, ecce mina tua, quam habui repositam in sudario;|Przyszedł inny i rzekł: Panie, oto twoja mina, którą trzymałem zawiniętą w chuście;
+859|19|21|timui enim te, quia homo austerus es: tollis, quod non posuisti, et metis, quod non seminasti”.|bo bałem się ciebie, gdyż jesteś człowiekiem surowym: bierzesz to, czego nie złożyłeś, i zbierasz to, czegoś nie posiał.
+860|19|22|Dicit ei: “De ore tuo te iudico, serve nequam! Sciebas quod ego austerus homo sum, tollens quod non posui et metens quod non seminavi?|On mu rzekł: Z twoich ust cię osądzę, zły słudze! Wiedziałeś, że jestem człowiekiem surowym, biorącym to, czego nie złożyłem, i zbierającym to, czego nie posiałem?
+861|19|23|Et quare non dedisti pecuniam meam ad mensam? Et ego veniens cum usuris utique exegissem illud”.|Czemu więc nie oddałeś mego pieniądza do banku? A ja, wróciwszy, odebrałbym go z procentem.
+862|19|24|Et adstantibus dixit: “Auferte ab illo minam et date illi, qui decem minas habet”.|A stojącym obok rzekł: Odbierzcie mu minę i dajcie temu, który ma dziesięć min.
+863|19|25|Et dixerunt ei: “Domine, habet decem minas!”.|Oni rzekli do niego: Panie, ma już dziesięć min!
+864|19|26|Dico vobis: “Omni habenti dabitur; ab eo autem, qui non habet, et, quod habet, auferetur.|Powiadam wam: Każdemu, kto ma, będzie dano; a temu, kto nie ma, zostanie odjęte nawet to, co ma.
+865|19|27|Verumtamen inimicos meos illos, qui noluerunt me regnare super se, adducite huc et interficite ante me! ”.|Ale moich wrogów, którzy nie chcieli, abym nad nimi królował, przyprowadźcie tu i zabijcie na moich oczach.
+866|19|28|Et his dictis, praecedebat ascendens Hierosolymam.|Po tych słowach szedł przed nimi, zdążając do Jerozolimy.
+867|19|29|Et factum est, cum appropinquasset ad Bethfage et Bethaniam, ad montem, qui vocatur Oliveti, misit duos discipulos|A gdy zbliżał się do Betfage i Betanii, przy górze zwanej Oliwną, wysłał dwóch uczniów
+868|19|30|dicens: “ Ite in castellum, quod contra est, in quod introeuntes invenietis pullum asinae alligatum, cui nemo umquam hominum sedit; solvite illum et adducite.|i rzekł: Idźcie do wsi naprzeciwko, a wchodząc do niej, znajdziecie przywiązane źrebię, na którym nikt jeszcze nie siedział. Odwiążcie je i przyprowadźcie.
+869|19|31|Et si quis vos interrogaverit: “Quare solvitis?”, sic dicetis: “Dominus eum necessarium habet” ”.|A jeśli ktoś was zapyta: Dlaczego je odwiązujecie? - powiedzcie: Pan go potrzebuje.
+870|19|32|Abierunt autem, qui missi erant, et invenerunt, sicut dixit illis.|Ci, którzy zostali wysłani, poszli i znaleźli tak, jak im powiedział.
+871|19|33|Solventibus autem illis pullum, dixerunt domini eius ad illos: “ Quid solvitis pullum? ”.|Gdy odwiązywali źrebię, jego właściciele zapytali ich: Dlaczego odwiązujecie to źrebię?
+872|19|34|At illi dixerunt: “ Dominus eum necessarium habet ”.|A oni odpowiedzieli: Pan go potrzebuje.
+873|19|35|Et duxerunt illum ad Iesum; et iactantes vestimenta sua supra pullum, imposuerunt Iesum.|I przyprowadzili je do Jezusa, a rzuciwszy na źrebię swoje płaszcze, posadzili na nim Jezusa.
+874|19|36|Eunte autem illo, substernebant vestimenta sua in via.|A gdy On jechał, słali swoje szaty na drodze.
+875|19|37|Et cum appropinquaret iam ad descensum montis Oliveti, coeperunt omnis multitudo discipulorum gaudentes laudare Deum voce magna super omnibus, quas viderant, virtutibus|Gdy był już blisko zejścia z góry Oliwnej, cała rzesza uczniów radośnie zaczęła wielbić Boga donośnym głosem za wszystkie cuda, które widzieli,
+876|19|38|dicentes: “ Benedictus, qui venit rex in nomine Domini! Pax in caelo, et gloria in excelsis! ”.|mówiąc: Błogosławiony, który przychodzi jako król w imieniu Pańskim! Pokój w niebie i chwała w górze!
+877|19|39|Et quidam pharisaeorum de turbis dixerunt ad illum: “ Magister, increpa discipulos tuos! ”.|Niektórzy z faryzeuszów z tłumu rzekli do Niego: Nauczycielu, zgrom swoich uczniów!
+878|19|40|Et respondens dixit: “ Dico vobis: Si hi tacuerint, lapides clamabunt! ”.|On zaś odpowiedział: Powiadam wam, że jeśli oni milczeć będą, kamienie wołać będą.
+879|19|41|Et ut appropinquavit, videns civitatem flevit super illam|A gdy się przybliżył, ujrzawszy miasto, zapłakał nad nim
+880|19|42|dicens: “ Si cognovisses et tu in hac die, quae ad pacem tibi! Nunc autem abscondita sunt ab oculis tuis.|i rzekł: Gdybyś choć ty w tym dniu poznało, co służy do pokoju! Lecz teraz zakryte to jest przed twoimi oczami.
+881|19|43|Quia venient dies in te, et circumdabunt te inimici tui vallo et obsidebunt te et coangustabunt te undique|Bo przyjdą na ciebie dni, gdy wrogowie twoi obsypią cię ziemnym wałem, otoczą cię i zewsząd ścisną;
+882|19|44|et ad terram prosternent te et filios tuos, qui in te sunt, et non relinquent in te lapidem super lapidem, eo quod non cognoveris tempus visitationis tuae ”.|zniszczą ciebie i dzieci twoje w tobie i nie zostawią w tobie kamienia na kamieniu, za to, że nie poznałeś czasu nawiedzenia twego.
+883|19|45|Et ingressus in templum, coepit eicere vendentes|Wszedł do świątyni i zaczął wyrzucać sprzedających,
+884|19|46|dicens illis: “ Scriptum est: “Et erit domus mea domus orationis”. Vos autem fecistis illam speluncam latronum ”.|mówiąc do nich: Napisano: Dom mój będzie domem modlitwy; wy zaś uczyniliście z niego jaskinię zbójców.
+885|19|47|Et erat docens cotidie in templo. Principes autem sacerdotum et scribae et principes plebis quaerebant illum perdere|Nauczał zaś codziennie w świątyni. Arcykapłani, uczeni w Piśmie i przywódcy ludu szukali sposobu, aby Go zgubić,
+886|19|48|et non inveniebant quid facerent; omnis enim populus suspensus erat audiens illum.|ale nie znajdowali, jak to uczynić, bo cały lud słuchał Go z zachwytem.
+887|20|1|Et factum est in una dierum, docente illo populum in templo et evangelizante, supervenerunt principes sacerdotum et scribae cum senioribus|Pewnego dnia, gdy nauczał lud w świątyni i głosił Ewangelię, przyszli arcykapłani i uczeni w Piśmie wraz ze starszymi
+888|20|2|et aiunt dicentes ad illum: “ Dic nobis: In qua potestate haec facis, aut quis est qui dedit tibi hanc potestatem? ”.|i rzekli do Niego: Powiedz nam, w jakiej władzy to czynisz albo kto ci tę władzę dał?
+889|20|3|Respondens autem dixit ad illos: “ Interrogabo vos et ego verbum; et dicite mihi:|On zaś odpowiedział im: Ja też zapytam was o jedno. Powiedzcie mi:
+890|20|4|Baptismum Ioannis de caelo erat an ex hominibus? ”.|Chrzest Jana, czy był z nieba, czy od ludzi?
+891|20|5|At illi cogitabant inter se dicentes: “ Si dixerimus: “De caelo”, dicet: “Quare non credidistis illi?;|Oni zaś rozważali między sobą: Jeśli powiemy: Z nieba, to rzecze: Dlaczego mu nie uwierzyliście?
+892|20|6|si autem dixerimus: “Ex hominibus”, plebs universa lapidabit nos; certi sunt enim Ioannem prophetam esse ”.|A jeśli powiemy: Od ludzi, cały lud nas ukamienuje, bo są przekonani, że Jan był prorokiem.
+893|20|7|Et responderunt se nescire unde esset.|Odpowiedzieli więc, że nie wiedzą, skąd jest.
+894|20|8|Et Iesus ait illis: “ Neque ego dico vobis in qua potestate haec facio ”.|Jezus zaś rzekł do nich: I Ja wam nie powiem, w jakiej władzy to czynię.
+895|20|9|Coepit autem dicere ad plebem parabolam hanc: “ Homo plantavit vineam et locavit eam colonis et ipse peregre fuit multis temporibus.|Potem zaczął mówić do ludu tę przypowieść: Pewien człowiek założył winnicę, wydzierżawił ją rolnikom i odjechał na długi czas.
+896|20|10|Et in tempore misit ad cultores servum, ut de fructu vineae darent illi; cultores autem caesum dimiserunt eum inanem.|A w odpowiednim czasie posłał do rolników sługę, aby mu dali część plonów z winnicy; ale rolnicy pobili go i odprawili z niczym.
+897|20|11|Et addidit alterum servum mittere; illi autem hunc quoque caedentes et afficientes contumelia dimiserunt inanem.|Posłał więc drugiego sługę; i tego także pobili, znieważyli i odprawili z niczym.
+898|20|12|Et addidit tertium mittere; qui et illum vulnerantes eiecerunt.|Posłał jeszcze trzeciego; i tego zranili i wyrzucili.
+899|20|13|Dixit autem dominus vineae: “Quid faciam? Mittam filium meum dilectum; forsitan hunc verebuntur”.|Wtedy pan winnicy rzekł: Co mam czynić? Poślę syna mego umiłowanego; może jego uszanują.
+900|20|14|Quem cum vidissent coloni, cogitaverunt inter se dicentes: “Hic est heres. Occidamus illum, ut nostra fiat hereditas”.|Lecz rolnicy, ujrzawszy go, radzili między sobą: To jest dziedzic. Zabijmy go, aby dziedzictwo stało się nasze.
+901|20|15|Et eiectum illum extra vineam occiderunt. Quid ergo faciet illis dominus vineae?|I wyrzuciwszy go z winnicy, zabili. Cóż więc uczyni im pan winnicy?
+902|20|16|Veniet et perdet colonos istos et dabit vineam aliis ”. Quo audito, dixerunt: “ Absit! ”.|Przyjdzie, wytraci tych rolników i odda winnicę innym. Gdy to usłyszeli, rzekli: Niech to będzie dalekie!
+903|20|17|Ille autem aspiciens eos ait: “ Quid est ergo hoc, quod scriptum est: “Lapidem quem reprobaverunt aedificantes, hic factus est in caput anguli”?|On zaś spojrzał na nich i rzekł: Cóż więc znaczy to, co napisano: Kamień, który odrzucili budujący, ten stał się kamieniem węgielnym?
+904|20|18|Omnis, qui ceciderit supra illum lapidem, conquassabitur; supra quem autem ceciderit, comminuet illum ”.|Każdy, kto upadnie na ten kamień, roztrzaska się; a na kogo on spadnie, tego zmiażdży.
+905|20|19|Et quaerebant scribae et principes sacerdotum mittere in illum manus in illa hora et timuerunt populum; cognoverunt enim quod ad ipsos dixerit similitudinem istam.|W tej chwili uczeni w Piśmie i arcykapłani szukali sposobu, aby na Niego podnieść ręce, ale bali się ludu, bo zrozumieli, że tę przypowieść powiedział przeciw nim.
+906|20|20|Et observantes miserunt insidiatores, qui se iustos simularent, ut caperent eum in sermone, et sic traderent illum principatui et potestati praesidis.|I czyhając na Niego, wysłali szpiegów, którzy udawali sprawiedliwych, aby złapać Go na słowie i wydać władzy i zwierzchności namiestnika.
+907|20|21|Et interrogaverunt illum dicentes: “ Magister, scimus quia recte dicis et doces et non accipis personam, sed in veritate viam Dei doces.|I zapytali Go: Nauczycielu, wiemy, że mówisz i nauczasz prawdziwie i nie bierzesz względu na osobę, lecz prawdziwie drogi Bożej uczysz.
+908|20|22|Licet nobis dare tributum Caesari an non? ”.|Czy wolno nam płacić podatek cesarzowi, czy nie?
+909|20|23|Considerans autem dolum illorum dixit ad eos:|On zaś, przejrzawszy ich podstęp, rzekł do nich:
+910|20|24|“ Ostendite mihi denarium. Cuius habet imaginem et inscriptionem? ”.|Pokażcie mi denara. Czyj jest obraz i napis? Odpowiedzieli: Cesarza.
+911|20|25|At illi dixerunt: “ Caesaris ”. Et ait illis: “ Reddite ergo, quae Caesaris sunt, Caesari et, quae Dei sunt, Deo ”.|A On rzekł do nich: Oddajcie więc, co jest cesarza, cesarzowi, a co Boga, Bogu.
+912|20|26|Et non potuerunt verbum eius reprehendere coram plebe et mirati in responso eius tacuerunt.|I nie mogli Go złapać na słowie wobec ludu; i zdumieli się Jego odpowiedzią, i zamilkli.
+913|20|27|Accesserunt autem quidam sadducaeorum, qui negant esse resurrectionem, et interrogaverunt eum|Przystąpili do Niego niektórzy saduceusze, którzy twierdzą, że zmartwychwstania nie ma, i zapytali Go:
+914|20|28|dicentes: “ Magister, Moyses scripsit nobis, si frater alicuius mortuus fuerit habens uxorem et hic sine filiis fuerit, ut accipiat eam frater eius uxorem et suscitet semen fratri suo.|Nauczycielu, Mojżesz napisał nam: Jeśli czyjś brat umrze, mając żonę, a bezdzietny, niech jego brat poślubi wdowę i wzbudzi potomstwo swemu bratu.
+915|20|29|Septem ergo fratres erant: et primus accepit uxorem et mortuus est sine filiis;|Otóż było siedmiu braci: pierwszy pojął żonę i umarł bezdzietnie;
+916|20|30|Et secundus accepit uxorem, et hic mortuus est sine filiis;|Drugi pojął żonę i umarł bezdzietnie;
+917|20|31|et tertius accepit illam, similiter autem et septem non reliquerunt filios et mortui sunt.|i trzeci wziął ją za żonę; tak też wszyscy siedmiu nie pozostawili dzieci i pomarli.
+918|20|32|Novissima mortua est et mulier.|Na koniec umarła i żona.
+919|20|33|Mulier ergo in resurrectione cuius eorum erit uxor? Si quidem septem habuerunt eam uxorem ”.|Więc w zmartwychwstaniu czyją żoną będzie? Bo wszyscy siedmiu mieli ją za żonę.
+920|20|34|Et ait illis Iesus: “ Filii saeculi huius nubunt et traduntur ad nuptias;|Jezus im odpowiedział: Synowie tego świata żenią się i za mąż wychodzą;
+921|20|35|illi autem, qui digni habentur saeculo illo et resurrectione ex mortuis, neque nubunt neque ducunt uxores.|lecz ci, którzy są godni osiągnąć tamten świat i zmartwychwstanie z martwych, ani się nie żenią, ani za mąż nie wychodzą.
+922|20|36|Neque enim ultra mori possunt: aequales enim angelis sunt et filii sunt Dei, cum sint filii resurrectionis.|Ci bowiem już umrzeć nie mogą, bo są równi aniołom i są dziećmi Bożymi, będąc dziećmi zmartwychwstania.
+923|20|37|Quia vero resurgant mortui, et Moyses ostendit secus rubum, sicut dicit: “Dominum Deum Abraham et Deum Isaac et Deum Iacob”.|A że umarli powstają, to i Mojżesz ukazał przy krzaku, gdy nazywa Pana Bogiem Abrahama i Bogiem Izaaka, i Bogiem Jakuba.
+924|20|38|Deus autem non est mortuorum sed vivorum: omnes enim vivunt ei ”.|Bóg zaś nie jest Bogiem umarłych, lecz żywych; wszyscy bowiem dla Niego żyją.
+925|20|39|Respondentes autem quidam scribarum dixerunt: “ Magister, bene dixisti ”.|Niektórzy z uczonych w Piśmie odpowiedzieli: Nauczycielu, dobrze powiedziałeś.
+926|20|40|Et amplius non audebant eum quidquam interrogare.|I nie śmieli już o nic Go pytać.
+927|20|41|Dixit autem ad illos: “ Quomodo dicunt Christum filium David esse?|On zaś rzekł do nich: Jak to się mówi, że Mesjasz jest synem Dawida?
+928|20|42|Ipse enim David dicit in libro Psalmorum: “Dixit Dominus Domino meo: Sede a dextris meis,|Sam Dawid bowiem mówi w Księdze Psalmów: Rzekł Pan do Pana mojego: Siądź po prawicy mojej,
