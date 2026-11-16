@@ -5,6 +5,7 @@
     <string name="page_machine">Tłumaczenie</string>
     <string name="page_literary">Wujek</string>
     <string name="chapter_label">Rozdział %1$d</string>
+    <string name="chapter_select">Wybierz rozdział</string>
     <string name="machine_label">Tłumaczenie</string>
     <string name="literary_label">Wujek</string>
     <string name="idiom_heading">Idiom</string>

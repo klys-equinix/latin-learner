@@ -17,6 +17,8 @@ import com.example.latinlearner.text.Token
 import com.example.latinlearner.text.findIdiom
 import kotlinx.coroutines.launch
 
+data class SelectedWord(val verseId: Int, val start: Int)
+
 data class WordPopup(val word: String, val wordInfo: WordInfo?, val idiom: IdiomEntity?)
 
 class ReaderViewModel(app: Application) : AndroidViewModel(app) {
@@ -35,6 +37,8 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var popup by mutableStateOf<WordPopup?>(null)
         private set
+    var selectedWord by mutableStateOf<SelectedWord?>(null)
+        private set
 
     init {
         viewModelScope.launch { chapterCount = repository.chapterCount() }
@@ -46,6 +50,7 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
         prefs.edit().putInt(KEY_CHAPTER, value).apply()
         expandedVerseId = null
         popup = null
+        selectedWord = null
         load(value)
     }
 
@@ -68,6 +73,7 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
         val idiom = findIdiom(
             idiomsByVerse[verse.id].orEmpty(), token.start, { it.startChar }, { it.endChar },
         )
+        selectedWord = SelectedWord(verse.id, token.start)
         viewModelScope.launch {
             popup = WordPopup(token.text, repository.wordInfo(token.key), idiom)
         }
@@ -75,6 +81,7 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
 
     fun dismissPopup() {
         popup = null
+        selectedWord = null
     }
 
     private companion object {

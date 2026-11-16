@@ -1,6 +1,17 @@
 package com.example.latinlearner.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,8 +26,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +33,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -71,20 +79,31 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
     // A new chapter starts at the top.
     LaunchedEffect(viewModel.chapter) { listStates.forEach { it.scrollToItem(0) } }
 
+    val scope = rememberCoroutineScope()
+    var chapterSheet by remember { mutableStateOf(false) }
+
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        ChapterPicker(viewModel)
-                        Text(
-                            stringResource(titles[pagerState.currentPage]) +
-                                "  (${pagerState.currentPage + 1}/3)",
-                            style = MaterialTheme.typography.labelMedium,
+            Column {
+                TopAppBar(
+                    title = { Text(stringResource(R.string.app_name)) },
+                    actions = {
+                        FilledTonalButton(
+                            onClick = { chapterSheet = true },
+                            modifier = Modifier.padding(end = 8.dp),
+                        ) { Text(stringResource(R.string.chapter_label, viewModel.chapter) + " ▾") }
+                    },
+                )
+                TabRow(selectedTabIndex = pagerState.currentPage) {
+                    titles.forEachIndexed { i, title ->
+                        Tab(
+                            selected = pagerState.currentPage == i,
+                            onClick = { scope.launch { pagerState.animateScrollToPage(i) } },
+                            text = { Text(stringResource(title)) },
                         )
                     }
-                },
-            )
+                }
+            }
         },
     ) { padding ->
         HorizontalPager(state = pagerState, modifier = Modifier.padding(padding).fillMaxSize()) { page ->
@@ -96,24 +115,48 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
         }
     }
 
+    if (chapterSheet) {
+        ChapterSheet(viewModel.chapter, viewModel.chapterCount, { chapterSheet = false }) {
+            chapterSheet = false
+            viewModel.selectChapter(it)
+        }
+    }
     viewModel.popup?.let { WordSheet(it, viewModel::dismissPopup) }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ChapterPicker(viewModel: ReaderViewModel) {
-    var open by remember { mutableStateOf(false) }
-    TextButton(onClick = { open = true }) {
-        Text(stringResource(R.string.chapter_label, viewModel.chapter) + " ▾")
-    }
-    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-        for (c in 1..viewModel.chapterCount) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.chapter_label, c)) },
-                onClick = {
-                    open = false
-                    viewModel.selectChapter(c)
-                },
-            )
+private fun ChapterSheet(current: Int, count: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Text(
+            stringResource(R.string.chapter_select),
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(64.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            gridItems((1..count).toList()) { c ->
+                val selected = c == current
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (selected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = if (selected) MaterialTheme.colorScheme.onPrimary
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.clickable { onPick(c) },
+                ) {
+                    Text(
+                        c.toString(),
+                        Modifier.fillMaxWidth().padding(vertical = 14.dp),
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+            }
         }
     }
 }
@@ -127,7 +170,7 @@ private fun TranslationPage(
     LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
         items(verses, key = { it.id }) { verse ->
             Row(Modifier.padding(vertical = 6.dp)) {
-                VerseNumber(verse.verse, onClick = null)
+                VerseNumber(verse.verse, selected = false, onClick = null)
                 Text(text(verse), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodyLarge)
             }
         }
@@ -139,12 +182,23 @@ private fun LatinPage(viewModel: ReaderViewModel, state: LazyListState) {
     LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
         items(viewModel.verses, key = { it.id }) { verse ->
             val expanded = viewModel.expandedVerseId == verse.id
-            Column(Modifier.padding(vertical = 6.dp)) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp)
+                    .background(
+                        if (expanded) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                        else Color.Transparent,
+                        RoundedCornerShape(12.dp),
+                    )
+                    .padding(8.dp),
+            ) {
                 Row {
-                    VerseNumber(verse.verse) { viewModel.toggleVerse(verse.id) }
+                    VerseNumber(verse.verse, selected = expanded) { viewModel.toggleVerse(verse.id) }
                     LatinText(
                         verse,
                         viewModel.idiomsByVerse[verse.id].orEmpty(),
+                        viewModel.selectedWord?.takeIf { it.verseId == verse.id }?.start,
                         Modifier.padding(start = 8.dp),
                     ) { token -> viewModel.onWordTap(verse, token) }
                 }
@@ -155,11 +209,14 @@ private fun LatinPage(viewModel: ReaderViewModel, state: LazyListState) {
 }
 
 @Composable
-private fun VerseNumber(number: Int, onClick: (() -> Unit)?) {
+private fun VerseNumber(number: Int, selected: Boolean, onClick: (() -> Unit)?) {
     val base = Modifier.padding(top = 2.dp)
     Surface(
         shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        color = if (selected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = if (selected) MaterialTheme.colorScheme.onPrimary
+        else MaterialTheme.colorScheme.onSecondaryContainer,
         modifier = if (onClick != null) base.clickable(onClick = onClick) else base,
     ) {
         Text(
@@ -174,11 +231,13 @@ private fun VerseNumber(number: Int, onClick: (() -> Unit)?) {
 private fun LatinText(
     verse: VerseEntity,
     idioms: List<IdiomEntity>,
+    selectedStart: Int?,
     modifier: Modifier,
     onWord: (Token) -> Unit,
 ) {
     val tokens = remember(verse.id) { tokenize(verse.latin) }
-    val text: AnnotatedString = remember(verse.id, idioms) {
+    val highlight = MaterialTheme.colorScheme.tertiaryContainer
+    val text: AnnotatedString = remember(verse.id, idioms, selectedStart) {
         buildAnnotatedString {
             var pos = 0
             tokens.forEachIndexed { index, token ->
@@ -191,6 +250,12 @@ private fun LatinText(
             append(verse.latin.substring(pos))
             for (i in idioms) {
                 addStyle(SpanStyle(textDecoration = TextDecoration.Underline), i.startChar, i.endChar)
+            }
+            tokens.firstOrNull { it.start == selectedStart }?.let {
+                addStyle(
+                    SpanStyle(background = highlight, fontWeight = FontWeight.Bold),
+                    it.start, it.end,
+                )
             }
         }
     }
