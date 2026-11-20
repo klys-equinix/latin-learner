@@ -1,0 +1,50 @@
+package com.example.latinlearner.data.user
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface UserDao {
+    @Query("SELECT verse_id FROM read_verses")
+    fun readVerseIdsFlow(): Flow<List<Int>>
+
+    @Query("SELECT verse_id FROM read_verses")
+    suspend fun readVerseIds(): List<Int>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun markRead(rows: List<ReadVerseEntity>)
+
+    @Query("DELETE FROM read_verses WHERE verse_id IN (:ids)")
+    suspend fun unmarkRead(ids: List<Int>)
+
+    @Query("SELECT card_key FROM excluded_items")
+    suspend fun excludedKeys(): List<String>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun exclude(row: ExcludedItemEntity)
+
+    @Query("DELETE FROM excluded_items WHERE card_key = :key")
+    suspend fun restore(key: String)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertCards(rows: List<CardEntity>)
+
+    @Query("SELECT * FROM cards")
+    suspend fun allCards(): List<CardEntity>
+
+    @Query("SELECT * FROM cards WHERE card_key = :key")
+    suspend fun card(key: String): CardEntity?
+
+    @Update
+    suspend fun updateCard(card: CardEntity)
+
+    @Insert
+    suspend fun insertLog(log: ReviewLogEntity)
+
+    @Query("SELECT COUNT(*) FROM review_log WHERE state_before = 'NEW' AND reviewed_at >= :since")
+    suspend fun newReviewsSince(since: Long): Int
+}

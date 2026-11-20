@@ -33,4 +33,17 @@ interface LatinDao {
             "FROM forms f JOIN lemmas l ON l.id = f.lemma_id WHERE f.form = :form"
     )
     suspend fun findForm(form: String): WordInfo?
+
+    @Query("SELECT * FROM verses ORDER BY id")
+    suspend fun allVerses(): List<VerseEntity>
+
+    @Query("SELECT * FROM idioms ORDER BY id")
+    suspend fun allIdioms(): List<IdiomEntity>
+
+    @Query(
+        "SELECT f.form AS form, f.translation AS form_translation, f.low_confidence AS low_confidence, " +
+            "l.headword AS headword, l.translation AS lemma_translation " +
+            "FROM forms f JOIN lemmas l ON l.id = f.lemma_id"
+    )
+    suspend fun allWordInfos(): List<WordInfo>
 }

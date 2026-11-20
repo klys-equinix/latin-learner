@@ -1,0 +1,224 @@
+package com.example.latinlearner.ui.study
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.Card
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment as UiAlignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.latinlearner.R
+import com.example.latinlearner.data.user.ItemKind
+import com.example.latinlearner.data.user.WordbaseItem
+import com.example.latinlearner.fsrs.Grade
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun StudyScreen(
+    exam: ExamViewModel = viewModel(),
+    wordbase: WordbaseViewModel = viewModel(),
+) {
+    var tab by rememberSaveable { mutableStateOf(0) }
+    Column(Modifier.fillMaxSize()) {
+        TopAppBar(title = { Text(stringResource(R.string.study_title)) })
+        TabRow(selectedTabIndex = tab) {
+            Tab(
+                selected = tab == 0,
+                onClick = { tab = 0 },
+                text = { Text(stringResource(R.string.study_tab_exam)) },
+            )
+            Tab(
+                selected = tab == 1,
+                onClick = { tab = 1 },
+                text = { Text(stringResource(R.string.study_tab_wordbase)) },
+            )
+        }
+        when (tab) {
+            0 -> ExamTab(exam)
+            else -> WordbaseTab(wordbase)
+        }
+    }
+}
+
+@Composable
+private fun ExamTab(vm: ExamViewModel) {
+    LaunchedEffect(Unit) { vm.reload() }
+    val current = vm.current
+    when {
+        vm.loading -> Box(Modifier.fillMaxSize(), contentAlignment = UiAlignment.Center) {
+            CircularProgressIndicator()
+        }
+        current == null -> Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = UiAlignment.Center) {
+            Text(stringResource(R.string.exam_done), style = MaterialTheme.typography.titleMedium)
+        }
+        else -> Column(
+            Modifier.fillMaxSize().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(R.string.exam_remaining, vm.queue.size),
+                style = MaterialTheme.typography.labelMedium,
+            )
+            Card(Modifier.fillMaxWidth().weight(1f)) {
+                Column(
+                    Modifier.fillMaxSize().padding(20.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = UiAlignment.CenterHorizontally,
+                ) {
+                    val item = current.item
+                    Text(
+                        item.front,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontStyle = if (item.kind == ItemKind.IDIOM) FontStyle.Italic else FontStyle.Normal,
+                    )
+                    item.lemma?.let {
+                        Text(
+                            stringResource(R.string.lemma_label) + ": " + it,
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                    }
+                    if (vm.revealed) {
+                        HorizontalDivider(Modifier.padding(vertical = 16.dp))
+                        Text(item.back, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        item.lemmaTranslation?.let { Text(it) }
+                        if (item.note.isNotBlank()) {
+                            Text(item.note, style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (item.lowConfidence) {
+                            Text(
+                                stringResource(R.string.low_confidence),
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    }
+                }
+            }
+            if (!vm.revealed) {
+                Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.exam_show))
+                }
+            } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    GradeButton(stringResource(R.string.grade_again), vm.intervals[Grade.AGAIN], Modifier.weight(1f)) {
+                        vm.answer(Grade.AGAIN)
+                    }
+                    GradeButton(stringResource(R.string.grade_hard), vm.intervals[Grade.HARD], Modifier.weight(1f)) {
+                        vm.answer(Grade.HARD)
+                    }
+                    GradeButton(stringResource(R.string.grade_good), vm.intervals[Grade.GOOD], Modifier.weight(1f)) {
+                        vm.answer(Grade.GOOD)
+                    }
+                    GradeButton(stringResource(R.string.grade_easy), vm.intervals[Grade.EASY], Modifier.weight(1f)) {
+                        vm.answer(Grade.EASY)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GradeButton(label: String, interval: String?, modifier: Modifier, onClick: () -> Unit) {
+    Button(onClick = onClick, modifier = modifier) {
+        Column(horizontalAlignment = UiAlignment.CenterHorizontally) {
+            Text(label)
+            Text(interval.orEmpty(), style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}
+
+@Composable
+private fun WordbaseTab(vm: WordbaseViewModel) {
+    LaunchedEffect(Unit) { vm.reload() }
+    val active = vm.items.filterNot { it.excluded }
+    val removed = vm.items.filter { it.excluded }
+
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
+        item(key = "count") {
+            Text(stringResource(R.string.wordbase_count, active.size), style = MaterialTheme.typography.labelLarge)
+        }
+        if (active.isEmpty()) {
+            item(key = "empty") { Text(stringResource(R.string.wordbase_empty)) }
+        }
+        active.groupBy { it.firstChapter }.toSortedMap().forEach { (chapter, list) ->
+            item(key = "chapter-$chapter") {
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 12.dp),
+                    verticalAlignment = UiAlignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.chapter_label, chapter),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    TextButton(onClick = { vm.removeChapter(chapter) }) {
+                        Text(stringResource(R.string.wordbase_remove_chapter))
+                    }
+                }
+            }
+            items(list, key = { it.key }) { item ->
+                WordRow(item, stringResource(R.string.wordbase_remove_item)) { vm.removeItem(item.key) }
+            }
+        }
+        if (removed.isNotEmpty()) {
+            item(key = "removed") {
+                Text(
+                    stringResource(R.string.wordbase_removed_heading),
+                    Modifier.padding(top = 16.dp),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+            items(removed, key = { "removed-${it.key}" }) { item ->
+                WordRow(item, stringResource(R.string.wordbase_restore)) { vm.restoreItem(item.key) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WordRow(item: WordbaseItem, actionLabel: String, onAction: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        verticalAlignment = UiAlignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                item.front,
+                style = MaterialTheme.typography.titleSmall,
+                fontStyle = if (item.kind == ItemKind.IDIOM) FontStyle.Italic else FontStyle.Normal,
+            )
+            Text(item.back, style = MaterialTheme.typography.bodyMedium)
+            item.lemma?.let { Text("$it — ${item.lemmaTranslation.orEmpty()}", style = MaterialTheme.typography.bodySmall) }
+        }
+        TextButton(onClick = onAction) { Text(actionLabel) }
+    }
+}

@@ -1,7 +1,10 @@
 package com.example.latinlearner.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
@@ -40,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -65,6 +69,7 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
     val pagerState = rememberPagerState(pageCount = { 3 })
     val listStates = List(3) { rememberLazyListState() }
     val titles = listOf(R.string.page_latin, R.string.page_machine, R.string.page_literary)
+    val readIds by viewModel.readVerseIds.collectAsState()
 
     // Keep scroll position aligned across pages.
     LaunchedEffect(pagerState, listStates) {
@@ -78,6 +83,11 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
     }
     // A new chapter starts at the top.
     LaunchedEffect(viewModel.chapter) { listStates.forEach { it.scrollToItem(0) } }
+    // Verses scrolled fully above the viewport count as read (tracked on the Latin page).
+    LaunchedEffect(viewModel.chapter) {
+        val chapter = viewModel.chapter
+        snapshotFlow { listStates[0].firstVisibleItemIndex }.collect { viewModel.markPassed(chapter, it) }
+    }
 
     val scope = rememberCoroutineScope()
     var chapterSheet by remember { mutableStateOf(false) }
@@ -108,21 +118,26 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
     ) { padding ->
         HorizontalPager(state = pagerState, modifier = Modifier.padding(padding).fillMaxSize()) { page ->
             when (page) {
-                0 -> LatinPage(viewModel, listStates[0])
-                1 -> TranslationPage(viewModel.verses, listStates[1]) { it.machineTranslation }
-                else -> TranslationPage(viewModel.verses, listStates[2]) { it.literaryTranslation }
+                0 -> LatinPage(viewModel, listStates[0], readIds)
+                1 -> TranslationPage(viewModel.verses, listStates[1], readIds) { it.machineTranslation }
+                else -> TranslationPage(viewModel.verses, listStates[2], readIds) { it.literaryTranslation }
             }
         }
     }
 
     if (chapterSheet) {
-        ChapterSheet(viewModel.chapter, viewModel.chapterCount, { chapterSheet = false }) {
+        ChapterSheet(viewModel.chapter, viewModel.chapterCount, { chapterSheet = false }) { picked ->
             chapterSheet = false
-            viewModel.selectChapter(it)
+            viewModel.selectChapter(picked, listStates[0].lastScreenVerseIds(viewModel.verses))
         }
     }
     viewModel.popup?.let { WordSheet(it, viewModel::dismissPopup) }
 }
+
+/** Verses on screen when the list sits on its last screen; empty otherwise. */
+private fun LazyListState.lastScreenVerseIds(verses: List<VerseEntity>): List<Int> =
+    if (canScrollForward) emptyList()
+    else layoutInfo.visibleItemsInfo.mapNotNull { verses.getOrNull(it.index)?.id }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -161,44 +176,78 @@ private fun ChapterSheet(current: Int, count: Int, onDismiss: () -> Unit, onPick
     }
 }
 
+/** Background of a verse row: expanded tint, gray when read, transparent otherwise. Animated. */
+@Composable
+private fun verseBackground(isRead: Boolean, expanded: Boolean): Color {
+    val target = when {
+        expanded -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+        isRead -> MaterialTheme.colorScheme.surfaceVariant
+        else -> Color.Transparent
+    }
+    return animateColorAsState(target, tween(350), label = "verseBackground").value
+}
+
+/** Text color of a verse: dimmed when read. Animated. */
+@Composable
+private fun verseTextColor(isRead: Boolean): Color {
+    val target = if (isRead) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+    else MaterialTheme.colorScheme.onSurface
+    return animateColorAsState(target, tween(350), label = "verseText").value
+}
+
 @Composable
 private fun TranslationPage(
     verses: List<VerseEntity>,
     state: LazyListState,
+    readIds: Set<Int>,
     text: (VerseEntity) -> String,
 ) {
     LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
         items(verses, key = { it.id }) { verse ->
-            Row(Modifier.padding(vertical = 6.dp)) {
-                VerseNumber(verse.verse, selected = false, onClick = null)
-                Text(text(verse), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodyLarge)
+            val isRead = verse.id in readIds
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp)
+                    .background(verseBackground(isRead, expanded = false), RoundedCornerShape(12.dp))
+                    .padding(8.dp),
+            ) {
+                VerseNumber(verse.verse, selected = false)
+                Text(
+                    text(verse),
+                    Modifier.padding(start = 8.dp),
+                    color = verseTextColor(isRead),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
             }
         }
     }
 }
 
 @Composable
-private fun LatinPage(viewModel: ReaderViewModel, state: LazyListState) {
+private fun LatinPage(viewModel: ReaderViewModel, state: LazyListState, readIds: Set<Int>) {
     LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
         items(viewModel.verses, key = { it.id }) { verse ->
             val expanded = viewModel.expandedVerseId == verse.id
+            val isRead = verse.id in readIds
             Column(
                 Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)
-                    .background(
-                        if (expanded) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                        else Color.Transparent,
-                        RoundedCornerShape(12.dp),
+                    .background(verseBackground(isRead, expanded), RoundedCornerShape(12.dp))
+                    .combinedClickable(
+                        onClick = { viewModel.toggleVerse(verse.id) },
+                        onLongClick = { if (isRead) viewModel.unmarkVerse(verse.id) },
                     )
                     .padding(8.dp),
             ) {
                 Row {
-                    VerseNumber(verse.verse, selected = expanded) { viewModel.toggleVerse(verse.id) }
+                    VerseNumber(verse.verse, selected = expanded)
                     LatinText(
                         verse,
                         viewModel.idiomsByVerse[verse.id].orEmpty(),
                         viewModel.selectedWord?.takeIf { it.verseId == verse.id }?.start,
+                        verseTextColor(isRead),
                         Modifier.padding(start = 8.dp),
                     ) { token -> viewModel.onWordTap(verse, token) }
                 }
@@ -209,15 +258,14 @@ private fun LatinPage(viewModel: ReaderViewModel, state: LazyListState) {
 }
 
 @Composable
-private fun VerseNumber(number: Int, selected: Boolean, onClick: (() -> Unit)?) {
-    val base = Modifier.padding(top = 2.dp)
+private fun VerseNumber(number: Int, selected: Boolean) {
     Surface(
         shape = RoundedCornerShape(8.dp),
         color = if (selected) MaterialTheme.colorScheme.primary
         else MaterialTheme.colorScheme.secondaryContainer,
         contentColor = if (selected) MaterialTheme.colorScheme.onPrimary
         else MaterialTheme.colorScheme.onSecondaryContainer,
-        modifier = if (onClick != null) base.clickable(onClick = onClick) else base,
+        modifier = Modifier.padding(top = 2.dp),
     ) {
         Text(
             number.toString(),
@@ -232,6 +280,7 @@ private fun LatinText(
     verse: VerseEntity,
     idioms: List<IdiomEntity>,
     selectedStart: Int?,
+    color: Color,
     modifier: Modifier,
     onWord: (Token) -> Unit,
 ) {
@@ -259,7 +308,7 @@ private fun LatinText(
             }
         }
     }
-    Text(text, modifier, style = MaterialTheme.typography.bodyLarge)
+    Text(text, modifier, color = color, style = MaterialTheme.typography.bodyLarge)
 }
 
 @Composable

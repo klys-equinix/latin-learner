@@ -14,4 +14,30 @@
     <string name="lemma_label">Lemat</string>
     <string name="low_confidence">niska pewność tłumaczenia</string>
     <string name="unknown_word">Brak w słowniku</string>
+
+    <string name="nav_reader">Czytanie</string>
+    <string name="nav_study">Słówka</string>
+    <string name="study_title">Słówka</string>
+    <string name="study_tab_exam">Ćwiczenie</string>
+    <string name="study_tab_wordbase">Słownik</string>
+
+    <string name="exam_show">Pokaż odpowiedź</string>
+    <string name="exam_done">Na dziś koniec powtórek</string>
+    <string name="exam_remaining">Pozostało: %1$d</string>
+    <string name="grade_again">Znowu</string>
+    <string name="grade_hard">Trudne</string>
+    <string name="grade_good">Dobrze</string>
+    <string name="grade_easy">Łatwe</string>
+    <string name="unit_minutes">%1$d min</string>
+    <string name="unit_hours">%1$d godz.</string>
+    <string name="unit_days">%1$d d</string>
+    <string name="unit_months">%1$d mies.</string>
+    <string name="unit_years">%1$d lat</string>
+
+    <string name="wordbase_count">Słów i idiomów: %1$d</string>
+    <string name="wordbase_empty">Przeczytaj wersety, aby zbudować słownik.</string>
+    <string name="wordbase_remove_chapter">Usuń rozdział</string>
+    <string name="wordbase_remove_item">Usuń</string>
+    <string name="wordbase_restore">Przywróć</string>
+    <string name="wordbase_removed_heading">Usunięte</string>
 </resources>
