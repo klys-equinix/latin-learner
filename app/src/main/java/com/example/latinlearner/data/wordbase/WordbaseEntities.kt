@@ -1,4 +1,4 @@
-package com.example.latinlearner.data.user
+package com.example.latinlearner.data.wordbase
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
@@ -46,6 +46,19 @@ data class ReviewLogEntity(
     @ColumnInfo(name = "reviewed_at") val reviewedAt: Long,
     @ColumnInfo(name = "elapsed_days") val elapsedDays: Double,
     @ColumnInfo(name = "state_before") val stateBefore: String,
+)
+
+/**
+ * A phrase a word was read in, kept up to 3 per word. [hitStart]/[hitEnd] mark the word
+ * inside [phrase] (end exclusive) so the UI can highlight it.
+ */
+@Entity(tableName = "word_contexts", primaryKeys = ["form", "verse_id"])
+data class WordContextEntity(
+    val form: String,
+    @ColumnInfo(name = "verse_id") val verseId: Int,
+    val phrase: String,
+    @ColumnInfo(name = "hit_start") val hitStart: Int,
+    @ColumnInfo(name = "hit_end") val hitEnd: Int,
 )
 
 val CardEntity.cardState: CardState get() = CardState.valueOf(state)

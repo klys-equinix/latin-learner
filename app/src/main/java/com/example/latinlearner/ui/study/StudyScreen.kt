@@ -33,14 +33,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment as UiAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.latinlearner.R
-import com.example.latinlearner.data.user.ItemKind
-import com.example.latinlearner.data.user.WordbaseItem
+import com.example.latinlearner.data.StudyPrefs
+import com.example.latinlearner.data.wordbase.ItemKind
+import com.example.latinlearner.data.wordbase.WordContext
+import com.example.latinlearner.data.wordbase.WordbaseItem
+import com.example.latinlearner.text.tokenize
+import com.example.latinlearner.ui.WordSheet
 import com.example.latinlearner.fsrs.Grade
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,6 +85,42 @@ fun StudyScreen(
 @Composable
 private fun ExamTab(vm: ExamViewModel) {
     LaunchedEffect(Unit) { vm.reload() }
+    vm.popup?.let { WordSheet(it, vm::dismissPopup) }
+    Column(Modifier.fillMaxSize()) {
+        NewPerDayRow(vm.newPerDay, vm::changeNewPerDay)
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            ExamQueue(vm)
+        }
+    }
+}
+
+/** Stepper for the daily new-word cap. */
+@Composable
+private fun NewPerDayRow(value: Int, onChange: (Int) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = UiAlignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.exam_new_per_day, value),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.labelMedium,
+        )
+        TextButton(
+            onClick = { onChange(value - NEW_PER_DAY_STEP) },
+            enabled = value > StudyPrefs.MIN_NEW_PER_DAY,
+        ) { Text("−") }
+        TextButton(
+            onClick = { onChange(value + NEW_PER_DAY_STEP) },
+            enabled = value < StudyPrefs.MAX_NEW_PER_DAY,
+        ) { Text("+") }
+    }
+}
+
+private const val NEW_PER_DAY_STEP = 5
+
+@Composable
+private fun ExamQueue(vm: ExamViewModel) {
     val current = vm.current
     when {
         vm.loading -> Box(Modifier.fillMaxSize(), contentAlignment = UiAlignment.Center) {
@@ -122,6 +169,18 @@ private fun ExamTab(vm: ExamViewModel) {
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
+                        if (item.contexts.isNotEmpty()) {
+                            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                            Text(stringResource(R.string.context_heading), style = MaterialTheme.typography.labelMedium)
+                            item.contexts.forEach { ctx ->
+                                Text(
+                                    contextText(ctx, vm::lookup),
+                                    Modifier.padding(top = 6.dp),
+                                    textAlign = TextAlign.Center,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -147,6 +206,27 @@ private fun ExamTab(vm: ExamViewModel) {
             }
         }
     }
+}
+
+/**
+ * Phrase whose words are tappable (tap = dictionary lookup, as in the reader).
+ * The studied word is bold.
+ */
+private fun contextText(ctx: WordContext, onWord: (String) -> Unit): AnnotatedString = buildAnnotatedString {
+    var pos = 0
+    tokenize(ctx.phrase).forEachIndexed { index, token ->
+        append(ctx.phrase.substring(pos, token.start))
+        val isStudied = token.start == ctx.hitStart
+        withLink(LinkAnnotation.Clickable(tag = index.toString()) { onWord(token.key) }) {
+            if (isStudied) {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(token.text) }
+            } else {
+                append(token.text)
+            }
+        }
+        pos = token.end
+    }
+    append(ctx.phrase.substring(pos))
 }
 
 @Composable

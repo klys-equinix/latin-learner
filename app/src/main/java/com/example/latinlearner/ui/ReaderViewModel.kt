@@ -13,7 +13,7 @@ import com.example.latinlearner.data.LatinDatabase
 import com.example.latinlearner.data.Repository
 import com.example.latinlearner.data.VerseEntity
 import com.example.latinlearner.data.WordInfo
-import com.example.latinlearner.data.user.WordbaseRepository
+import com.example.latinlearner.data.wordbase.WordbaseRepository
 import com.example.latinlearner.text.Token
 import com.example.latinlearner.text.findIdiom
 import kotlinx.coroutines.flow.SharingStarted

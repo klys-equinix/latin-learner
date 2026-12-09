@@ -6,8 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.latinlearner.data.user.WordbaseItem
-import com.example.latinlearner.data.user.WordbaseRepository
+import com.example.latinlearner.data.wordbase.WordbaseItem
+import com.example.latinlearner.data.wordbase.WordbaseRepository
 import kotlinx.coroutines.launch
 
 /** Wordbase list (Słownik): remove or restore items, remove whole chapters. */

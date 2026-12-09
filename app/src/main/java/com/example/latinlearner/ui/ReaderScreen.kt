@@ -326,7 +326,7 @@ private fun VerseCard(verse: VerseEntity) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun WordSheet(popup: WordPopup, onDismiss: () -> Unit) {
+internal fun WordSheet(popup: WordPopup, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),

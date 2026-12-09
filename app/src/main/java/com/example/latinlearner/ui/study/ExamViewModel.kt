@@ -7,24 +7,28 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.latinlearner.R
-import com.example.latinlearner.data.user.CardEntity
-import com.example.latinlearner.data.user.WordbaseItem
-import com.example.latinlearner.data.user.WordbaseRepository
-import com.example.latinlearner.data.user.cardState
+import com.example.latinlearner.data.StudyPrefs
+import com.example.latinlearner.data.wordbase.CardEntity
+import com.example.latinlearner.data.wordbase.WordbaseItem
+import com.example.latinlearner.data.wordbase.WordbaseRepository
+import com.example.latinlearner.data.wordbase.cardState
 import com.example.latinlearner.fsrs.CardState
 import com.example.latinlearner.fsrs.Grade
 import com.example.latinlearner.fsrs.MINUTE_MS
+import com.example.latinlearner.ui.WordPopup
 import kotlinx.coroutines.launch
 import kotlin.math.max
-
-/** Newly introduced cards per day. */
-private const val DAILY_NEW_LIMIT = 20
 
 data class ExamCard(val item: WordbaseItem, val card: CardEntity)
 
 /** Runs the Słówka exam: learning cards first, then due reviews, then new cards up to the daily cap. */
 class ExamViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = WordbaseRepository.create(app)
+    private val prefs = StudyPrefs(app)
+
+    /** Newly introduced cards per day, set by the user. */
+    var newPerDay by mutableStateOf(prefs.newPerDay)
+        private set
 
     var loading by mutableStateOf(true)
         private set
@@ -37,6 +41,18 @@ class ExamViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     val current: ExamCard? get() = queue.firstOrNull()
+
+    /** Dictionary sheet for a word tapped in a context phrase (same sheet as the reader). */
+    var popup by mutableStateOf<WordPopup?>(null)
+        private set
+
+    fun lookup(form: String) {
+        viewModelScope.launch { popup = WordPopup(form, repo.wordInfo(form), idiom = null) }
+    }
+
+    fun dismissPopup() {
+        popup = null
+    }
 
     fun reload() {
         viewModelScope.launch {
@@ -51,7 +67,7 @@ class ExamViewModel(app: Application) : AndroidViewModel(app) {
                 .sortedBy { it.card.due }
             val reviews = all.filter { it.card.cardState == CardState.REVIEW && it.card.due <= now }
                 .sortedBy { it.card.due }
-            val newLimit = max(0, DAILY_NEW_LIMIT - repo.newReviewsToday())
+            val newLimit = max(0, newPerDay - repo.newReviewsToday())
             val news = all.filter { it.card.cardState == CardState.NEW }.take(newLimit)
 
             queue = learning + reviews + news
@@ -59,6 +75,13 @@ class ExamViewModel(app: Application) : AndroidViewModel(app) {
             loading = false
             refreshIntervals()
         }
+    }
+
+    /** Saves the daily new-word cap and rebuilds the queue with it. */
+    fun changeNewPerDay(value: Int) {
+        prefs.newPerDay = value
+        newPerDay = prefs.newPerDay
+        reload()
     }
 
     fun reveal() {

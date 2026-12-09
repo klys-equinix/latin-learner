@@ -1,9 +1,10 @@
-package com.example.latinlearner.data.user
+package com.example.latinlearner.data.wordbase
 
 import android.content.Context
 import androidx.room.withTransaction
 import com.example.latinlearner.data.LatinDao
 import com.example.latinlearner.data.LatinDatabase
+import com.example.latinlearner.data.WordInfo
 import com.example.latinlearner.fsrs.CardState
 import com.example.latinlearner.fsrs.DAY_MS
 import com.example.latinlearner.fsrs.Grade
@@ -15,23 +16,24 @@ import java.util.Calendar
 
 class WordbaseRepository(
     private val latin: LatinDao,
-    private val db: UserDatabase,
+    private val db: WordbaseDatabase,
     private val scheduler: Scheduler = Scheduler(),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
-    private val user = db.dao()
+    private val dao = db.dao()
 
-    fun readVerseIds(): Flow<Set<Int>> = user.readVerseIdsFlow().map { it.toSet() }
+    fun readVerseIds(): Flow<Set<Int>> = dao.readVerseIdsFlow().map { it.toSet() }
 
     suspend fun markRead(verseIds: Collection<Int>) {
         if (verseIds.isEmpty()) return
         val now = clock()
-        user.markRead(verseIds.map { ReadVerseEntity(it, now) })
+        dao.markRead(verseIds.map { ReadVerseEntity(it, now) })
+        recordContexts()
     }
 
     suspend fun unmarkRead(verseIds: Collection<Int>) {
         if (verseIds.isEmpty()) return
-        user.unmarkRead(verseIds.toList())
+        dao.unmarkRead(verseIds.toList())
     }
 
     /** Removes a whole chapter from the wordbase by unmarking its verses. */
@@ -39,22 +41,40 @@ class WordbaseRepository(
 
     /** Removes one item from the wordbase (excluded = true) or restores it. */
     suspend fun setExcluded(key: String, excluded: Boolean) {
-        if (excluded) user.exclude(ExcludedItemEntity(key)) else user.restore(key)
+        if (excluded) dao.exclude(ExcludedItemEntity(key)) else dao.restore(key)
     }
 
     /** Full wordbase from read verses. Excluded items are returned with [WordbaseItem.excluded] set. */
-    suspend fun wordbase(): List<WordbaseItem> = Wordbase.build(
-        verses = latin.allVerses(),
-        readIds = user.readVerseIds().toSet(),
-        idioms = latin.allIdioms(),
-        words = latin.allWordInfos().associateBy { it.form },
-        excluded = user.excludedKeys().toSet(),
-    )
+    suspend fun wordbase(): List<WordbaseItem> {
+        recordContexts() // also covers verses read before contexts existed
+        val contexts = dao.allContexts()
+            .groupBy { it.form }
+            .mapValues { (_, rows) ->
+                rows.sortedBy { it.verseId }.map { WordContext(it.phrase, it.hitStart, it.hitEnd) }
+            }
+        return Wordbase.build(
+            verses = latin.allVerses(),
+            readIds = dao.readVerseIds().toSet(),
+            idioms = latin.allIdioms(),
+            words = latin.allWordInfos().associateBy { it.form },
+            excluded = dao.excludedKeys().toSet(),
+            contexts = contexts,
+        )
+    }
+
+    /** Stores phrases for read verses, up to [WordContexts.MAX_PER_WORD] per word. Existing rows are kept. */
+    private suspend fun recordContexts() {
+        val readIds = dao.readVerseIds().toSet()
+        if (readIds.isEmpty()) return
+        val readVerses = latin.allVerses().filter { it.id in readIds }
+        val rows = WordContexts.plan(readVerses, dao.allContexts())
+        if (rows.isNotEmpty()) dao.insertContexts(rows)
+    }
 
     /** Creates missing cards for [items] and returns their current rows keyed by card key. */
     suspend fun cardsFor(items: List<WordbaseItem>): Map<String, CardEntity> {
         val now = clock()
-        user.insertCards(
+        dao.insertCards(
             items.map { item ->
                 CardEntity(
                     cardKey = item.key,
@@ -72,20 +92,20 @@ class WordbaseRepository(
             },
         )
         val wanted = items.map { it.key }.toSet()
-        return user.allCards().filter { it.cardKey in wanted }.associateBy { it.cardKey }
+        return dao.allCards().filter { it.cardKey in wanted }.associateBy { it.cardKey }
     }
 
     /** Applies an answer to the card, logs it, and returns the updated card. */
     suspend fun review(key: String, grade: Grade): CardEntity {
         val now = clock()
-        val old = user.card(key) ?: error("No card for $key")
+        val old = dao.card(key) ?: error("No card for $key")
         val before: SchedCard = old.toSched()
         val after = scheduler.review(before, grade, now)
         val updated = after.applyTo(old)
         val elapsed = before.lastReview?.let { (now - it) / DAY_MS.toDouble() } ?: 0.0
         db.withTransaction {
-            user.updateCard(updated)
-            user.insertLog(
+            dao.updateCard(updated)
+            dao.insertLog(
                 ReviewLogEntity(
                     cardKey = key,
                     grade = grade.value,
@@ -98,6 +118,9 @@ class WordbaseRepository(
         return updated
     }
 
+    /** Dictionary entry for a word form, the same lookup the reader uses on tap. */
+    suspend fun wordInfo(form: String): WordInfo? = latin.findForm(form)
+
     fun previewDelays(card: CardEntity): Map<Grade, Long> =
         scheduler.previewDelays(card.toSched(), clock())
 
@@ -109,11 +132,11 @@ class WordbaseRepository(
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }.timeInMillis
-        return user.newReviewsSince(midnight)
+        return dao.newReviewsSince(midnight)
     }
 
     companion object {
         fun create(context: Context): WordbaseRepository =
-            WordbaseRepository(LatinDatabase.get(context).dao(), UserDatabase.get(context))
+            WordbaseRepository(LatinDatabase.get(context).dao(), WordbaseDatabase.get(context))
     }
 }

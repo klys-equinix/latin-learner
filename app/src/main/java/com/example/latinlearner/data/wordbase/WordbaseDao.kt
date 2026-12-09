@@ -1,4 +1,4 @@
-package com.example.latinlearner.data.user
+package com.example.latinlearner.data.wordbase
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -8,7 +8,7 @@ import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface UserDao {
+interface WordbaseDao {
     @Query("SELECT verse_id FROM read_verses")
     fun readVerseIdsFlow(): Flow<List<Int>>
 
@@ -47,4 +47,10 @@ interface UserDao {
 
     @Query("SELECT COUNT(*) FROM review_log WHERE state_before = 'NEW' AND reviewed_at >= :since")
     suspend fun newReviewsSince(since: Long): Int
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertContexts(rows: List<WordContextEntity>)
+
+    @Query("SELECT * FROM word_contexts")
+    suspend fun allContexts(): List<WordContextEntity>
 }

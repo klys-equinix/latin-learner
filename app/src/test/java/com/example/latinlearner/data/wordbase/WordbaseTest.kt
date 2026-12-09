@@ -1,4 +1,4 @@
-package com.example.latinlearner.data.user
+package com.example.latinlearner.data.wordbase
 
 import com.example.latinlearner.data.IdiomEntity
 import com.example.latinlearner.data.VerseEntity
@@ -71,6 +71,17 @@ class WordbaseTest {
     @Test
     fun unmarkingAllVersesEmptiesWordbase() {
         assertTrue(build(emptySet()).isEmpty())
+    }
+
+    @Test
+    fun contextsAreAttachedToTheirWord() {
+        val ctx = WordContext("Et dixit eis", 0, 2)
+        val items = Wordbase.build(
+            verses, setOf(1), idioms = emptyList(), words = words, excluded = emptySet(),
+            contexts = mapOf("et" to listOf(ctx)),
+        )
+        assertEquals(listOf(ctx), items.single { it.key == "w:et" }.contexts)
+        assertTrue(items.single { it.key == "w:dixit" }.contexts.isEmpty())
     }
 
     @Test

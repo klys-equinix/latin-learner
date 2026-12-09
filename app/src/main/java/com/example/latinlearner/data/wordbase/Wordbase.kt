@@ -1,4 +1,4 @@
-package com.example.latinlearner.data.user
+package com.example.latinlearner.data.wordbase
 
 import com.example.latinlearner.data.IdiomEntity
 import com.example.latinlearner.data.VerseEntity
@@ -7,9 +7,13 @@ import com.example.latinlearner.text.tokenize
 
 enum class ItemKind { WORD, IDIOM }
 
+/** A recorded phrase a word was read in, with the word's position in it. */
+data class WordContext(val phrase: String, val hitStart: Int, val hitEnd: Int)
+
 /**
  * One unique wordbase entry. [key] is the card key: `w:<lowercased form>` for words,
  * `i:<normalised Latin>` for idioms. [chapters] are the chapters where it occurs in read verses.
+ * [contexts] are up to three recorded phrases (words only).
  */
 data class WordbaseItem(
     val key: String,
@@ -22,6 +26,7 @@ data class WordbaseItem(
     val lowConfidence: Boolean,
     val chapters: Set<Int>,
     val excluded: Boolean,
+    val contexts: List<WordContext> = emptyList(),
 ) {
     val firstChapter: Int get() = chapters.min()
 }
@@ -42,6 +47,7 @@ object Wordbase {
         idioms: List<IdiomEntity>,
         words: Map<String, WordInfo>,
         excluded: Set<String>,
+        contexts: Map<String, List<WordContext>> = emptyMap(),
     ): List<WordbaseItem> {
         val readVerses = verses.filter { it.id in readIds }
         val chapterOfVerse = readVerses.associate { it.id to it.chapter }
@@ -68,6 +74,7 @@ object Wordbase {
                 lowConfidence = info.lowConfidence,
                 chapters = chapters,
                 excluded = key in excluded,
+                contexts = contexts[form].orEmpty(),
             )
         }
 
