@@ -184,6 +184,9 @@ private fun ExamQueue(vm: ExamViewModel) {
                     }
                 }
             }
+            TextButton(onClick = vm::removeCurrent, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.exam_remove))
+            }
             if (!vm.revealed) {
                 Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.exam_show))

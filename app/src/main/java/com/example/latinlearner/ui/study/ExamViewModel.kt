@@ -77,6 +77,20 @@ class ExamViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * Removes the current item from the wordbase used by the exam (same as "Usuń" in Słownik).
+     * It stays in the dictionary and can be restored from Słownik.
+     */
+    fun removeCurrent() {
+        val current = queue.firstOrNull() ?: return
+        viewModelScope.launch {
+            repo.setExcluded(current.item.key, excluded = true)
+            queue = queue.filterNot { it.item.key == current.item.key }
+            revealed = false
+            refreshIntervals()
+        }
+    }
+
     /** Saves the daily new-word cap and rebuilds the queue with it. */
     fun changeNewPerDay(value: Int) {
         prefs.newPerDay = value

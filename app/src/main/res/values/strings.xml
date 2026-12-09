@@ -25,6 +25,7 @@
     <string name="exam_done">Na dziś koniec powtórek</string>
     <string name="exam_remaining">Pozostało: %1$d</string>
     <string name="exam_new_per_day">Nowe słówka dziennie: %1$d</string>
+    <string name="exam_remove">Usuń z ćwiczeń</string>
     <string name="grade_again">Znowu</string>
     <string name="grade_hard">Trudne</string>
     <string name="grade_good">Dobrze</string>
