@@ -6,8 +6,15 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [VerseEntity::class, LemmaEntity::class, FormEntity::class, IdiomEntity::class],
-    version = 1,
+    entities = [
+        TextEntity::class,
+        ChapterEntity::class,
+        VerseEntity::class,
+        LemmaEntity::class,
+        FormEntity::class,
+        IdiomEntity::class,
+    ],
+    version = 2,
     exportSchema = false,
 )
 abstract class LatinDatabase : RoomDatabase() {
@@ -23,7 +30,11 @@ abstract class LatinDatabase : RoomDatabase() {
                     context.applicationContext,
                     LatinDatabase::class.java,
                     "latin.db",
-                ).createFromAsset("database/latin.db").build().also { instance = it }
+                )
+                    .createFromAsset("database/latin.db")
+                    // Content only, no user data: an older bundled copy is simply replaced.
+                    .fallbackToDestructiveMigration(dropAllTables = true)
+                    .build().also { instance = it }
             }
     }
 }

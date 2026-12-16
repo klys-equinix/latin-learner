@@ -12,8 +12,8 @@ data class WordContext(val phrase: String, val hitStart: Int, val hitEnd: Int)
 
 /**
  * One unique wordbase entry. [key] is the card key: `w:<lowercased form>` for words,
- * `i:<normalised Latin>` for idioms. [chapters] are the chapters where it occurs in read verses.
- * [contexts] are up to three recorded phrases (words only).
+ * `i:<normalised Latin>` for idioms. [chapters] are the chapter ids (of any text) where it occurs
+ * in read verses. [contexts] are up to three recorded phrases (words only).
  */
 data class WordbaseItem(
     val key: String,
@@ -50,14 +50,14 @@ object Wordbase {
         contexts: Map<String, List<WordContext>> = emptyMap(),
     ): List<WordbaseItem> {
         val readVerses = verses.filter { it.id in readIds }
-        val chapterOfVerse = readVerses.associate { it.id to it.chapter }
+        val chapterOfVerse = readVerses.associate { it.id to it.chapterId }
         val items = ArrayList<WordbaseItem>()
 
-        // Words: one entry per distinct form, in order of first appearance.
+        // Words: one entry per distinct form (shared by all texts), in order of first appearance.
         val wordChapters = LinkedHashMap<String, MutableSet<Int>>()
         for (verse in readVerses) {
             for (token in tokenize(verse.latin)) {
-                wordChapters.getOrPut(token.key) { linkedSetOf() }.add(verse.chapter)
+                wordChapters.getOrPut(token.key) { linkedSetOf() }.add(verse.chapterId)
             }
         }
         for ((form, chapters) in wordChapters) {

@@ -5,13 +5,31 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "verses", indices = [Index(value = ["chapter"])])
+/** A text the user can read (e.g. a Gospel). Verse ids are global across texts. */
+@Entity(tableName = "texts")
+data class TextEntity(
+    @PrimaryKey val id: Int,
+    val title: String,
+    @ColumnInfo(name = "sort_order") val sortOrder: Int,
+    @ColumnInfo(name = "has_machine_translation") val hasMachineTranslation: Boolean,
+)
+
+/** A chapter of a text. [id] is global and unique; [number] is the chapter number shown to the user. */
+@Entity(tableName = "chapters", indices = [Index(value = ["text_id"])])
+data class ChapterEntity(
+    @PrimaryKey val id: Int,
+    @ColumnInfo(name = "text_id") val textId: Int,
+    val number: Int,
+)
+
+/** One verse. [machineTranslation] is optional; [literaryTranslation] is required. */
+@Entity(tableName = "verses", indices = [Index(value = ["chapter_id"])])
 data class VerseEntity(
     @PrimaryKey val id: Int,
-    val chapter: Int,
+    @ColumnInfo(name = "chapter_id") val chapterId: Int,
     val verse: Int,
     val latin: String,
-    @ColumnInfo(name = "machine_translation") val machineTranslation: String,
+    @ColumnInfo(name = "machine_translation") val machineTranslation: String?,
     @ColumnInfo(name = "literary_translation") val literaryTranslation: String,
 )
 

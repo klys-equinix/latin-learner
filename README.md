@@ -25,7 +25,9 @@ Source files are in `work/`. Regenerate `app/src/main/assets/database/latin.db` 
 python3 -I tools/build_db.py
 ```
 
-Expected counts: 1151 verses, 1893 lemmas, 4388 forms, 463 idioms. Room entities in `data/Entities.kt` must match the DDL in the script.
+Texts are listed in `work/texts.json` (one entry per text, with its own CSV and verse index).
+
+Expected counts: 1 text, 24 chapters, 1151 verses, 1893 lemmas, 4388 forms, 463 idioms. Room entities in `data/Entities.kt` must match the DDL in the script.
 
 ## Test
 

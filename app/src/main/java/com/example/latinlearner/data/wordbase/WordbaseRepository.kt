@@ -3,7 +3,9 @@ package com.example.latinlearner.data.wordbase
 import android.content.Context
 import androidx.room.withTransaction
 import com.example.latinlearner.data.LatinDao
+import com.example.latinlearner.data.ChapterEntity
 import com.example.latinlearner.data.LatinDatabase
+import com.example.latinlearner.data.TextEntity
 import com.example.latinlearner.data.WordInfo
 import com.example.latinlearner.fsrs.CardState
 import com.example.latinlearner.fsrs.DAY_MS
@@ -37,7 +39,11 @@ class WordbaseRepository(
     }
 
     /** Removes a whole chapter from the wordbase by unmarking its verses. */
-    suspend fun unmarkChapter(chapter: Int) = unmarkRead(latin.versesByChapter(chapter).map { it.id })
+    suspend fun unmarkChapter(chapterId: Int) = unmarkRead(latin.versesOfChapter(chapterId).map { it.id })
+
+    /** All texts and chapters, for labels and the text picker. */
+    suspend fun texts(): List<TextEntity> = latin.texts()
+    suspend fun allChapters(): List<ChapterEntity> = latin.allChapters()
 
     /** Removes one item from the wordbase (excluded = true) or restores it. */
     suspend fun setExcluded(key: String, excluded: Boolean) {

@@ -11,8 +11,10 @@ import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
@@ -58,58 +60,87 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.latinlearner.R
+import com.example.latinlearner.data.ChapterEntity
 import com.example.latinlearner.data.IdiomEntity
+import com.example.latinlearner.data.TextEntity
 import com.example.latinlearner.data.VerseEntity
 import com.example.latinlearner.text.Token
 import com.example.latinlearner.text.tokenize
 
+/** Pages of the reader. The machine translation page exists only for texts that have one. */
+private enum class ReaderPage(val title: Int) {
+    LATIN(R.string.page_latin),
+    MACHINE(R.string.page_machine),
+    LITERARY(R.string.page_literary),
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
-    val pagerState = rememberPagerState(pageCount = { 3 })
-    val listStates = List(3) { rememberLazyListState() }
-    val titles = listOf(R.string.page_latin, R.string.page_machine, R.string.page_literary)
+    val hasMachine = viewModel.texts.firstOrNull { it.id == viewModel.textId }?.hasMachineTranslation == true
+    val pages = if (hasMachine) listOf(ReaderPage.LATIN, ReaderPage.MACHINE, ReaderPage.LITERARY)
+    else listOf(ReaderPage.LATIN, ReaderPage.LITERARY)
+    val pagerState = rememberPagerState(pageCount = { pages.size })
+    val listStates = List(ReaderPage.entries.size) { rememberLazyListState() }
     val readIds by viewModel.readVerseIds.collectAsState()
+    val missingMachine = stringResource(R.string.machine_missing)
+
+    // The page may fall out of range when the text changes.
+    LaunchedEffect(pages) { if (pagerState.currentPage >= pages.size) pagerState.scrollToPage(0) }
 
     // Keep scroll position aligned across pages.
-    LaunchedEffect(pagerState, listStates) {
+    LaunchedEffect(pages) {
         var previous = pagerState.currentPage
         snapshotFlow { pagerState.settledPage }.collect { page ->
-            if (page != previous) {
-                listStates[page].scrollToItem(listStates[previous].firstVisibleItemIndex)
-                previous = page
+            val before = pages.getOrNull(previous)
+            val now = pages.getOrNull(page)
+            if (before != null && now != null && page != previous) {
+                listStates[now.ordinal].scrollToItem(listStates[before.ordinal].firstVisibleItemIndex)
             }
+            previous = page
         }
     }
     // A new chapter starts at the top.
-    LaunchedEffect(viewModel.chapter) { listStates.forEach { it.scrollToItem(0) } }
+    LaunchedEffect(viewModel.chapterId) { listStates.forEach { it.scrollToItem(0) } }
     // Verses scrolled fully above the viewport count as read (tracked on the Latin page).
-    LaunchedEffect(viewModel.chapter) {
-        val chapter = viewModel.chapter
-        snapshotFlow { listStates[0].firstVisibleItemIndex }.collect { viewModel.markPassed(chapter, it) }
+    LaunchedEffect(viewModel.chapterId) {
+        val chapterId = viewModel.chapterId
+        snapshotFlow { listStates[ReaderPage.LATIN.ordinal].firstVisibleItemIndex }
+            .collect { viewModel.markPassed(chapterId, it) }
     }
 
     val scope = rememberCoroutineScope()
+    var textSheet by remember { mutableStateOf(false) }
     var chapterSheet by remember { mutableStateOf(false) }
+    val currentTitle = viewModel.texts.firstOrNull { it.id == viewModel.textId }?.title
+        ?: stringResource(R.string.app_name)
 
     Scaffold(
         topBar = {
             Column {
                 TopAppBar(
-                    title = { Text(stringResource(R.string.app_name)) },
+                    title = {
+                        TextButton(onClick = { textSheet = true }) {
+                            Text(
+                                "$currentTitle ▾",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
                     actions = {
                         FilledTonalButton(
                             onClick = { chapterSheet = true },
                             modifier = Modifier.padding(end = 8.dp),
-                        ) { Text(stringResource(R.string.chapter_label, viewModel.chapter) + " ▾") }
+                        ) { Text(stringResource(R.string.chapter_label, viewModel.chapterNumber) + " ▾") }
                     },
                 )
                 TabRow(selectedTabIndex = pagerState.currentPage) {
-                    titles.forEachIndexed { i, title ->
+                    pages.forEachIndexed { i, page ->
                         Tab(
                             selected = pagerState.currentPage == i,
                             onClick = { scope.launch { pagerState.animateScrollToPage(i) } },
-                            text = { Text(stringResource(title)) },
+                            text = { Text(stringResource(page.title)) },
                         )
                     }
                 }
@@ -117,18 +148,29 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
         },
     ) { padding ->
         HorizontalPager(state = pagerState, modifier = Modifier.padding(padding).fillMaxSize()) { page ->
-            when (page) {
-                0 -> LatinPage(viewModel, listStates[0], readIds)
-                1 -> TranslationPage(viewModel.verses, listStates[1], readIds) { it.machineTranslation }
-                else -> TranslationPage(viewModel.verses, listStates[2], readIds) { it.literaryTranslation }
+            when (pages.getOrNull(page)) {
+                ReaderPage.LATIN -> LatinPage(viewModel, listStates[ReaderPage.LATIN.ordinal], readIds)
+                ReaderPage.MACHINE -> TranslationPage(viewModel.verses, listStates[ReaderPage.MACHINE.ordinal], readIds) {
+                    it.machineTranslation ?: missingMachine
+                }
+                ReaderPage.LITERARY -> TranslationPage(viewModel.verses, listStates[ReaderPage.LITERARY.ordinal], readIds) {
+                    it.literaryTranslation
+                }
+                null -> Unit
             }
         }
     }
 
+    if (textSheet) {
+        TextSheet(viewModel.texts, viewModel.progress, viewModel.textId, { textSheet = false }) { picked ->
+            textSheet = false
+            viewModel.selectText(picked, listStates[ReaderPage.LATIN.ordinal].lastScreenVerseIds(viewModel.verses))
+        }
+    }
     if (chapterSheet) {
-        ChapterSheet(viewModel.chapter, viewModel.chapterCount, { chapterSheet = false }) { picked ->
+        ChapterSheet(viewModel.chapters, viewModel.chapterId, { chapterSheet = false }) { picked ->
             chapterSheet = false
-            viewModel.selectChapter(picked, listStates[0].lastScreenVerseIds(viewModel.verses))
+            viewModel.selectChapter(picked, listStates[ReaderPage.LATIN.ordinal].lastScreenVerseIds(viewModel.verses))
         }
     }
     viewModel.popup?.let { WordSheet(it, viewModel::dismissPopup) }
@@ -141,7 +183,47 @@ private fun LazyListState.lastScreenVerseIds(verses: List<VerseEntity>): List<In
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ChapterSheet(current: Int, count: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+private fun TextSheet(
+    texts: List<TextEntity>,
+    progress: Map<Int, TextProgress>,
+    current: Int,
+    onDismiss: () -> Unit,
+    onPick: (Int) -> Unit,
+) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Text(
+            stringResource(R.string.text_select),
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Column(
+            Modifier.padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            texts.forEach { text ->
+                val p = progress[text.id] ?: TextProgress(0, 0)
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (text.id == current) MaterialTheme.colorScheme.primaryContainer
+                    else MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth().clickable { onPick(text.id) },
+                ) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text(text.title, style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            stringResource(R.string.text_progress, p.read, p.total),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ChapterSheet(chapters: List<ChapterEntity>, current: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Text(
             stringResource(R.string.chapter_select),
@@ -154,18 +236,18 @@ private fun ChapterSheet(current: Int, count: Int, onDismiss: () -> Unit, onPick
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            gridItems((1..count).toList()) { c ->
-                val selected = c == current
+            gridItems(chapters, key = { it.id }) { c ->
+                val selected = c.id == current
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = if (selected) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = if (selected) MaterialTheme.colorScheme.onPrimary
                     else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.clickable { onPick(c) },
+                    modifier = Modifier.clickable { onPick(c.id) },
                 ) {
                     Text(
-                        c.toString(),
+                        c.number.toString(),
                         Modifier.fillMaxWidth().padding(vertical = 14.dp),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.titleMedium,
@@ -315,9 +397,11 @@ private fun LatinText(
 private fun VerseCard(verse: VerseEntity) {
     Card(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.machine_label), style = MaterialTheme.typography.labelMedium)
-            Text(verse.machineTranslation)
-            HorizontalDivider()
+            verse.machineTranslation?.let { machine ->
+                Text(stringResource(R.string.machine_label), style = MaterialTheme.typography.labelMedium)
+                Text(machine)
+                HorizontalDivider()
+            }
             Text(stringResource(R.string.literary_label), style = MaterialTheme.typography.labelMedium)
             Text(verse.literaryTranslation)
         }
