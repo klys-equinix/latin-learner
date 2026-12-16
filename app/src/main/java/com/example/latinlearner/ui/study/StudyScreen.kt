@@ -270,18 +270,19 @@ private fun WordbaseTab(vm: WordbaseViewModel) {
         if (active.isEmpty()) {
             item(key = "empty") { Text(stringResource(R.string.wordbase_empty)) }
         }
-        active.groupBy { it.firstChapter }.toSortedMap().forEach { (chapter, list) ->
-            item(key = "chapter-$chapter") {
+        active.groupBy { it.firstChapter }.toSortedMap().forEach { (chapterId, list) ->
+            item(key = "chapter-$chapterId") {
+                val label = vm.chapterLabels[chapterId]
                 Row(
                     Modifier.fillMaxWidth().padding(top = 12.dp),
                     verticalAlignment = UiAlignment.CenterVertically,
                 ) {
                     Text(
-                        stringResource(R.string.chapter_label, chapter),
+                        label?.let { "${it.textTitle} — ${stringResource(R.string.chapter_label, it.number)}" }.orEmpty(),
                         Modifier.weight(1f),
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    TextButton(onClick = { vm.removeChapter(chapter) }) {
+                    TextButton(onClick = { vm.removeChapter(chapterId) }) {
                         Text(stringResource(R.string.wordbase_remove_chapter))
                     }
                 }

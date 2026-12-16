@@ -13,19 +13,34 @@ data class WordInfo(
     @ColumnInfo(name = "lemma_translation") val lemmaTranslation: String,
 )
 
+/** Verse id with the text it belongs to (through its chapter). */
+data class VerseText(
+    val id: Int,
+    @ColumnInfo(name = "text_id") val textId: Int,
+)
+
 @Dao
 interface LatinDao {
-    @Query("SELECT * FROM verses WHERE chapter = :chapter ORDER BY verse")
-    suspend fun versesByChapter(chapter: Int): List<VerseEntity>
+    @Query("SELECT * FROM texts ORDER BY sort_order, id")
+    suspend fun texts(): List<TextEntity>
 
-    @Query("SELECT COUNT(DISTINCT chapter) FROM verses")
-    suspend fun chapterCount(): Int
+    @Query("SELECT * FROM chapters ORDER BY text_id, number")
+    suspend fun allChapters(): List<ChapterEntity>
+
+    @Query("SELECT * FROM chapters WHERE text_id = :textId ORDER BY number")
+    suspend fun chaptersOfText(textId: Int): List<ChapterEntity>
+
+    @Query("SELECT v.id AS id, c.text_id AS text_id FROM verses v JOIN chapters c ON c.id = v.chapter_id")
+    suspend fun verseTexts(): List<VerseText>
+
+    @Query("SELECT * FROM verses WHERE chapter_id = :chapterId ORDER BY verse")
+    suspend fun versesOfChapter(chapterId: Int): List<VerseEntity>
 
     @Query(
         "SELECT i.* FROM idioms i JOIN verses v ON v.id = i.verse_id " +
-            "WHERE v.chapter = :chapter ORDER BY i.verse_id, i.start_char"
+            "WHERE v.chapter_id = :chapterId ORDER BY i.verse_id, i.start_char"
     )
-    suspend fun idiomsByChapter(chapter: Int): List<IdiomEntity>
+    suspend fun idiomsOfChapter(chapterId: Int): List<IdiomEntity>
 
     @Query(
         "SELECT f.form AS form, f.translation AS form_translation, f.low_confidence AS low_confidence, " +

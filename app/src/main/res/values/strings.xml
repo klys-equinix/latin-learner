@@ -6,6 +6,9 @@
     <string name="page_literary">Wujek</string>
     <string name="chapter_label">Rozdział %1$d</string>
     <string name="chapter_select">Wybierz rozdział</string>
+    <string name="text_select">Wybierz tekst</string>
+    <string name="text_progress">Przeczytane: %1$d z %2$d wersetów</string>
+    <string name="machine_missing">Brak tłumaczenia maszynowego</string>
     <string name="machine_label">Tłumaczenie</string>
     <string name="literary_label">Wujek</string>
     <string name="idiom_heading">Idiom</string>

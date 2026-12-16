@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "title": "Ewangelia według św. Łukasza",
+    "sort_order": 1,
+    "expected_verses": 1151,
+    "csv": "luke_lacina_wujek_pl.csv",
+    "verses": "idioms.json"
+  }
+]
