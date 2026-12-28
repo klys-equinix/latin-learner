@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    // org.jetbrains.kotlin.android is intentionally NOT applied: AGP 9.5
+    // provides built-in Kotlin support.
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
 }
