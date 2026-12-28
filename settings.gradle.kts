@@ -1,12 +1,14 @@
 pluginManagement {
     repositories {
-        maven("https://nexus.equinix.com/repository/public/")
+        google()
+        mavenCentral()
     }
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven("https://nexus.equinix.com/repository/public/")
+        google()
+        mavenCentral()
     }
 }
 rootProject.name = "latin-learner"
