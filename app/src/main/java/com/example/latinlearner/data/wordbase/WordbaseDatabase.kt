@@ -4,12 +4,14 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.room.migration.Migration
-import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.latinlearner.data.migration.SqlMigration
 
 /**
  * User progress: read verses, excluded wordbase items, FSRS cards, review log and word contexts.
  * Separate from latin.db so rebuilding the content asset does not erase progress.
+ *
+ * Migration SQL lives in versioned changelog scripts under assets/migrations/,
+ * executed here through [SqlMigration].
  */
 @Database(
     entities = [
@@ -19,28 +21,13 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ReviewLogEntity::class,
         WordContextEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class WordbaseDatabase : RoomDatabase() {
     abstract fun dao(): WordbaseDao
 
     companion object {
-        /** Adds word_contexts; existing progress is kept. */
-        val MIGRATION_1_2 = object : Migration(1, 2) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL(
-                    "CREATE TABLE IF NOT EXISTS `word_contexts` (" +
-                        "`form` TEXT NOT NULL, " +
-                        "`verse_id` INTEGER NOT NULL, " +
-                        "`phrase` TEXT NOT NULL, " +
-                        "`hit_start` INTEGER NOT NULL, " +
-                        "`hit_end` INTEGER NOT NULL, " +
-                        "PRIMARY KEY(`form`, `verse_id`))",
-                )
-            }
-        }
-
         @Volatile
         private var instance: WordbaseDatabase? = null
 
@@ -50,7 +37,10 @@ abstract class WordbaseDatabase : RoomDatabase() {
                     context.applicationContext,
                     WordbaseDatabase::class.java,
                     "user.db",
-                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
+                ).addMigrations(
+                    SqlMigration(context.assets, 1, 2, "V2__add_word_contexts.sql"),
+                    SqlMigration(context.assets, 2, 3, "V3__add_text_id_to_read_verses.sql"),
+                ).build().also { instance = it }
             }
     }
 }

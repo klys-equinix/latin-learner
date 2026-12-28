@@ -1,11 +1,18 @@
 package com.example.latinlearner.data.wordbase
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+
+/** Read verse count for one text. */
+data class TextReadCount(
+    @ColumnInfo(name = "text_id") val textId: Int,
+    val count: Int,
+)
 
 @Dao
 interface WordbaseDao {
@@ -14,6 +21,9 @@ interface WordbaseDao {
 
     @Query("SELECT verse_id FROM read_verses")
     suspend fun readVerseIds(): List<Int>
+
+    @Query("SELECT text_id, COUNT(*) AS count FROM read_verses GROUP BY text_id")
+    fun readCountsByTextFlow(): Flow<List<TextReadCount>>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun markRead(rows: List<ReadVerseEntity>)

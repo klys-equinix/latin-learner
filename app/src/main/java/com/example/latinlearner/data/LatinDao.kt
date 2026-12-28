@@ -14,9 +14,15 @@ data class WordInfo(
 )
 
 /** Verse id with the text it belongs to (through its chapter). */
-data class VerseText(
+data class VerseInText(
     val id: Int,
     @ColumnInfo(name = "text_id") val textId: Int,
+)
+
+/** Total verse count for one text. */
+data class TextVerseCount(
+    @ColumnInfo(name = "text_id") val textId: Int,
+    val count: Int,
 )
 
 @Dao
@@ -31,7 +37,10 @@ interface LatinDao {
     suspend fun chaptersOfText(textId: Int): List<ChapterEntity>
 
     @Query("SELECT v.id AS id, c.text_id AS text_id FROM verses v JOIN chapters c ON c.id = v.chapter_id")
-    suspend fun verseTexts(): List<VerseText>
+    suspend fun verseTexts(): List<VerseInText>
+
+    @Query("SELECT c.text_id AS text_id, COUNT(*) AS count FROM verses v JOIN chapters c ON c.id = v.chapter_id GROUP BY c.text_id")
+    suspend fun verseCountsByText(): List<TextVerseCount>
 
     @Query("SELECT * FROM verses WHERE chapter_id = :chapterId ORDER BY verse")
     suspend fun versesOfChapter(chapterId: Int): List<VerseEntity>

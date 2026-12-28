@@ -26,10 +26,19 @@ class WordbaseRepository(
 
     fun readVerseIds(): Flow<Set<Int>> = dao.readVerseIdsFlow().map { it.toSet() }
 
+    /** Read verse counts per text id, for progress display. */
+    fun readCountsByText(): Flow<Map<Int, Int>> =
+        dao.readCountsByTextFlow().map { rows -> rows.associate { it.textId to it.count } }
+
     suspend fun markRead(verseIds: Collection<Int>) {
         if (verseIds.isEmpty()) return
         val now = clock()
-        dao.markRead(verseIds.map { ReadVerseEntity(it, now) })
+        val textByVerse = latin.verseTexts().associate { it.id to it.textId }
+        dao.markRead(
+            verseIds.map { id ->
+                ReadVerseEntity(id, textByVerse[id] ?: 0, now)
+            },
+        )
         recordContexts()
     }
 

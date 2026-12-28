@@ -47,4 +47,5 @@
     <string name="wordbase_removed_heading">Usunięte</string>
 
     <string name="context_heading">Kontekst</string>
+    <string name="menu_open">Otwórz menu</string>
 </resources>

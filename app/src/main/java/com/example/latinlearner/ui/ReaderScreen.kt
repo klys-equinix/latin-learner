@@ -1,52 +1,69 @@
 package com.example.latinlearner.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items as gridItems
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
-import androidx.compose.material3.TextButton
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -54,11 +71,13 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import com.example.latinlearner.R
 import com.example.latinlearner.data.ChapterEntity
 import com.example.latinlearner.data.IdiomEntity
@@ -110,63 +129,95 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
     }
 
     val scope = rememberCoroutineScope()
-    var textSheet by remember { mutableStateOf(false) }
+    var menuOpen by remember { mutableStateOf(false) }
     var chapterSheet by remember { mutableStateOf(false) }
     val currentTitle = viewModel.texts.firstOrNull { it.id == viewModel.textId }?.title
         ?: stringResource(R.string.app_name)
 
-    Scaffold(
-        topBar = {
-            Column {
-                TopAppBar(
-                    title = {
-                        TextButton(onClick = { textSheet = true }) {
+    BackHandler(enabled = menuOpen) { menuOpen = false }
+
+    Box(Modifier.fillMaxSize()) {
+        Scaffold(
+            topBar = {
+                Column {
+                    TopAppBar(
+                        navigationIcon = {
+                            IconButton(onClick = { menuOpen = true }) {
+                                Icon(
+                                    Icons.Filled.Menu,
+                                    contentDescription = stringResource(R.string.menu_open),
+                                )
+                            }
+                        },
+                        title = {
                             Text(
-                                "$currentTitle ▾",
+                                currentTitle,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
+                        },
+                        actions = {
+                            FilledTonalButton(
+                                onClick = { chapterSheet = true },
+                                modifier = Modifier.padding(end = 8.dp),
+                            ) { Text(stringResource(R.string.chapter_label, viewModel.chapterNumber) + " ▾") }
+                        },
+                    )
+                    TabRow(selectedTabIndex = pagerState.currentPage) {
+                        pages.forEachIndexed { i, page ->
+                            Tab(
+                                selected = pagerState.currentPage == i,
+                                onClick = { scope.launch { pagerState.animateScrollToPage(i) } },
+                                text = { Text(stringResource(page.title)) },
+                            )
                         }
-                    },
-                    actions = {
-                        FilledTonalButton(
-                            onClick = { chapterSheet = true },
-                            modifier = Modifier.padding(end = 8.dp),
-                        ) { Text(stringResource(R.string.chapter_label, viewModel.chapterNumber) + " ▾") }
-                    },
-                )
-                TabRow(selectedTabIndex = pagerState.currentPage) {
-                    pages.forEachIndexed { i, page ->
-                        Tab(
-                            selected = pagerState.currentPage == i,
-                            onClick = { scope.launch { pagerState.animateScrollToPage(i) } },
-                            text = { Text(stringResource(page.title)) },
-                        )
                     }
                 }
-            }
-        },
-    ) { padding ->
-        HorizontalPager(state = pagerState, modifier = Modifier.padding(padding).fillMaxSize()) { page ->
-            when (pages.getOrNull(page)) {
-                ReaderPage.LATIN -> LatinPage(viewModel, listStates[ReaderPage.LATIN.ordinal], readIds)
-                ReaderPage.MACHINE -> TranslationPage(viewModel.verses, listStates[ReaderPage.MACHINE.ordinal], readIds) {
-                    it.machineTranslation ?: missingMachine
+            },
+        ) { padding ->
+            HorizontalPager(state = pagerState, modifier = Modifier.padding(padding).fillMaxSize()) { page ->
+                when (pages.getOrNull(page)) {
+                    ReaderPage.LATIN -> LatinPage(viewModel, listStates[ReaderPage.LATIN.ordinal], readIds)
+                    ReaderPage.MACHINE -> TranslationPage(viewModel.verses, listStates[ReaderPage.MACHINE.ordinal], readIds) {
+                        it.machineTranslation ?: missingMachine
+                    }
+                    ReaderPage.LITERARY -> TranslationPage(viewModel.verses, listStates[ReaderPage.LITERARY.ordinal], readIds) {
+                        it.literaryTranslation
+                    }
+                    null -> Unit
                 }
-                ReaderPage.LITERARY -> TranslationPage(viewModel.verses, listStates[ReaderPage.LITERARY.ordinal], readIds) {
-                    it.literaryTranslation
-                }
-                null -> Unit
             }
+        }
+
+        // Dimmed scrim behind the floating menu; tap to dismiss.
+        AnimatedVisibility(visible = menuOpen, enter = fadeIn(), exit = fadeOut()) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.4f))
+                    .clickable { menuOpen = false },
+            )
+        }
+
+        // Text selection panel floating at the left edge, clear of the screen edges.
+        AnimatedVisibility(
+            visible = menuOpen,
+            enter = slideInHorizontally { -it } + fadeIn(),
+            exit = slideOutHorizontally { -it } + fadeOut(),
+            modifier = Modifier.align(Alignment.CenterStart),
+        ) {
+            TextDrawerContent(
+                texts = viewModel.texts,
+                progress = viewModel.progress,
+                current = viewModel.textId,
+                onPick = { picked ->
+                    menuOpen = false
+                    viewModel.selectText(picked, listStates[ReaderPage.LATIN.ordinal].lastScreenVerseIds(viewModel.verses))
+                },
+            )
         }
     }
 
-    if (textSheet) {
-        TextSheet(viewModel.texts, viewModel.progress, viewModel.textId, { textSheet = false }) { picked ->
-            textSheet = false
-            viewModel.selectText(picked, listStates[ReaderPage.LATIN.ordinal].lastScreenVerseIds(viewModel.verses))
-        }
-    }
     if (chapterSheet) {
         ChapterSheet(viewModel.chapters, viewModel.chapterId, { chapterSheet = false }) { picked ->
             chapterSheet = false
@@ -181,37 +232,60 @@ private fun LazyListState.lastScreenVerseIds(verses: List<VerseEntity>): List<In
     if (canScrollForward) emptyList()
     else layoutInfo.visibleItemsInfo.mapNotNull { verses.getOrNull(it.index)?.id }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Floating left-edge panel listing texts; each row fills like a progress bar as it is read. */
 @Composable
-private fun TextSheet(
+private fun TextDrawerContent(
     texts: List<TextEntity>,
     progress: Map<Int, TextProgress>,
     current: Int,
-    onDismiss: () -> Unit,
     onPick: (Int) -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Text(
-            stringResource(R.string.text_select),
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            style = MaterialTheme.typography.titleMedium,
-        )
+    val trackColor = MaterialTheme.colorScheme.surfaceVariant
+    val fillColor = MaterialTheme.colorScheme.primaryContainer
+    val currentColor = MaterialTheme.colorScheme.primary
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        shadowElevation = 12.dp,
+        color = MaterialTheme.colorScheme.surface,
+        modifier = Modifier
+            .padding(start = 12.dp, top = 16.dp, end = 48.dp, bottom = 16.dp)
+            .width(300.dp)
+            .fillMaxHeight(),
+    ) {
         Column(
-            Modifier.padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            Text(
+                stringResource(R.string.text_select),
+                Modifier.padding(vertical = 8.dp),
+                style = MaterialTheme.typography.titleMedium,
+            )
             texts.forEach { text ->
-                val p = progress[text.id] ?: TextProgress(0, 0)
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = if (text.id == current) MaterialTheme.colorScheme.primaryContainer
-                    else MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.fillMaxWidth().clickable { onPick(text.id) },
+                val textProgress = progress[text.id] ?: TextProgress(0, 0)
+                val fraction = textProgress.readFraction()
+                val shape = RoundedCornerShape(12.dp)
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(shape)
+                        .background(trackColor)
+                        .drawBehind {
+                            val fillWidth = size.width * fraction
+                            drawRect(color = fillColor, size = Size(fillWidth, size.height))
+                        }
+                        .then(
+                            if (text.id == current) Modifier.border(2.dp, currentColor, shape)
+                            else Modifier
+                        )
+                        .clickable { onPick(text.id) },
                 ) {
                     Column(Modifier.padding(12.dp)) {
                         Text(text.title, style = MaterialTheme.typography.titleSmall)
                         Text(
-                            stringResource(R.string.text_progress, p.read, p.total),
+                            stringResource(R.string.text_progress, textProgress.read, textProgress.total),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }

@@ -28,9 +28,6 @@ data class SelectedWord(val verseId: Int, val start: Int)
 
 data class WordPopup(val word: String, val wordInfo: WordInfo?, val idiom: IdiomEntity?)
 
-/** Verses of one text marked read, out of all its verses. */
-data class TextProgress(val read: Int, val total: Int)
-
 class ReaderViewModel(app: Application) : AndroidViewModel(app) {
     private val repository = Repository(LatinDatabase.get(app).dao())
     private val wordbase = WordbaseRepository.create(app)
@@ -65,20 +62,26 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
     val readVerseIds: StateFlow<Set<Int>> =
         wordbase.readVerseIds().stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
-    /** Text id of every verse, all texts. */
-    private var verseTexts: Map<Int, Int> = emptyMap()
-
     /** Verses of the current chapter already handed to the store as passed, by index. */
     private var markedUpTo = 0
 
     init {
         viewModelScope.launch {
-            verseTexts = repository.verseTexts()
             texts = repository.texts()
             val known = texts.map { it.id }
             if (known.isNotEmpty() && textId !in known) activate(known.first())
             else activate(textId)
-            readVerseIds.collect { refreshProgress(it) }
+            combineReadProgress()
+        }
+    }
+
+    /** Combines total verse counts (Latin DB) with read counts (wordbase DB) into per-text progress. */
+    private fun combineReadProgress() {
+        viewModelScope.launch {
+            val totals = repository.verseCountsByText()
+            wordbase.readCountsByText().collect { readCounts ->
+                progress = combineProgress(texts, totals, readCounts)
+            }
         }
     }
 
@@ -156,12 +159,6 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
                 idiomsByVerse = i
             }
         }
-    }
-
-    private fun refreshProgress(readIds: Set<Int>) {
-        val total = verseTexts.values.groupingBy { it }.eachCount()
-        val read = readIds.mapNotNull { verseTexts[it] }.groupingBy { it }.eachCount()
-        progress = texts.associate { t -> t.id to TextProgress(read[t.id] ?: 0, total[t.id] ?: 0) }
     }
 
     fun toggleVerse(verseId: Int) {
