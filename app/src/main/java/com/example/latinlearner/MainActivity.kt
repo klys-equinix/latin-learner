@@ -31,13 +31,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.latinlearner.ui.ReaderScreen
 import com.example.latinlearner.ui.study.StudyScreen
 import com.example.latinlearner.ui.theme.ArtCraftTheme
-import com.example.latinlearner.ui.theme.ArtCraftTypography
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,8 +61,8 @@ private fun AppRoot() {
                 )
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 0.dp,
-                    modifier = Modifier.height(72.dp),
+                    tonalElevation = -10.dp,
+                    modifier = Modifier.height(96.dp),
                 ) {
                     Section.entries.forEach { s ->
                         NavigationBarItem(
@@ -75,20 +72,18 @@ private fun AppRoot() {
                                 Icon(
                                     s.icon,
                                     contentDescription = null,
-                                    modifier = Modifier.padding(bottom = 2.dp),
                                 )
                             },
                             label = {
                                 Text(
                                     stringResource(s.label),
-                                    style = ArtCraftTypography.hudLabel,
-                                    fontSize = 10.sp,
+                                    style = MaterialTheme.typography.labelMedium,
                                 )
                             },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = MaterialTheme.colorScheme.primary,
                                 selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             ),

@@ -15,8 +15,8 @@ android {
         minSdk = 24
         targetSdk = 35
         // CI overrides these with -PversionCode/-PversionName when cutting a release.
-        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 2
-        versionName = project.findProperty("versionName") as String? ?: "1.1"
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 4
+        versionName = project.findProperty("versionName") as String? ?: "1.3"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

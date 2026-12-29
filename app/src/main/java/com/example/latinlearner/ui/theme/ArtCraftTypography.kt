@@ -118,7 +118,7 @@ object ArtCraftTypography {
         letterSpacing = 0.4.sp,
     )
 
-    /** Label styles for buttons and small text. */
+    /** Label styles for buttons, navigation, and small text. Sans-serif. */
     val labelLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Medium,
@@ -128,19 +128,19 @@ object ArtCraftTypography {
     )
 
     val labelMedium = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 1.8.sp, // 0.15em uppercase feel
+        letterSpacing = 0.5.sp,
     )
 
     val labelSmall = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Medium,
-        fontSize = 10.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 1.5.sp,
+        fontSize = 11.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.5.sp,
     )
 
     /** Serif style for Latin text and literary translations. */
