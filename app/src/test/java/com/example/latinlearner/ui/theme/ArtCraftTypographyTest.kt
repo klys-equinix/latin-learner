@@ -26,13 +26,13 @@ class ArtCraftTypographyTest {
     }
 
     @Test
-    fun labelMedium_usesMonospace() {
-        assertEquals(FontFamily.Monospace, ArtCraftTypography.labelMedium.fontFamily)
+    fun labelMedium_usesSansSerif() {
+        assertEquals(FontFamily.SansSerif, ArtCraftTypography.labelMedium.fontFamily)
     }
 
     @Test
-    fun labelSmall_usesMonospace() {
-        assertEquals(FontFamily.Monospace, ArtCraftTypography.labelSmall.fontFamily)
+    fun labelSmall_usesSansSerif() {
+        assertEquals(FontFamily.SansSerif, ArtCraftTypography.labelSmall.fontFamily)
     }
 
     @Test
