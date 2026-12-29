@@ -20,7 +20,7 @@ class WordbaseTest {
         IdiomEntity(2, 2, "Dixit  eis", "inne tłumaczenie", "", 0, 0),
     )
     private val words = listOf("et", "dixit", "eis", "ecce", "homo").associateWith {
-        WordInfo(it, "tłum $it", false, "lemat $it", "tłum lematu")
+        WordInfo(it, "tłum $it", false, "lemat $it", "tłum lematu", false)
     }
 
     private fun build(readIds: Set<Int>, excluded: Set<String> = emptySet()) = Wordbase.build(
@@ -107,9 +107,9 @@ class WordbaseTest {
     }
 
     @Test
-    fun machineTranslationMayBeMissing() {
+    fun modernTranslationMayBeMissing() {
         val verse = VerseEntity(5, 2, 1, "Ecce", null, "l5")
-        assertNull(verse.machineTranslation)
+        assertNull(verse.modernTranslation)
         assertEquals("l5", verse.literaryTranslation)
     }
 }

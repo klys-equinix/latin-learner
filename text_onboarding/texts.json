@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "title": "Ewangelia według św. Łukasza",
+    "sort_order": 1,
+    "expected_verses": 1151,
+    "csv": "luke_lacina_wujek_pl.csv",
+    "verses": "idioms.json"
+  },
+  {
+    "id": 2,
+    "title": "Dzieje Apostolskie",
+    "sort_order": 2,
+    "expected_verses": 1006,
+    "csv": "acts/acts_lacina_wujek_tysiaclecia.csv",
+    "verses": "acts/acts_idioms.json"
+  }
+]

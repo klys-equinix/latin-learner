@@ -11,7 +11,7 @@ data class TextEntity(
     @PrimaryKey val id: Int,
     val title: String,
     @ColumnInfo(name = "sort_order") val sortOrder: Int,
-    @ColumnInfo(name = "has_machine_translation") val hasMachineTranslation: Boolean,
+    @ColumnInfo(name = "has_modern_translation") val hasModernTranslation: Boolean,
 )
 
 /** A chapter of a text. [id] is global and unique; [number] is the chapter number shown to the user. */
@@ -22,14 +22,14 @@ data class ChapterEntity(
     val number: Int,
 )
 
-/** One verse. [machineTranslation] is optional; [literaryTranslation] is required. */
+/** One verse. [modernTranslation] is optional; [literaryTranslation] is required. */
 @Entity(tableName = "verses", indices = [Index(value = ["chapter_id"])])
 data class VerseEntity(
     @PrimaryKey val id: Int,
     @ColumnInfo(name = "chapter_id") val chapterId: Int,
     val verse: Int,
     val latin: String,
-    @ColumnInfo(name = "machine_translation") val machineTranslation: String?,
+    @ColumnInfo(name = "modern_translation") val modernTranslation: String?,
     @ColumnInfo(name = "literary_translation") val literaryTranslation: String,
 )
 
@@ -38,6 +38,7 @@ data class LemmaEntity(
     @PrimaryKey val id: Int,
     val headword: String,
     val translation: String,
+    @ColumnInfo(name = "proper_noun") val properNoun: Boolean,
 )
 
 @Entity(tableName = "forms", indices = [Index(value = ["lemma_id"])])

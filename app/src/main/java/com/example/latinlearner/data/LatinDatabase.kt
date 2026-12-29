@@ -14,7 +14,7 @@ import androidx.room.RoomDatabase
         FormEntity::class,
         IdiomEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class LatinDatabase : RoomDatabase() {

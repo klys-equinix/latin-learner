@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build app/src/main/assets/database/latin.db from work/texts.json and the files it names.
+"""Build app/src/main/assets/database/latin.db from text_onboarding/texts.json and the files it names.
 
 Usage: python3 -I tools/build_db.py
 Python stdlib only. Fails loudly on any mismatch.
 
-work/texts.json lists the texts in the app. Each entry names:
+text_onboarding/texts.json lists the texts in the app. Each entry names:
   id, title, sort_order, expected_verses,
-  csv     -- "latin|literary|machine" (header row; machine column may be empty, literary may not)
+  csv     -- "latin|literary|modern" (header row; modern column may be empty, literary may not)
   verses  -- JSON list {nr, rozdzial, werset, idiomy} in verse order
 Verse ids are global: text 1 gets 1..N, the next text continues after it.
 Lemmas and forms are shared by all texts (one vocabulary).
@@ -19,23 +19,24 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WORK = ROOT / "work"
+WORK = ROOT / "text_onboarding"
 OUT = ROOT / "app/src/main/assets/database/latin.db"
 MANIFEST = WORK / "texts.json"
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 TOKEN_RE = re.compile(r"[A-Za-zÆÅæœ]+")
 STRAY_NUMBER_RE = re.compile(r"\s+\d+\s*$")
 
 DDL = """
 CREATE TABLE texts(id INTEGER NOT NULL PRIMARY KEY, title TEXT NOT NULL, sort_order INTEGER NOT NULL,
-  has_machine_translation INTEGER NOT NULL);
+  has_modern_translation INTEGER NOT NULL);
 CREATE TABLE chapters(id INTEGER NOT NULL PRIMARY KEY, text_id INTEGER NOT NULL, number INTEGER NOT NULL);
 CREATE INDEX index_chapters_text_id ON chapters(text_id);
 CREATE TABLE verses(id INTEGER NOT NULL PRIMARY KEY, chapter_id INTEGER NOT NULL,
-  verse INTEGER NOT NULL, latin TEXT NOT NULL, machine_translation TEXT, literary_translation TEXT NOT NULL);
+  verse INTEGER NOT NULL, latin TEXT NOT NULL, modern_translation TEXT, literary_translation TEXT NOT NULL);
 CREATE INDEX index_verses_chapter_id ON verses(chapter_id);
-CREATE TABLE lemmas(id INTEGER NOT NULL PRIMARY KEY, headword TEXT NOT NULL, translation TEXT NOT NULL);
+CREATE TABLE lemmas(id INTEGER NOT NULL PRIMARY KEY, headword TEXT NOT NULL, translation TEXT NOT NULL,
+  proper_noun INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE forms(form TEXT NOT NULL PRIMARY KEY, lemma_id INTEGER NOT NULL, translation TEXT NOT NULL,
   low_confidence INTEGER NOT NULL);
 CREATE INDEX index_forms_lemma_id ON forms(lemma_id);
@@ -50,7 +51,7 @@ def fail(msg):
 
 
 def load_verses(path, expected):
-    """Returns [(latin, literary, machine_or_None)] in file order."""
+    """Returns [(latin, literary, modern_or_None)] in file order."""
     with open(path, encoding="utf-8", newline="") as f:
         reader = csv.reader(f, delimiter="|", quoting=csv.QUOTE_NONE)
         header = next(reader)
@@ -63,11 +64,11 @@ def load_verses(path, expected):
     for i, r in enumerate(rows, 1):
         if len(r) != 3:
             fail(f"{path.name} row {i}: expected 3 columns, got {len(r)}")
-        latin, literary, machine = (c.strip() for c in r)
+        latin, literary, modern = (c.strip() for c in r)
         literary = STRAY_NUMBER_RE.sub("", literary)
         if not latin or not literary:
             fail(f"{path.name} row {i}: latin and literary translation are required")
-        out.append((latin, literary, machine or None))
+        out.append((latin, literary, modern or None))
     return out
 
 
@@ -77,7 +78,7 @@ def main():
         fail("texts.json is empty")
     if len({t["id"] for t in manifest}) != len(manifest):
         fail("duplicate text id in texts.json")
-    dictionary = json.loads((WORK / "slownik_lacina.json").read_text(encoding="utf-8"))
+    dictionary = json.loads((WORK / "dictionaries" / "slownik_lacina.json").read_text(encoding="utf-8"))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     if OUT.exists():
@@ -101,8 +102,8 @@ def main():
         if [e["nr"] for e in index] != list(range(1, expected + 1)):
             fail(f"text {spec['id']}: nr is not 1..{expected} in order")
         verses = load_verses(WORK / spec["csv"], expected)
-        has_machine = any(machine for _, _, machine in verses)
-        text_rows.append((spec["id"], spec["title"], spec["sort_order"], int(has_machine)))
+        has_modern = any(modern for _, _, modern in verses)
+        text_rows.append((spec["id"], spec["title"], spec["sort_order"], int(has_modern)))
 
         # chapters: unique global id per (text, chapter number)
         numbers = sorted({e["rozdzial"] for e in index})
@@ -113,10 +114,10 @@ def main():
             chapter_rows.append((chapter_offset, spec["id"], number))
 
         for entry in index:
-            latin, literary, machine = verses[entry["nr"] - 1]
+            latin, literary, modern = verses[entry["nr"] - 1]
             verse_id = verse_offset + entry["nr"]
             verse_rows.append(
-                (verse_id, chapter_id_of[entry["rozdzial"]], entry["werset"], latin, machine, literary)
+                (verse_id, chapter_id_of[entry["rozdzial"]], entry["werset"], latin, modern, literary)
             )
             latin_by_id[verse_id] = latin
             idiom_pending.append((verse_id, entry))
@@ -128,9 +129,10 @@ def main():
     # lemmas + forms (shared by all texts)
     forms = {}
     for lemma_id, lemma in enumerate(dictionary, 1):
+        lemma_proper = 1 if (lemma.get("proprium") or any(f.get("proprium") for f in lemma["formy"])) else 0
         con.execute(
-            "INSERT INTO lemmas VALUES (?,?,?)",
-            (lemma_id, lemma["forma_podstawowa"], lemma["tlumaczenie"]),
+            "INSERT INTO lemmas VALUES (?,?,?,?)",
+            (lemma_id, lemma["forma_podstawowa"], lemma["tlumaczenie"], lemma_proper),
         )
         for f in lemma["formy"]:
             key = f["forma"].lower()

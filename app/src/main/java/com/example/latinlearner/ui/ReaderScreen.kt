@@ -86,23 +86,23 @@ import com.example.latinlearner.data.VerseEntity
 import com.example.latinlearner.text.Token
 import com.example.latinlearner.text.tokenize
 
-/** Pages of the reader. The machine translation page exists only for texts that have one. */
+/** Pages of the reader. The modern translation page exists only for texts that have one. */
 private enum class ReaderPage(val title: Int) {
     LATIN(R.string.page_latin),
-    MACHINE(R.string.page_machine),
+    MODERN(R.string.page_modern),
     LITERARY(R.string.page_literary),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
-    val hasMachine = viewModel.texts.firstOrNull { it.id == viewModel.textId }?.hasMachineTranslation == true
-    val pages = if (hasMachine) listOf(ReaderPage.LATIN, ReaderPage.MACHINE, ReaderPage.LITERARY)
+    val hasModern = viewModel.texts.firstOrNull { it.id == viewModel.textId }?.hasModernTranslation == true
+    val pages = if (hasModern) listOf(ReaderPage.LATIN, ReaderPage.MODERN, ReaderPage.LITERARY)
     else listOf(ReaderPage.LATIN, ReaderPage.LITERARY)
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val listStates = List(ReaderPage.entries.size) { rememberLazyListState() }
     val readIds by viewModel.readVerseIds.collectAsState()
-    val missingMachine = stringResource(R.string.machine_missing)
+    val missingModern = stringResource(R.string.modern_missing)
 
     // The page may fall out of range when the text changes.
     LaunchedEffect(pages) { if (pagerState.currentPage >= pages.size) pagerState.scrollToPage(0) }
@@ -178,8 +178,8 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
             HorizontalPager(state = pagerState, modifier = Modifier.padding(padding).fillMaxSize()) { page ->
                 when (pages.getOrNull(page)) {
                     ReaderPage.LATIN -> LatinPage(viewModel, listStates[ReaderPage.LATIN.ordinal], readIds)
-                    ReaderPage.MACHINE -> TranslationPage(viewModel.verses, listStates[ReaderPage.MACHINE.ordinal], readIds) {
-                        it.machineTranslation ?: missingMachine
+                    ReaderPage.MODERN -> TranslationPage(viewModel.verses, listStates[ReaderPage.MODERN.ordinal], readIds) {
+                        it.modernTranslation ?: missingModern
                     }
                     ReaderPage.LITERARY -> TranslationPage(viewModel.verses, listStates[ReaderPage.LITERARY.ordinal], readIds) {
                         it.literaryTranslation
@@ -471,9 +471,9 @@ private fun LatinText(
 private fun VerseCard(verse: VerseEntity) {
     Card(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            verse.machineTranslation?.let { machine ->
-                Text(stringResource(R.string.machine_label), style = MaterialTheme.typography.labelMedium)
-                Text(machine)
+            verse.modernTranslation?.let { modern ->
+                Text(stringResource(R.string.modern_label), style = MaterialTheme.typography.labelMedium)
+                Text(modern)
                 HorizontalDivider()
             }
             Text(stringResource(R.string.literary_label), style = MaterialTheme.typography.labelMedium)

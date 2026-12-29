@@ -1,11 +1,12 @@
 # latin-learner
 
-Kotlin/Compose Android reader for learning Latin from the Gospel of Luke (Vulgate). Package: `com.example.latinlearner`.
+Kotlin/Compose Android reader for learning Latin from the New Testament (Vulgate). Currently includes the Gospel of Luke and Acts of the Apostles. Package: `com.example.latinlearner`.
 
 ## Features
 
-- Chapter picker (1-24), last chapter remembered.
-- Three swipeable pages: Latin text, machine translation (modern Polish), literary translation (Wujek).
+- Two texts: Gospel of Luke and Acts of the Apostles, switchable via top bar tabs.
+- Chapter picker with bottom-sheet, last chapter remembered per text.
+- Three swipeable pages: Latin text (Vulgate), modern Polish translation (Biblia Tysiąclecia), literary translation (Biblia Wujka).
 - Tap a verse number on the Latin page: card with both translations.
 - Tap a word: bottom sheet with form translation and lemma. Words inside an idiom (underlined) also show the idiom translation and note.
 - Reading marks verses as read; every word and idiom in read verses goes into a personal wordbase.
@@ -19,7 +20,7 @@ Single-activity app (`MainActivity`) with a bottom navigation bar switching betw
 ```
 MainActivity (bottom nav: Czytanie | Słówka)
 ├── ui/                        Views (Compose) + ViewModels
-│   ├── ReaderScreen.kt        3-page pager (Latin / machine / literary), verse & word tap
+│   ├── ReaderScreen.kt        3-page pager (Latin / modern / literary), verse & word tap
 │   ├── ReaderViewModel.kt     chapter state, read-verse tracking, word popup
 │   └── study/
 │       ├── StudyScreen.kt     tabs: Ćwiczenie (exam) and Słownik (wordbase list)
@@ -79,21 +80,67 @@ Every answer is appended to `review_log` (kept for a future parameter optimizer)
 ## Layout
 
 - `app/` Android app (`data/` Room DBs and repositories, `text/` tokenizer and idiom matching, `fsrs/` scheduling, `ui/` Compose screens and ViewModels)
-- `tools/build_db.py` builds the bundled SQLite DB
-- `work/` source data (Latin/Wujek/modern CSV, idioms, dictionary)
+- `tools/` Python pipeline: `build_db.py` (SQLite DB builder), `add_text.py` (new text onboarding), `lib/` (dictionaries, extractors)
+- `text_onboarding/` source data and pipeline workspace
+  - `dictionaries/` reference dictionaries (project, Wietrzykowski NT, Kazojc2010)
+  - `texts.json` manifest of all texts in the app
+  - `acts/` Acts of the Apostles working files
+  - `instrukcja_agent_tekst.md` detailed onboarding instructions
 - `CLAUDE.md` guidance for Claude Code
 
 ## Rebuild database
 
-Source files are in `work/`. Regenerate `app/src/main/assets/database/latin.db` (Python stdlib only; fails on any mismatch):
+Source files are in `text_onboarding/`. Regenerate `app/src/main/assets/database/latin.db` (Python stdlib only; fails on any mismatch):
 
 ```bash
 python3 -I tools/build_db.py
 ```
 
-Texts are listed in `work/texts.json` (one entry per text, with its own CSV and verse index).
+Texts are listed in `text_onboarding/texts.json` (one entry per text, with its own CSV and verse index).
 
-Expected counts: 1 text, 24 chapters, 1151 verses, 1893 lemmas, 4388 forms, 463 idioms. Room entities in `data/Entities.kt` must match the DDL in the script.
+Expected counts: 2 texts, 52 chapters, 2157 verses, 2818 lemmas, 7339 forms, 463 idioms. Room entities in `data/Entities.kt` must match the DDL in the script.
+
+## Onboarding a new text
+
+The pipeline automates adding new texts. See `text_onboarding/instrukcja_agent_tekst.md` for full details.
+
+**Quick start:**
+
+```bash
+# 1. Create config
+mkdir text_onboarding/mytext
+# Edit text_onboarding/mytext/config.json (see below)
+
+# 2. Run pipeline (extract → segment → align → csv → forms → translate → dict → db)
+python tools/add_text.py --config text_onboarding/mytext/config.json
+
+# 3. Fix any missing translations listed in translations_missing.txt
+
+# 4. Add entry to text_onboarding/texts.json, then rebuild
+python tools/build_db.py
+./gradlew assembleDebug testDebugUnitTest
+```
+
+**Config example** (web extractors — fetches from vatican.va, wikisource, deon.pl):
+
+```json
+{
+    "id": 3,
+    "title": "List do Rzymian",
+    "sort_order": 3,
+    "csv_name": "romans",
+    "work_dir": "text_onboarding/romans",
+    "sources": {
+        "latin":    {"extractor": "vatican", "book": "rzymian"},
+        "literary": {"extractor": "wujek", "book": "rzymian"},
+        "modern":   {"extractor": "deon", "book": "rzymian"}
+    }
+}
+```
+
+**Translation priority:** project dictionary → Wietrzykowski NT → subagents (machine) → Kazojc2010 (last resort only, poor quality).
+
+All 27 NT books are supported by the `vatican` and `wujek` extractors. The `deon` extractor (Tysiąclecia) currently has 6 books mapped.
 
 ## Test
 

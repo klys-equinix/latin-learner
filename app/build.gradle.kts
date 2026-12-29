@@ -14,8 +14,9 @@ android {
         applicationId = "com.example.latinlearner"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // CI overrides these with -PversionCode/-PversionName when cutting a release.
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = project.findProperty("versionName") as String? ?: "1.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

@@ -11,6 +11,7 @@ data class WordInfo(
     @ColumnInfo(name = "low_confidence") val lowConfidence: Boolean,
     val headword: String,
     @ColumnInfo(name = "lemma_translation") val lemmaTranslation: String,
+    @ColumnInfo(name = "proper_noun") val properNoun: Boolean,
 )
 
 /** Verse id with the text it belongs to (through its chapter). */
@@ -53,7 +54,7 @@ interface LatinDao {
 
     @Query(
         "SELECT f.form AS form, f.translation AS form_translation, f.low_confidence AS low_confidence, " +
-            "l.headword AS headword, l.translation AS lemma_translation " +
+            "l.headword AS headword, l.translation AS lemma_translation, l.proper_noun AS proper_noun " +
             "FROM forms f JOIN lemmas l ON l.id = f.lemma_id WHERE f.form = :form"
     )
     suspend fun findForm(form: String): WordInfo?
@@ -66,7 +67,7 @@ interface LatinDao {
 
     @Query(
         "SELECT f.form AS form, f.translation AS form_translation, f.low_confidence AS low_confidence, " +
-            "l.headword AS headword, l.translation AS lemma_translation " +
+            "l.headword AS headword, l.translation AS lemma_translation, l.proper_noun AS proper_noun " +
             "FROM forms f JOIN lemmas l ON l.id = f.lemma_id"
     )
     suspend fun allWordInfos(): List<WordInfo>
