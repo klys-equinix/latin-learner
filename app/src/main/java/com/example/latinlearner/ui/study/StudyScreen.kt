@@ -1,5 +1,7 @@
 package com.example.latinlearner.ui.study
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +15,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -22,7 +27,7 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.Card
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment as UiAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -44,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.latinlearner.R
 import com.example.latinlearner.data.StudyPrefs
@@ -53,6 +60,8 @@ import com.example.latinlearner.data.wordbase.WordbaseItem
 import com.example.latinlearner.text.tokenize
 import com.example.latinlearner.ui.WordSheet
 import com.example.latinlearner.fsrs.Grade
+import com.example.latinlearner.ui.theme.ArtCraftExtraColors
+import com.example.latinlearner.ui.theme.ArtCraftTypography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,18 +70,37 @@ fun StudyScreen(
     wordbase: WordbaseViewModel = viewModel(),
 ) {
     var tab by rememberSaveable { mutableStateOf(0) }
-    Column(Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text(stringResource(R.string.study_title)) })
-        TabRow(selectedTabIndex = tab) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        TopAppBar(
+            title = {
+                Text(
+                    stringResource(R.string.study_title),
+                    style = ArtCraftTypography.titleMedium,
+                )
+            },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+            ),
+        )
+        TabRow(
+            selectedTabIndex = tab,
+            containerColor = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.primary,
+            divider = { HorizontalDivider(color = MaterialTheme.colorScheme.outline) },
+        ) {
             Tab(
                 selected = tab == 0,
                 onClick = { tab = 0 },
-                text = { Text(stringResource(R.string.study_tab_exam)) },
+                text = { Text(stringResource(R.string.study_tab_exam), style = ArtCraftTypography.labelMedium) },
+                selectedContentColor = MaterialTheme.colorScheme.primary,
+                unselectedContentColor = ArtCraftExtraColors.faint,
             )
             Tab(
                 selected = tab == 1,
                 onClick = { tab = 1 },
-                text = { Text(stringResource(R.string.study_tab_wordbase)) },
+                text = { Text(stringResource(R.string.study_tab_wordbase), style = ArtCraftTypography.labelMedium) },
+                selectedContentColor = MaterialTheme.colorScheme.primary,
+                unselectedContentColor = ArtCraftExtraColors.faint,
             )
         }
         when (tab) {
@@ -98,22 +126,28 @@ private fun ExamTab(vm: ExamViewModel) {
 @Composable
 private fun NewPerDayRow(value: Int, onChange: (Int) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = UiAlignment.CenterVertically,
     ) {
         Text(
             stringResource(R.string.exam_new_per_day, value),
             Modifier.weight(1f),
-            style = MaterialTheme.typography.labelMedium,
+            style = ArtCraftTypography.labelMedium,
+            color = ArtCraftExtraColors.muted,
         )
         TextButton(
             onClick = { onChange(value - NEW_PER_DAY_STEP) },
             enabled = value > StudyPrefs.MIN_NEW_PER_DAY,
-        ) { Text("−") }
+        ) { Text("−", style = ArtCraftTypography.labelLarge) }
         TextButton(
             onClick = { onChange(value + NEW_PER_DAY_STEP) },
             enabled = value < StudyPrefs.MAX_NEW_PER_DAY,
-        ) { Text("+") }
+        ) { Text("+", style = ArtCraftTypography.labelLarge) }
     }
 }
 
@@ -124,10 +158,14 @@ private fun ExamQueue(vm: ExamViewModel) {
     val current = vm.current
     when {
         vm.loading -> Box(Modifier.fillMaxSize(), contentAlignment = UiAlignment.Center) {
-            CircularProgressIndicator()
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         }
         current == null -> Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = UiAlignment.Center) {
-            Text(stringResource(R.string.exam_done), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.exam_done),
+                style = ArtCraftTypography.headlineSmall,
+                color = ArtCraftExtraColors.muted,
+            )
         }
         else -> Column(
             Modifier.fillMaxSize().padding(16.dp),
@@ -135,61 +173,121 @@ private fun ExamQueue(vm: ExamViewModel) {
         ) {
             Text(
                 stringResource(R.string.exam_remaining, vm.queue.size),
-                style = MaterialTheme.typography.labelMedium,
+                style = ArtCraftTypography.hudLabel,
+                color = ArtCraftExtraColors.faint,
             )
-            Card(Modifier.fillMaxWidth().weight(1f)) {
+            Card(
+                Modifier.fillMaxWidth().weight(1f),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                ),
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+            ) {
                 Column(
-                    Modifier.fillMaxSize().padding(20.dp),
+                    Modifier.fillMaxSize().padding(24.dp),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = UiAlignment.CenterHorizontally,
                 ) {
                     val item = current.item
                     Text(
                         item.front,
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = ArtCraftTypography.serifTitle,
+                        fontSize = 24.sp,
                         fontStyle = if (item.kind == ItemKind.IDIOM) FontStyle.Italic else FontStyle.Normal,
+                        textAlign = TextAlign.Center,
                     )
                     item.lemma?.let {
                         Text(
                             stringResource(R.string.lemma_label) + ": " + it,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = ArtCraftTypography.labelMedium,
+                            color = ArtCraftExtraColors.faint,
+                            modifier = Modifier.padding(top = 8.dp),
                         )
                     }
                     if (vm.revealed) {
-                        HorizontalDivider(Modifier.padding(vertical = 16.dp))
-                        Text(item.back, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        item.lemmaTranslation?.let { Text(it) }
+                        HorizontalDivider(
+                            Modifier.padding(vertical = 16.dp),
+                            color = MaterialTheme.colorScheme.outline,
+                        )
+                        Text(
+                            item.back,
+                            style = ArtCraftTypography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
+                        )
+                        item.lemmaTranslation?.let {
+                            Text(
+                                it,
+                                style = ArtCraftTypography.bodyMedium,
+                                color = ArtCraftExtraColors.muted,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        }
                         if (item.note.isNotBlank()) {
-                            Text(item.note, style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                item.note,
+                                style = ArtCraftTypography.bodySmall,
+                                color = ArtCraftExtraColors.faint,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
                         }
                         if (item.lowConfidence) {
                             Text(
                                 stringResource(R.string.low_confidence),
                                 color = MaterialTheme.colorScheme.error,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = ArtCraftTypography.labelSmall,
+                                modifier = Modifier.padding(top = 4.dp),
                             )
                         }
                         if (item.contexts.isNotEmpty()) {
-                            HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                            Text(stringResource(R.string.context_heading), style = MaterialTheme.typography.labelMedium)
+                            HorizontalDivider(
+                                Modifier.padding(vertical = 12.dp),
+                                color = MaterialTheme.colorScheme.outline,
+                            )
+                            Text(
+                                stringResource(R.string.context_heading),
+                                style = ArtCraftTypography.hudLabel,
+                                color = ArtCraftExtraColors.faint,
+                            )
                             item.contexts.forEach { ctx ->
                                 Text(
                                     contextText(ctx, vm::lookup),
-                                    Modifier.padding(top = 6.dp),
+                                    Modifier.padding(top = 8.dp),
                                     textAlign = TextAlign.Center,
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = ArtCraftTypography.serifBody,
                                 )
                             }
                         }
                     }
                 }
             }
-            TextButton(onClick = vm::removeCurrent, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.exam_remove))
+            TextButton(
+                onClick = vm::removeCurrent,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    stringResource(R.string.exam_remove),
+                    style = ArtCraftTypography.labelMedium,
+                    color = ArtCraftExtraColors.faint,
+                )
             }
             if (!vm.revealed) {
-                Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.exam_show))
+                Button(
+                    onClick = vm::reveal,
+                    modifier = Modifier.fillMaxWidth().height(52.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                    ),
+                ) {
+                    Text(
+                        stringResource(R.string.exam_show),
+                        style = ArtCraftTypography.labelLarge,
+                    )
                 }
             } else {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -237,8 +335,14 @@ private fun GradeButton(label: String, interval: String?, modifier: Modifier, on
     Button(
         onClick = onClick,
         modifier = modifier.height(64.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(8.dp),
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
     ) {
         Column(horizontalAlignment = UiAlignment.CenterHorizontally) {
             Text(
@@ -246,12 +350,14 @@ private fun GradeButton(label: String, interval: String?, modifier: Modifier, on
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.labelLarge,
+                style = ArtCraftTypography.labelMedium,
+                fontSize = 11.sp,
             )
             Text(
                 interval.orEmpty(),
                 maxLines = 1,
-                style = MaterialTheme.typography.labelSmall,
+                style = ArtCraftTypography.labelSmall,
+                color = ArtCraftExtraColors.faint,
             )
         }
     }
@@ -265,25 +371,45 @@ private fun WordbaseTab(vm: WordbaseViewModel) {
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
         item(key = "count") {
-            Text(stringResource(R.string.wordbase_count, active.size), style = MaterialTheme.typography.labelLarge)
+            Text(
+                stringResource(R.string.wordbase_count, active.size),
+                style = ArtCraftTypography.hudLabel,
+                color = ArtCraftExtraColors.faint,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
         }
         if (active.isEmpty()) {
-            item(key = "empty") { Text(stringResource(R.string.wordbase_empty)) }
+            item(key = "empty") {
+                Text(
+                    stringResource(R.string.wordbase_empty),
+                    style = ArtCraftTypography.bodyMedium,
+                    color = ArtCraftExtraColors.muted,
+                )
+            }
         }
         active.groupBy { it.firstChapter }.toSortedMap().forEach { (chapterId, list) ->
             item(key = "chapter-$chapterId") {
                 val label = vm.chapterLabels[chapterId]
                 Row(
-                    Modifier.fillMaxWidth().padding(top = 12.dp),
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp, bottom = 4.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
                     verticalAlignment = UiAlignment.CenterVertically,
                 ) {
                     Text(
                         label?.let { "${it.textTitle} — ${stringResource(R.string.chapter_label, it.number)}" }.orEmpty(),
                         Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = ArtCraftTypography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     TextButton(onClick = { vm.removeChapter(chapterId) }) {
-                        Text(stringResource(R.string.wordbase_remove_chapter))
+                        Text(
+                            stringResource(R.string.wordbase_remove_chapter),
+                            style = ArtCraftTypography.labelSmall,
+                            color = ArtCraftExtraColors.faint,
+                        )
                     }
                 }
             }
@@ -295,8 +421,9 @@ private fun WordbaseTab(vm: WordbaseViewModel) {
             item(key = "removed") {
                 Text(
                     stringResource(R.string.wordbase_removed_heading),
-                    Modifier.padding(top = 16.dp),
-                    style = MaterialTheme.typography.titleMedium,
+                    Modifier.padding(top = 24.dp, bottom = 4.dp),
+                    style = ArtCraftTypography.hudLabel,
+                    color = ArtCraftExtraColors.faint,
                 )
             }
             items(removed, key = { "removed-${it.key}" }) { item ->
@@ -309,18 +436,39 @@ private fun WordbaseTab(vm: WordbaseViewModel) {
 @Composable
 private fun WordRow(item: WordbaseItem, actionLabel: String, onAction: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = 2.dp)
+            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = UiAlignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             Text(
                 item.front,
-                style = MaterialTheme.typography.titleSmall,
+                style = ArtCraftTypography.titleSmall,
                 fontStyle = if (item.kind == ItemKind.IDIOM) FontStyle.Italic else FontStyle.Normal,
             )
-            Text(item.back, style = MaterialTheme.typography.bodyMedium)
-            item.lemma?.let { Text("$it — ${item.lemmaTranslation.orEmpty()}", style = MaterialTheme.typography.bodySmall) }
+            Text(
+                item.back,
+                style = ArtCraftTypography.bodyMedium,
+                color = ArtCraftExtraColors.muted,
+            )
+            item.lemma?.let {
+                Text(
+                    "$it — ${item.lemmaTranslation.orEmpty()}",
+                    style = ArtCraftTypography.labelSmall,
+                    color = ArtCraftExtraColors.faint,
+                )
+            }
         }
-        TextButton(onClick = onAction) { Text(actionLabel) }
+        TextButton(onClick = onAction) {
+            Text(
+                actionLabel,
+                style = ArtCraftTypography.labelSmall,
+                color = ArtCraftExtraColors.faint,
+            )
+        }
     }
 }
