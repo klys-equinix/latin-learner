@@ -20,7 +20,7 @@ class WordbaseTest {
         IdiomEntity(2, 2, "Dixit  eis", "inne tłumaczenie", "", 0, 0),
     )
     private val words = listOf("et", "dixit", "eis", "ecce", "homo").associateWith {
-        WordInfo(it, "tłum $it", false, "lemat $it", "tłum lematu")
+        WordInfo(it, "tłum $it", false, "lemat $it", "tłum lematu", false)
     }
 
     private fun build(readIds: Set<Int>, excluded: Set<String> = emptySet()) = Wordbase.build(
@@ -88,5 +88,28 @@ class WordbaseTest {
     fun wordWithoutDictionaryEntryIsSkipped() {
         val items = Wordbase.build(verses, setOf(1), idioms = emptyList(), words = emptyMap(), excluded = emptySet())
         assertNull(items.firstOrNull { it.key == "w:et" })
+    }
+
+    @Test
+    fun vocabularyIsSharedAcrossTextsWhileChaptersStayDistinct() {
+        // Text 2 has its own chapter 1 (id 3) and reuses the word "dixit".
+        val otherText = listOf(VerseEntity(4, 3, 1, "Dixit homo", null, "l4"))
+        val items = Wordbase.build(
+            verses = verses + otherText,
+            readIds = setOf(1, 4),
+            idioms = emptyList(),
+            words = words,
+            excluded = emptySet(),
+        )
+        val dixit = items.single { it.key == "w:dixit" }
+        assertEquals(setOf(1, 3), dixit.chapters)
+        assertEquals(setOf(3), items.single { it.key == "w:homo" }.chapters)
+    }
+
+    @Test
+    fun modernTranslationMayBeMissing() {
+        val verse = VerseEntity(5, 2, 1, "Ecce", null, "l5")
+        assertNull(verse.modernTranslation)
+        assertEquals("l5", verse.literaryTranslation)
     }
 }

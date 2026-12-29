@@ -2,11 +2,14 @@
 <resources>
     <string name="app_name">Latin Learner</string>
     <string name="page_latin">Latina</string>
-    <string name="page_machine">Tłumaczenie</string>
+    <string name="page_modern">Tysiąclecia</string>
     <string name="page_literary">Wujek</string>
     <string name="chapter_label">Rozdział %1$d</string>
     <string name="chapter_select">Wybierz rozdział</string>
-    <string name="machine_label">Tłumaczenie</string>
+    <string name="text_select">Wybierz tekst</string>
+    <string name="text_progress">Przeczytane: %1$d z %2$d wersetów</string>
+    <string name="modern_missing">Brak tłumaczenia współczesnego</string>
+    <string name="modern_label">Tysiąclecia</string>
     <string name="literary_label">Wujek</string>
     <string name="idiom_heading">Idiom</string>
     <string name="word_heading">Słowo</string>
@@ -44,4 +47,5 @@
     <string name="wordbase_removed_heading">Usunięte</string>
 
     <string name="context_heading">Kontekst</string>
+    <string name="menu_open">Otwórz menu</string>
 </resources>

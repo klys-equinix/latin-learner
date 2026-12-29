@@ -3,7 +3,9 @@ package com.example.latinlearner.data.wordbase
 import android.content.Context
 import androidx.room.withTransaction
 import com.example.latinlearner.data.LatinDao
+import com.example.latinlearner.data.ChapterEntity
 import com.example.latinlearner.data.LatinDatabase
+import com.example.latinlearner.data.TextEntity
 import com.example.latinlearner.data.WordInfo
 import com.example.latinlearner.fsrs.CardState
 import com.example.latinlearner.fsrs.DAY_MS
@@ -24,10 +26,19 @@ class WordbaseRepository(
 
     fun readVerseIds(): Flow<Set<Int>> = dao.readVerseIdsFlow().map { it.toSet() }
 
+    /** Read verse counts per text id, for progress display. */
+    fun readCountsByText(): Flow<Map<Int, Int>> =
+        dao.readCountsByTextFlow().map { rows -> rows.associate { it.textId to it.count } }
+
     suspend fun markRead(verseIds: Collection<Int>) {
         if (verseIds.isEmpty()) return
         val now = clock()
-        dao.markRead(verseIds.map { ReadVerseEntity(it, now) })
+        val textByVerse = latin.verseTexts().associate { it.id to it.textId }
+        dao.markRead(
+            verseIds.map { id ->
+                ReadVerseEntity(id, textByVerse[id] ?: 0, now)
+            },
+        )
         recordContexts()
     }
 
@@ -37,7 +48,11 @@ class WordbaseRepository(
     }
 
     /** Removes a whole chapter from the wordbase by unmarking its verses. */
-    suspend fun unmarkChapter(chapter: Int) = unmarkRead(latin.versesByChapter(chapter).map { it.id })
+    suspend fun unmarkChapter(chapterId: Int) = unmarkRead(latin.versesOfChapter(chapterId).map { it.id })
+
+    /** All texts and chapters, for labels and the text picker. */
+    suspend fun texts(): List<TextEntity> = latin.texts()
+    suspend fun allChapters(): List<ChapterEntity> = latin.allChapters()
 
     /** Removes one item from the wordbase (excluded = true) or restores it. */
     suspend fun setExcluded(key: String, excluded: Boolean) {

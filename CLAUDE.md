@@ -9,7 +9,7 @@ Latin Learner: Kotlin + Jetpack Compose Android reader for the Gospel of Luke (V
   - `text/` pure Kotlin: `Tokenizer`, `IdiomMatcher` (unit-tested)
   - `ui/` `ReaderViewModel`, `ReaderScreen` (3-page pager: Latin, machine, literary)
 - `app/src/main/assets/database/latin.db` generated, committed. Never edit by hand.
-- `tools/build_db.py` builds the DB from `work/` (Python stdlib only).
+- `tools/build_db.py` builds the DB from `work/` (Python stdlib only). Texts are listed in `work/texts.json`; each text has its own CSV (`latin|literary|machine`, machine optional) and verse index.
 - `work/` source data and the scripts that produced it (CSV, `idioms.json`, `slownik_lacina.json`). Polish key names (`lacina`, `tlumaczenie`, `uwaga`) live only here.
 
 ## Conventions
@@ -28,6 +28,6 @@ JAVA_HOME=<jdk17> ./gradlew testDebugUnitTest                  # unit tests
 JAVA_HOME=<jdk17> ./gradlew assembleDebug                      # APK
 ```
 
-Expected DB counts: 1151 verses, 1893 lemmas, 4388 forms, 463 idioms, 24 chapters.
+Expected DB counts: 1 text, 24 chapters, 1151 verses, 1893 lemmas, 4388 forms, 463 idioms. Ids are global: text, chapter and verse ids are unique across texts; lemmas and forms are shared by all texts. Progress (`user.db`) is per verse, so per-text progress is derived; vocabulary is shared.
 
 JDK 17 required (JBR 17 works). Set `JAVA_HOME` inline per command, not via `export`.

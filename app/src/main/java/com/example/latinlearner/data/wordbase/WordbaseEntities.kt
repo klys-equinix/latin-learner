@@ -12,6 +12,7 @@ import com.example.latinlearner.fsrs.SchedCard
 @Entity(tableName = "read_verses")
 data class ReadVerseEntity(
     @PrimaryKey @ColumnInfo(name = "verse_id") val verseId: Int,
+    @ColumnInfo(name = "text_id") val textId: Int,
     @ColumnInfo(name = "read_at") val readAt: Long,
 )
 

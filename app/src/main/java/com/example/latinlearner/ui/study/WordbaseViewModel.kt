@@ -10,6 +10,9 @@ import com.example.latinlearner.data.wordbase.WordbaseItem
 import com.example.latinlearner.data.wordbase.WordbaseRepository
 import kotlinx.coroutines.launch
 
+/** Label of a chapter for the wordbase list: its text and its number. */
+data class ChapterLabel(val textTitle: String, val number: Int)
+
 /** Wordbase list (Słownik): remove or restore items, remove whole chapters. */
 class WordbaseViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = WordbaseRepository.create(app)
@@ -17,8 +20,18 @@ class WordbaseViewModel(app: Application) : AndroidViewModel(app) {
     var items by mutableStateOf<List<WordbaseItem>>(emptyList())
         private set
 
+    /** Chapter id to its label. */
+    var chapterLabels by mutableStateOf<Map<Int, ChapterLabel>>(emptyMap())
+        private set
+
     fun reload() {
-        viewModelScope.launch { items = repo.wordbase() }
+        viewModelScope.launch {
+            val titles = repo.texts().associate { it.id to it.title }
+            chapterLabels = repo.allChapters().associate { c ->
+                c.id to ChapterLabel(titles[c.textId].orEmpty(), c.number)
+            }
+            items = repo.wordbase()
+        }
     }
 
     fun removeItem(key: String) {
@@ -35,9 +48,9 @@ class WordbaseViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun removeChapter(chapter: Int) {
+    fun removeChapter(chapterId: Int) {
         viewModelScope.launch {
-            repo.unmarkChapter(chapter)
+            repo.unmarkChapter(chapterId)
             items = repo.wordbase()
         }
     }
