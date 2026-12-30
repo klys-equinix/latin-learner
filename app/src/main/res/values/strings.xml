@@ -20,6 +20,13 @@
 
     <string name="nav_reader">Czytanie</string>
     <string name="nav_study">Słówka</string>
+    <string name="nav_settings">Ustawienia</string>
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_weekly_goal">Cel tygodniowy: %1$d wersetów</string>
+    <string name="settings_weekly_goal_auto">Obliczany automatycznie co niedzielę</string>
+    <string name="settings_weekly_goal_manual">Ustawiony ręcznie</string>
+    <string name="settings_auto">Auto</string>
+    <string name="weekly_progress">Ten tydzień: %1$d z %2$d wersetów</string>
     <string name="study_title">Słówka</string>
     <string name="study_tab_exam">Ćwiczenie</string>
     <string name="study_tab_wordbase">Słownik</string>

@@ -43,8 +43,8 @@ interface WordbaseDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertCards(rows: List<CardEntity>)
 
-    @Query("SELECT * FROM cards")
-    suspend fun allCards(): List<CardEntity>
+    @Query("SELECT * FROM cards WHERE card_key IN (:keys)")
+    suspend fun cardsForKeys(keys: List<String>): List<CardEntity>
 
     @Query("SELECT * FROM cards WHERE card_key = :key")
     suspend fun card(key: String): CardEntity?
@@ -63,4 +63,19 @@ interface WordbaseDao {
 
     @Query("SELECT * FROM word_contexts")
     suspend fun allContexts(): List<WordContextEntity>
+
+    @Query("SELECT * FROM weekly_goal WHERE id = 1")
+    fun weeklyGoalFlow(): Flow<WeeklyGoalEntity?>
+
+    @Query("SELECT * FROM weekly_goal WHERE id = 1")
+    suspend fun weeklyGoal(): WeeklyGoalEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveWeeklyGoal(row: WeeklyGoalEntity)
+
+    @Query("SELECT read_at FROM read_verses WHERE read_at >= :since ORDER BY read_at")
+    suspend fun readTimesSince(since: Long): List<Long>
+
+    @Query("SELECT COUNT(*) FROM read_verses WHERE read_at >= :since")
+    fun readCountSinceFlow(since: Long): Flow<Int>
 }

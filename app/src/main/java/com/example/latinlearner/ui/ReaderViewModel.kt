@@ -15,6 +15,7 @@ import com.example.latinlearner.data.Repository
 import com.example.latinlearner.data.TextEntity
 import com.example.latinlearner.data.VerseEntity
 import com.example.latinlearner.data.WordInfo
+import com.example.latinlearner.data.wordbase.WeeklyProgress
 import com.example.latinlearner.data.wordbase.WordbaseRepository
 import com.example.latinlearner.text.Token
 import com.example.latinlearner.text.findIdiom
@@ -61,6 +62,11 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
     /** Ids of verses marked read, across all texts. */
     val readVerseIds: StateFlow<Set<Int>> =
         wordbase.readVerseIds().stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
+    /** Weekly goal progress; null until the goal row exists. */
+    val weeklyProgress: StateFlow<WeeklyProgress?> =
+        wordbase.weeklyProgress()
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** Verses of the current chapter already handed to the store as passed, by index. */
     private var markedUpTo = 0

@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.latinlearner.R
-import com.example.latinlearner.data.StudyPrefs
 import com.example.latinlearner.data.wordbase.ItemKind
 import com.example.latinlearner.data.wordbase.WordContext
 import com.example.latinlearner.data.wordbase.WordbaseItem
@@ -114,44 +113,8 @@ fun StudyScreen(
 private fun ExamTab(vm: ExamViewModel) {
     LaunchedEffect(Unit) { vm.reload() }
     vm.popup?.let { WordSheet(it, vm::dismissPopup) }
-    Column(Modifier.fillMaxSize()) {
-        NewPerDayRow(vm.newPerDay, vm::changeNewPerDay)
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            ExamQueue(vm)
-        }
-    }
+    ExamQueue(vm)
 }
-
-/** Stepper for the daily new-word cap. */
-@Composable
-private fun NewPerDayRow(value: Int, onChange: (Int) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = UiAlignment.CenterVertically,
-    ) {
-        Text(
-            stringResource(R.string.exam_new_per_day, value),
-            Modifier.weight(1f),
-            style = ArtCraftTypography.labelMedium,
-            color = ArtCraftExtraColors.muted,
-        )
-        TextButton(
-            onClick = { onChange(value - NEW_PER_DAY_STEP) },
-            enabled = value > StudyPrefs.MIN_NEW_PER_DAY,
-        ) { Text("−", style = ArtCraftTypography.labelLarge) }
-        TextButton(
-            onClick = { onChange(value + NEW_PER_DAY_STEP) },
-            enabled = value < StudyPrefs.MAX_NEW_PER_DAY,
-        ) { Text("+", style = ArtCraftTypography.labelLarge) }
-    }
-}
-
-private const val NEW_PER_DAY_STEP = 5
 
 @Composable
 private fun ExamQueue(vm: ExamViewModel) {

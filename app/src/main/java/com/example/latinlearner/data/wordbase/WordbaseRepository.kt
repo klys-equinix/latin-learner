@@ -12,7 +12,10 @@ import com.example.latinlearner.fsrs.DAY_MS
 import com.example.latinlearner.fsrs.Grade
 import com.example.latinlearner.fsrs.Scheduler
 import com.example.latinlearner.fsrs.SchedCard
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import java.util.Calendar
 
@@ -33,13 +36,13 @@ class WordbaseRepository(
     suspend fun markRead(verseIds: Collection<Int>) {
         if (verseIds.isEmpty()) return
         val now = clock()
-        val textByVerse = latin.verseTexts().associate { it.id to it.textId }
+        val textByVerse = latin.verseTextsForIds(verseIds.toList()).associate { it.id to it.textId }
         dao.markRead(
             verseIds.map { id ->
                 ReadVerseEntity(id, textByVerse[id] ?: 0, now)
             },
         )
-        recordContexts()
+        recordContexts(verseIds)
     }
 
     suspend fun unmarkRead(verseIds: Collection<Int>) {
@@ -61,16 +64,16 @@ class WordbaseRepository(
 
     /** Full wordbase from read verses. Excluded items are returned with [WordbaseItem.excluded] set. */
     suspend fun wordbase(): List<WordbaseItem> {
-        recordContexts() // also covers verses read before contexts existed
+        val readIds = dao.readVerseIds()
+        if (readIds.isEmpty()) return emptyList()
         val contexts = dao.allContexts()
             .groupBy { it.form }
             .mapValues { (_, rows) ->
                 rows.sortedBy { it.verseId }.map { WordContext(it.phrase, it.hitStart, it.hitEnd) }
             }
         return Wordbase.build(
-            verses = latin.allVerses(),
-            readIds = dao.readVerseIds().toSet(),
-            idioms = latin.allIdioms(),
+            readVerses = latin.versesByIds(readIds),
+            idioms = latin.idiomsForVerses(readIds),
             words = latin.allWordInfos().associateBy { it.form },
             excluded = dao.excludedKeys().toSet(),
             contexts = contexts,
@@ -78,16 +81,15 @@ class WordbaseRepository(
     }
 
     /** Stores phrases for read verses, up to [WordContexts.MAX_PER_WORD] per word. Existing rows are kept. */
-    private suspend fun recordContexts() {
-        val readIds = dao.readVerseIds().toSet()
+    private suspend fun recordContexts(readIds: Collection<Int>) {
         if (readIds.isEmpty()) return
-        val readVerses = latin.allVerses().filter { it.id in readIds }
-        val rows = WordContexts.plan(readVerses, dao.allContexts())
+        val rows = WordContexts.plan(latin.versesByIds(readIds.toList()), dao.allContexts())
         if (rows.isNotEmpty()) dao.insertContexts(rows)
     }
 
     /** Creates missing cards for [items] and returns their current rows keyed by card key. */
     suspend fun cardsFor(items: List<WordbaseItem>): Map<String, CardEntity> {
+        if (items.isEmpty()) return emptyMap()
         val now = clock()
         dao.insertCards(
             items.map { item ->
@@ -106,8 +108,7 @@ class WordbaseRepository(
                 )
             },
         )
-        val wanted = items.map { it.key }.toSet()
-        return dao.allCards().filter { it.cardKey in wanted }.associateBy { it.cardKey }
+        return dao.cardsForKeys(items.map { it.key }).associateBy { it.cardKey }
     }
 
     /** Applies an answer to the card, logs it, and returns the updated card. */
@@ -149,6 +150,56 @@ class WordbaseRepository(
         }.timeInMillis
         return dao.newReviewsSince(midnight)
     }
+
+    /**
+     * Creates the weekly goal on first launch, then recalculates it if a Sunday
+     * has passed since it was stored. Safe to call on every app open.
+     */
+    suspend fun ensureWeeklyGoal(now: Long = clock()): WeeklyGoalEntity {
+        val existing = dao.weeklyGoal()
+        if (existing == null) {
+            val created = WeeklyGoalEntity(
+                id = 1,
+                storedAt = now,
+                verseCount = DEFAULT_WEEKLY_GOAL,
+                overridden = false,
+            )
+            dao.saveWeeklyGoal(created)
+            return created
+        }
+        val recalculated = recalculateWeeklyGoal(existing, dao.readTimesSince(existing.storedAt), now)
+        if (recalculated != existing) dao.saveWeeklyGoal(recalculated)
+        return recalculated
+    }
+
+    /** Sets the goal manually; recalculation stays paused until [resetWeeklyGoalAuto]. */
+    suspend fun overrideWeeklyGoal(verseCount: Int, now: Long = clock()) {
+        dao.saveWeeklyGoal(
+            WeeklyGoalEntity(
+                id = 1,
+                storedAt = now,
+                verseCount = clampWeeklyGoal(verseCount),
+                overridden = true,
+            ),
+        )
+    }
+
+    /** Returns the goal to automatic recalculation, keeping its current value as the base. */
+    suspend fun resetWeeklyGoalAuto(now: Long = clock()) {
+        val current = dao.weeklyGoal() ?: return
+        dao.saveWeeklyGoal(current.copy(storedAt = now, overridden = false))
+    }
+
+    fun weeklyGoalFlow(): Flow<WeeklyGoalEntity?> = dao.weeklyGoalFlow()
+
+    /** Live weekly progress: verses read since the goal week started, against the goal. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun weeklyProgress(): Flow<WeeklyProgress?> =
+        dao.weeklyGoalFlow().flatMapLatest { goal ->
+          goal?.let {
+              dao.readCountSinceFlow(it.storedAt).map { count -> WeeklyProgress(count, it.verseCount) }
+          } ?: flowOf(null)
+        }
 
     companion object {
         fun create(context: Context): WordbaseRepository =

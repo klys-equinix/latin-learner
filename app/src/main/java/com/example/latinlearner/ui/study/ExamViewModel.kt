@@ -57,6 +57,7 @@ class ExamViewModel(app: Application) : AndroidViewModel(app) {
     fun reload() {
         viewModelScope.launch {
             loading = true
+            newPerDay = prefs.newPerDay
             val items = repo.wordbase().filterNot { it.excluded }
             val cards = repo.cardsFor(items)
             val now = System.currentTimeMillis()
@@ -89,13 +90,6 @@ class ExamViewModel(app: Application) : AndroidViewModel(app) {
             revealed = false
             refreshIntervals()
         }
-    }
-
-    /** Saves the daily new-word cap and rebuilds the queue with it. */
-    fun changeNewPerDay(value: Int) {
-        prefs.newPerDay = value
-        newPerDay = prefs.newPerDay
-        reload()
     }
 
     fun reveal() {

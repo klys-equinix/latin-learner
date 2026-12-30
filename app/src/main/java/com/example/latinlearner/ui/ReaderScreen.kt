@@ -16,10 +16,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -35,6 +39,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -86,6 +91,7 @@ import com.example.latinlearner.data.ChapterEntity
 import com.example.latinlearner.data.IdiomEntity
 import com.example.latinlearner.data.TextEntity
 import com.example.latinlearner.data.VerseEntity
+import com.example.latinlearner.data.wordbase.WeeklyProgress
 import com.example.latinlearner.text.Token
 import com.example.latinlearner.text.tokenize
 import com.example.latinlearner.ui.theme.ArtCraftExtraColors
@@ -100,13 +106,14 @@ private enum class ReaderPage(val title: Int) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
+fun ReaderScreen(viewModel: ReaderViewModel = viewModel(), onOpenSettings: () -> Unit = {}) {
     val hasModern = viewModel.texts.firstOrNull { it.id == viewModel.textId }?.hasModernTranslation == true
     val pages = if (hasModern) listOf(ReaderPage.LATIN, ReaderPage.MODERN, ReaderPage.LITERARY)
     else listOf(ReaderPage.LATIN, ReaderPage.LITERARY)
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val listStates = List(ReaderPage.entries.size) { rememberLazyListState() }
     val readIds by viewModel.readVerseIds.collectAsState()
+    val weeklyProgress by viewModel.weeklyProgress.collectAsState()
     val missingModern = stringResource(R.string.modern_missing)
 
     // The page may fall out of range when the text changes.
@@ -147,6 +154,7 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
             topBar = {
                 Column {
                     TopAppBar(
+                        windowInsets = WindowInsets.statusBars,
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor = MaterialTheme.colorScheme.background,
                         ),
@@ -204,6 +212,7 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
                             )
                         }
                     }
+                    weeklyProgress?.let { WeeklyProgressBar(it) }
                 }
             },
         ) { padding ->
@@ -246,6 +255,10 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
                     menuOpen = false
                     viewModel.selectText(picked, listStates[ReaderPage.LATIN.ordinal].lastScreenVerseIds(viewModel.verses))
                 },
+                onOpenSettings = {
+                    menuOpen = false
+                    onOpenSettings()
+                },
             )
         }
     }
@@ -259,18 +272,51 @@ fun ReaderScreen(viewModel: ReaderViewModel = viewModel()) {
     viewModel.popup?.let { WordSheet(it, viewModel::dismissPopup) }
 }
 
+/** Weekly goal progress bar shown under the reader tabs. */
+@Composable
+private fun WeeklyProgressBar(progress: WeeklyProgress) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+    ) {
+        Text(
+            stringResource(R.string.weekly_progress, progress.readCount, progress.goal),
+            style = ArtCraftTypography.labelSmall,
+            color = ArtCraftExtraColors.faint,
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 4.dp)
+                .height(6.dp)
+                .clip(RoundedCornerShape(3.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(progress.fraction())
+                    .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.primary),
+            )
+        }
+    }
+}
+
 /** Verses on screen when the list sits on its last screen; empty otherwise. */
 private fun LazyListState.lastScreenVerseIds(verses: List<VerseEntity>): List<Int> =
     if (canScrollForward) emptyList()
     else layoutInfo.visibleItemsInfo.mapNotNull { verses.getOrNull(it.index)?.id }
 
-/** Floating left-edge panel listing texts; each row fills like a progress bar as it is read. */
+/** Floating left-edge panel listing texts; each row fills like a progress bar as it is read.
+ *  A settings entry sits at the bottom. */
 @Composable
 private fun TextDrawerContent(
     texts: List<TextEntity>,
     progress: Map<Int, TextProgress>,
     current: Int,
     onPick: (Int) -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
     val fillColor = MaterialTheme.colorScheme.primaryContainer
@@ -285,51 +331,78 @@ private fun TextDrawerContent(
             .width(300.dp)
             .fillMaxHeight(),
     ) {
-        Column(
-            Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                stringResource(R.string.text_select),
-                Modifier.padding(vertical = 8.dp),
-                style = ArtCraftTypography.hudLabel,
-                color = ArtCraftExtraColors.faint,
-            )
-            texts.forEach { text ->
-                val textProgress = progress[text.id] ?: TextProgress(0, 0)
-                val fraction = textProgress.readFraction()
-                val shape = RoundedCornerShape(8.dp)
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(shape)
-                        .background(trackColor)
-                        .drawBehind {
-                            val fillWidth = size.width * fraction
-                            drawRect(color = fillColor, size = Size(fillWidth, size.height))
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    stringResource(R.string.text_select),
+                    Modifier.padding(vertical = 8.dp),
+                    style = ArtCraftTypography.hudLabel,
+                    color = ArtCraftExtraColors.faint,
+                )
+                texts.forEach { text ->
+                    val textProgress = progress[text.id] ?: TextProgress(0, 0)
+                    val fraction = textProgress.readFraction()
+                    val shape = RoundedCornerShape(8.dp)
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(shape)
+                            .background(trackColor)
+                            .drawBehind {
+                                val fillWidth = size.width * fraction
+                                drawRect(color = fillColor, size = Size(fillWidth, size.height))
+                            }
+                            .then(
+                                if (text.id == current) Modifier.border(1.5.dp, currentColor, shape)
+                                else Modifier.border(1.dp, MaterialTheme.colorScheme.outline, shape)
+                            )
+                            .clickable { onPick(text.id) },
+                    ) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(
+                                text.title,
+                                style = ArtCraftTypography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                stringResource(R.string.text_progress, textProgress.read, textProgress.total),
+                                style = ArtCraftTypography.labelSmall,
+                                color = ArtCraftExtraColors.faint,
+                                modifier = Modifier.padding(top = 2.dp),
+                            )
                         }
-                        .then(
-                            if (text.id == current) Modifier.border(1.5.dp, currentColor, shape)
-                            else Modifier.border(1.dp, MaterialTheme.colorScheme.outline, shape)
-                        )
-                        .clickable { onPick(text.id) },
-                ) {
-                    Column(Modifier.padding(12.dp)) {
-                        Text(
-                            text.title,
-                            style = ArtCraftTypography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            stringResource(R.string.text_progress, textProgress.read, textProgress.total),
-                            style = ArtCraftTypography.labelSmall,
-                            color = ArtCraftExtraColors.faint,
-                            modifier = Modifier.padding(top = 2.dp),
-                        )
                     }
                 }
+            }
+            HorizontalDivider(
+                Modifier.padding(vertical = 8.dp),
+                color = MaterialTheme.colorScheme.outline,
+            )
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { onOpenSettings() }
+                    .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    Icons.Filled.Settings,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    tint = ArtCraftExtraColors.faint,
+                )
+                Text(
+                    stringResource(R.string.nav_settings),
+                    Modifier.padding(start = 8.dp),
+                    style = ArtCraftTypography.labelMedium,
+                    color = ArtCraftExtraColors.muted,
+                )
             }
         }
     }
@@ -502,8 +575,8 @@ private fun LatinText(
                 pos = token.end
             }
             append(verse.latin.substring(pos))
-            for (i in idioms) {
-                addStyle(SpanStyle(textDecoration = TextDecoration.Underline), i.startChar, i.endChar)
+            idioms.forEach { idiom ->
+                addStyle(SpanStyle(textDecoration = TextDecoration.Underline), idiom.startChar, idiom.endChar)
             }
             tokens.firstOrNull { it.start == selectedStart }?.let {
                 addStyle(

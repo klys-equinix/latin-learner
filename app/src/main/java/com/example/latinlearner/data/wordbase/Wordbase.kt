@@ -41,67 +41,64 @@ object Wordbase {
     fun idiomKey(latin: String): String =
         "i:" + latin.lowercase().trim().replace(Regex("\\s+"), " ")
 
+    /**
+     * [readVerses] and [idioms] arrive pre-filtered to read verses (the DAO queries take the
+     * read verse ids). Pure function: no database access.
+     */
     fun build(
-        verses: List<VerseEntity>,
-        readIds: Set<Int>,
+        readVerses: List<VerseEntity>,
         idioms: List<IdiomEntity>,
         words: Map<String, WordInfo>,
         excluded: Set<String>,
         contexts: Map<String, List<WordContext>> = emptyMap(),
     ): List<WordbaseItem> {
-        val readVerses = verses.filter { it.id in readIds }
         val chapterOfVerse = readVerses.associate { it.id to it.chapterId }
-        val items = ArrayList<WordbaseItem>()
 
         // Words: one entry per distinct form (shared by all texts), in order of first appearance.
-        val wordChapters = LinkedHashMap<String, MutableSet<Int>>()
-        for (verse in readVerses) {
-            for (token in tokenize(verse.latin)) {
-                wordChapters.getOrPut(token.key) { linkedSetOf() }.add(verse.chapterId)
+        val chaptersByForm = readVerses
+            .flatMap { verse -> tokenize(verse.latin).map { token -> token.key to verse.chapterId } }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { it.value.toSet() }
+
+        val wordItems = chaptersByForm.mapNotNull { (form, chapters) ->
+            words[form]?.let { info ->
+                val key = wordKey(form)
+                WordbaseItem(
+                    key = key,
+                    kind = ItemKind.WORD,
+                    front = form,
+                    lemma = info.headword,
+                    back = info.formTranslation,
+                    lemmaTranslation = info.lemmaTranslation,
+                    note = "",
+                    lowConfidence = info.lowConfidence,
+                    chapters = chapters,
+                    excluded = key in excluded,
+                    contexts = contexts[form].orEmpty(),
+                )
             }
-        }
-        for ((form, chapters) in wordChapters) {
-            val info = words[form] ?: continue
-            val key = wordKey(form)
-            items += WordbaseItem(
-                key = key,
-                kind = ItemKind.WORD,
-                front = form,
-                lemma = info.headword,
-                back = info.formTranslation,
-                lemmaTranslation = info.lemmaTranslation,
-                note = "",
-                lowConfidence = info.lowConfidence,
-                chapters = chapters,
-                excluded = key in excluded,
-                contexts = contexts[form].orEmpty(),
-            )
         }
 
         // Idioms: one entry per normalised Latin text; the first occurrence supplies the content.
-        val idiomItems = LinkedHashMap<String, WordbaseItem>()
-        for (idiom in idioms) {
-            val chapter = chapterOfVerse[idiom.verseId] ?: continue
-            val key = idiomKey(idiom.latin)
-            val existing = idiomItems[key]
-            idiomItems[key] = if (existing == null) {
+        val idiomItems = idioms
+            .mapNotNull { idiom -> chapterOfVerse[idiom.verseId]?.let { chapter -> idiom to chapter } }
+            .groupBy({ (idiom, _) -> idiomKey(idiom.latin) })
+            .map { (key, occurrences) ->
+                val (firstIdiom, _) = occurrences.first()
                 WordbaseItem(
                     key = key,
                     kind = ItemKind.IDIOM,
-                    front = idiom.latin,
+                    front = firstIdiom.latin,
                     lemma = null,
-                    back = idiom.translation,
+                    back = firstIdiom.translation,
                     lemmaTranslation = null,
-                    note = idiom.note,
+                    note = firstIdiom.note,
                     lowConfidence = false,
-                    chapters = setOf(chapter),
+                    chapters = occurrences.map { (_, chapter) -> chapter }.toSet(),
                     excluded = key in excluded,
                 )
-            } else {
-                existing.copy(chapters = existing.chapters + chapter)
             }
-        }
-        items += idiomItems.values
-        return items
+
+        return wordItems + idiomItems
     }
 }
