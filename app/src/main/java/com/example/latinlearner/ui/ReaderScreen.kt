@@ -39,7 +39,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -71,6 +70,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -389,19 +389,14 @@ private fun TextDrawerContent(
                     .clip(RoundedCornerShape(8.dp))
                     .clickable { onOpenSettings() }
                     .padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.Filled.Settings,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    tint = ArtCraftExtraColors.faint,
-                )
-                Text(
-                    stringResource(R.string.nav_settings),
-                    Modifier.padding(start = 8.dp),
-                    style = ArtCraftTypography.labelMedium,
-                    color = ArtCraftExtraColors.muted,
+                    painter = painterResource(R.drawable.ic_nav_settings),
+                    contentDescription = stringResource(R.string.nav_settings),
+                    modifier = Modifier.size(48.dp),
+                    tint = Color.Unspecified,
                 )
             }
         }
