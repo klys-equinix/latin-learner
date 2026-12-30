@@ -20,8 +20,9 @@ import com.example.latinlearner.data.migration.SqlMigration
         CardEntity::class,
         ReviewLogEntity::class,
         WordContextEntity::class,
+        WeeklyGoalEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = false,
 )
 abstract class WordbaseDatabase : RoomDatabase() {
@@ -40,6 +41,7 @@ abstract class WordbaseDatabase : RoomDatabase() {
                 ).addMigrations(
                     SqlMigration(context.assets, 1, 2, "V2__add_word_contexts.sql"),
                     SqlMigration(context.assets, 2, 3, "V3__add_text_id_to_read_verses.sql"),
+                    SqlMigration(context.assets, 3, 4, "V4__add_weekly_goal.sql"),
                 ).build().also { instance = it }
             }
     }

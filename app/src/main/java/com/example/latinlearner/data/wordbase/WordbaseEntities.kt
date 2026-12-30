@@ -62,6 +62,20 @@ data class WordContextEntity(
     @ColumnInfo(name = "hit_end") val hitEnd: Int,
 )
 
+/**
+ * Weekly reading goal. Single row (id = 1). [storedAt] marks the start of the current
+ * goal week; on the first launch after a Sunday the goal is recalculated from the
+ * verses read since [storedAt]. [overridden] pauses recalculation while the user
+ * sets the goal manually.
+ */
+@Entity(tableName = "weekly_goal")
+data class WeeklyGoalEntity(
+    @PrimaryKey val id: Int,
+    @ColumnInfo(name = "stored_at") val storedAt: Long,
+    @ColumnInfo(name = "verse_count") val verseCount: Int,
+    @ColumnInfo(name = "overridden", defaultValue = "0") val overridden: Boolean,
+)
+
 val CardEntity.cardState: CardState get() = CardState.valueOf(state)
 
 fun CardEntity.toSched(): SchedCard = SchedCard(

@@ -20,13 +20,12 @@ class WordbaseTest {
         IdiomEntity(2, 2, "Dixit  eis", "inne tłumaczenie", "", 0, 0),
     )
     private val words = listOf("et", "dixit", "eis", "ecce", "homo").associateWith {
-        WordInfo(it, "tłum $it", false, "lemat $it", "tłum lematu", false)
+        WordInfo(it, "tłum $it", false, "lemat $it", "tłum lematu")
     }
 
     private fun build(readIds: Set<Int>, excluded: Set<String> = emptySet()) = Wordbase.build(
-        verses = verses,
-        readIds = readIds,
-        idioms = idioms,
+        readVerses = verses.filter { it.id in readIds },
+        idioms = idioms.filter { it.verseId in readIds },
         words = words,
         excluded = excluded,
     )
@@ -77,7 +76,10 @@ class WordbaseTest {
     fun contextsAreAttachedToTheirWord() {
         val ctx = WordContext("Et dixit eis", 0, 2)
         val items = Wordbase.build(
-            verses, setOf(1), idioms = emptyList(), words = words, excluded = emptySet(),
+            readVerses = verses.filter { it.id == 1 },
+            idioms = emptyList(),
+            words = words,
+            excluded = emptySet(),
             contexts = mapOf("et" to listOf(ctx)),
         )
         assertEquals(listOf(ctx), items.single { it.key == "w:et" }.contexts)
@@ -86,7 +88,12 @@ class WordbaseTest {
 
     @Test
     fun wordWithoutDictionaryEntryIsSkipped() {
-        val items = Wordbase.build(verses, setOf(1), idioms = emptyList(), words = emptyMap(), excluded = emptySet())
+        val items = Wordbase.build(
+            readVerses = verses.filter { it.id == 1 },
+            idioms = emptyList(),
+            words = emptyMap(),
+            excluded = emptySet(),
+        )
         assertNull(items.firstOrNull { it.key == "w:et" })
     }
 
@@ -94,9 +101,9 @@ class WordbaseTest {
     fun vocabularyIsSharedAcrossTextsWhileChaptersStayDistinct() {
         // Text 2 has its own chapter 1 (id 3) and reuses the word "dixit".
         val otherText = listOf(VerseEntity(4, 3, 1, "Dixit homo", null, "l4"))
+        val readIds = setOf(1, 4)
         val items = Wordbase.build(
-            verses = verses + otherText,
-            readIds = setOf(1, 4),
+            readVerses = (verses + otherText).filter { it.id in readIds },
             idioms = emptyList(),
             words = words,
             excluded = emptySet(),

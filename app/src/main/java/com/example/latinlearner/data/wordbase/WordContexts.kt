@@ -32,25 +32,22 @@ object WordContexts {
      * the first occurrence in a verse is used, and existing rows are never replaced.
      */
     fun plan(readVerses: List<VerseEntity>, existing: List<WordContextEntity>): List<WordContextEntity> {
-        val counts = HashMap<String, Int>()
-        val seen = HashSet<Pair<String, Int>>()
-        for (row in existing) {
-            counts.merge(row.form, 1, Int::plus)
-            seen.add(row.form to row.verseId)
-        }
+        val counts = existing.groupingBy { it.form }.eachCount().toMutableMap()
+        val wordSeenInVerse = existing.map { row -> row.form to row.verseId }.toMutableSet()
 
-        val out = ArrayList<WordContextEntity>()
-        for (verse in readVerses) {
+        return readVerses.flatMap { verse ->
             val tokens = tokenize(verse.latin)
-            tokens.forEachIndexed { index, token ->
+            tokens.mapIndexedNotNull { index, token ->
                 val key = token.key
-                if ((counts[key] ?: 0) >= MAX_PER_WORD || (key to verse.id) in seen) return@forEachIndexed
-                val phrase = phraseAround(verse.latin, tokens, index)
-                out += WordContextEntity(key, verse.id, phrase.text, phrase.hitStart, phrase.hitEnd)
-                counts.merge(key, 1, Int::plus)
-                seen.add(key to verse.id)
+                if ((counts[key] ?: 0) >= MAX_PER_WORD || (key to verse.id) in wordSeenInVerse) {
+                    null
+                } else {
+                    val phrase = phraseAround(verse.latin, tokens, index)
+                    counts.merge(key, 1, Int::plus)
+                    wordSeenInVerse.add(key to verse.id)
+                    WordContextEntity(key, verse.id, phrase.text, phrase.hitStart, phrase.hitEnd)
+                }
             }
         }
-        return out
     }
 }

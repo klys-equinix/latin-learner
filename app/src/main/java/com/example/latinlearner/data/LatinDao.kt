@@ -11,7 +11,6 @@ data class WordInfo(
     @ColumnInfo(name = "low_confidence") val lowConfidence: Boolean,
     val headword: String,
     @ColumnInfo(name = "lemma_translation") val lemmaTranslation: String,
-    @ColumnInfo(name = "proper_noun") val properNoun: Boolean,
 )
 
 /** Verse id with the text it belongs to (through its chapter). */
@@ -37,8 +36,11 @@ interface LatinDao {
     @Query("SELECT * FROM chapters WHERE text_id = :textId ORDER BY number")
     suspend fun chaptersOfText(textId: Int): List<ChapterEntity>
 
-    @Query("SELECT v.id AS id, c.text_id AS text_id FROM verses v JOIN chapters c ON c.id = v.chapter_id")
-    suspend fun verseTexts(): List<VerseInText>
+    @Query(
+        "SELECT v.id AS id, c.text_id AS text_id FROM verses v JOIN chapters c ON c.id = v.chapter_id " +
+            "WHERE v.id IN (:ids)"
+    )
+    suspend fun verseTextsForIds(ids: List<Int>): List<VerseInText>
 
     @Query("SELECT c.text_id AS text_id, COUNT(*) AS count FROM verses v JOIN chapters c ON c.id = v.chapter_id GROUP BY c.text_id")
     suspend fun verseCountsByText(): List<TextVerseCount>
@@ -54,21 +56,21 @@ interface LatinDao {
 
     @Query(
         "SELECT f.form AS form, f.translation AS form_translation, f.low_confidence AS low_confidence, " +
-            "l.headword AS headword, l.translation AS lemma_translation, l.proper_noun AS proper_noun " +
+            "l.headword AS headword, l.translation AS lemma_translation " +
             "FROM forms f JOIN lemmas l ON l.id = f.lemma_id WHERE f.form = :form"
     )
     suspend fun findForm(form: String): WordInfo?
 
-    @Query("SELECT * FROM verses ORDER BY id")
-    suspend fun allVerses(): List<VerseEntity>
+    @Query("SELECT * FROM verses WHERE id IN (:ids) ORDER BY id")
+    suspend fun versesByIds(ids: List<Int>): List<VerseEntity>
 
-    @Query("SELECT * FROM idioms ORDER BY id")
-    suspend fun allIdioms(): List<IdiomEntity>
+    @Query("SELECT * FROM idioms WHERE verse_id IN (:ids) ORDER BY id")
+    suspend fun idiomsForVerses(ids: List<Int>): List<IdiomEntity>
 
     @Query(
         "SELECT f.form AS form, f.translation AS form_translation, f.low_confidence AS low_confidence, " +
-            "l.headword AS headword, l.translation AS lemma_translation, l.proper_noun AS proper_noun " +
-            "FROM forms f JOIN lemmas l ON l.id = f.lemma_id"
+            "l.headword AS headword, l.translation AS lemma_translation " +
+            "FROM forms f JOIN lemmas l ON l.id = f.lemma_id where not l.proper_noun"
     )
     suspend fun allWordInfos(): List<WordInfo>
 }

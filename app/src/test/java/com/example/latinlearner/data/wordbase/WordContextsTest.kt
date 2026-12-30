@@ -71,6 +71,17 @@ class WordContextsTest {
     }
 
     @Test
+    fun skippedTokensDoNotShiftPhraseWindow() {
+        // "et" is already at the cap, so it is skipped; "dixit" must still get a phrase
+        // centred on itself, not on the skipped token before it.
+        val existing = (1..WordContexts.MAX_PER_WORD).map { WordContextEntity("et", it, "et x", 0, 2) }
+        val rows = WordContexts.plan(listOf(verse(4, "et dixit eis")), existing)
+        val dixit = rows.single { it.form == "dixit" }
+        assertEquals("dixit", dixit.phrase.substring(dixit.hitStart, dixit.hitEnd))
+        assertTrue(rows.none { it.form == "et" })
+    }
+
+    @Test
     fun wordsOutsideReadVersesGetNoRows() {
         val rows = WordContexts.plan(emptyList(), existing = emptyList())
         assertTrue(rows.isEmpty())
